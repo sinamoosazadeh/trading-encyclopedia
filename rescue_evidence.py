@@ -78,7 +78,7 @@ def fetch_json(url, headers=None, timeout=20):
 def strip_jats(text):
     if not text:
         return None
-    return re.sub(r"<[^>]+>", " ", text).strip() or None
+    return " ".join(re.sub(r"<[^>]+>", " ", text).split()) or None
 
 
 def inv_index_to_text(inv):
