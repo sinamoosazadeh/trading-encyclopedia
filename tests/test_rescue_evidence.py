@@ -1,0 +1,54 @@
+"""Unit tests for Phase-5 rescue extractors (no network)."""
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import rescue_evidence as ev  # noqa: E402
+
+
+class TestExtractors(unittest.TestCase):
+    def test_doi_from_doi_org(self):
+        self.assertEqual(
+            ev.extract_doi("https://doi.org/10.2139/ssrn.2964248"),
+            "10.2139/ssrn.2964248")
+
+    def test_doi_from_publisher_pdfdirect(self):
+        self.assertEqual(
+            ev.extract_doi(
+                "https://onlinelibrary.wiley.com/doi/pdfdirect/"
+                "10.1111/j.1540-6261.1991.tb03747.x"),
+            "10.1111/j.1540-6261.1991.tb03747.x")
+
+    def test_arxiv_ids(self):
+        self.assertEqual(ev.extract_arxiv("https://arxiv.org/pdf/1312.0876v1"),
+                         "1312.0876")
+        self.assertEqual(ev.extract_arxiv("https://arxiv.org/abs/2107.03701"),
+                         "2107.03701")
+
+    def test_no_doi_in_core_download(self):
+        self.assertIsNone(ev.extract_doi("https://core.ac.uk/download/123.pdf"))
+
+    def test_strip_jats(self):
+        self.assertEqual(ev.strip_jats("<jats:p>Hello <jats:italic>x</jats:italic></jats:p>"),
+                         "Hello x")
+        self.assertIsNone(ev.strip_jats(""))
+
+    def test_inverted_index_reconstruction(self):
+        inv = {"this": [0], "is": [1], "finance": [2]}
+        self.assertEqual(ev.inv_index_to_text(inv), "this is finance")
+
+    def test_load_dotenv_does_not_override(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / ".env"
+            p.write_text("RESCUE_TEST_KEY=abc123\n", encoding="utf-8")
+            os.environ.pop("RESCUE_TEST_KEY", None)
+            ev.load_dotenv(str(p))
+            self.assertEqual(os.environ.get("RESCUE_TEST_KEY"), "abc123")
+            del os.environ["RESCUE_TEST_KEY"]
+
+
+if __name__ == "__main__":
+    unittest.main()

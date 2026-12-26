@@ -1,0 +1,52 @@
+name: Rescue evidence harvest (Phase 5)
+
+# Manual bulk evidence harvest on GitHub runners (open egress).
+# Reads output/phase5/screening.tsv.gz queues produced by
+# rescue_screen.py and re-fetches abstract/metadata evidence from
+# the six original source APIs via rescue_evidence.py.
+# Optional repo secrets (Settings > Secrets > Actions) are picked
+# up if present; the harvester also works keyless for most sources.
+on:
+  workflow_dispatch:
+    inputs:
+      queue:
+        description: Screening queue to harvest
+        required: true
+        default: ACCEPT_CANDIDATE
+        type: choice
+        options:
+          - ACCEPT_CANDIDATE
+          - HOLD_BORDERLINE
+          - REJECT_CANDIDATE
+      limit:
+        description: Max URLs this run (0 = all remaining)
+        required: true
+        default: "500"
+        type: string
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Harvest evidence
+        env:
+          CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          TRADING_ENCYCLOPEDIA_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          LIMIT="${{ inputs.limit }}"
+          if [ "$LIMIT" = "0" ]; then LIMIT=1000000; fi
+          python3 rescue_evidence.py --queue "${{ inputs.queue }}" \
+            --limit "$LIMIT" --timeout 30 --delay 0.15
+      - name: Upload evidence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rescue-evidence-${{ inputs.queue }}
+          path: output/phase5/evidence_bulk.jsonl
+          if-no-files-found: error
