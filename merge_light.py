@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """
-Lightweight merge - processes in chunks to save RAM
+LEGACY (Phase-4 decision, 2026-12-26): kept ONLY for reproducibility of the
+2026-10-15 corpus (base commit eb8612e). Do NOT use for new builds.
+
+The canonical pipeline is master.py -> merge.py + md_builder.py, and the
+canonical committed corpus is built by phase2_harvest.py + build_phase2.py
++ promote_release.py. This script executes at import time (no __main__
+guard) by historical accident; never import it.
 """
 import os, sys, json, re, gc
 # NOTE: this script executes at import time (no __main__ guard) -- run it as

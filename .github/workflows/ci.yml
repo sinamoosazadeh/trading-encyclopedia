@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [arena/efdcf490-trading-encyclopedia, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Unit tests (offline, stdlib unittest)
+        run: python -m unittest discover -s tests -v
+      - name: Compile all modules
+        run: python -m compileall -q . -x '.*(output|toobit).*' || python -m compileall -q *.py tests/*.py
+      - name: Verify Phase-2 corpus reproducibility
+        run: |
+          python3 phase2_harvest.py
+          python3 build_phase2.py
+          python3 promote_release.py
+          python3 build_site.py
+          git diff --exit-code -- output/phase2 output/categories output/INDEX.md output/STATISTICS.md docs/index.html
+      - name: Exact coverage audit
+        run: |
+          python3 audit_coverage.py --categories-dir output/categories --out /tmp/COVERAGE_AUDIT.md
+          grep -q "Mode: EXACT" /tmp/COVERAGE_AUDIT.md

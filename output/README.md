@@ -1,29 +1,15 @@
-# Trading & Financial Markets Encyclopedia
+# Trading & Financial Markets Encyclopedia — output guide
 
-Comprehensive knowledge base covering quantitative finance,
-trading strategies, market microstructure, machine learning,
-and all related fields.
+- **INDEX.md** — master index of all 50 categories with row counts.
+- **STATISTICS.md** — counts by category and source for the canonical corpus.
+- **categories/** — one provenance-carrying link table per populated category
+  (columns: Title | Authors | Year | Cited | Src | Query | Link).
+- **COVERAGE_AUDIT.md** — exact per-query coverage (zero-hit list).
+- **phase1/** — Phase-1 harvest caches and tables (GitHub/Crossref/Wikipedia).
+- **phase2/** — Phase-2 unified corpus source (feeds `categories/` via
+  `promote_release.py`) plus institutional cache and LINK/liveness reports
+  under `phase3/` (sibling directory).
+- **CURATED_LINKS.md / expansion/** — hand-verified seed links and the
+  early GitHub expansion set.
 
-## Structure
-
-- **INDEX.md** — Master index of all 50 categories
-- **STATISTICS.md** — Item counts and source breakdown
-- **categories/** — One file per category (50 files)
-
-## 50 Categories in 8 Blocks
-
-A: Mathematical & Quantitative (A01-A05)
-B: AI & Data Science (B01-B04)
-C: Microstructure & Execution (C01-C07)
-D: Portfolio & Risk (D01-D07)
-E: Financial Instruments (E01-E05)
-F: Analysis & Methods (F01-F11)
-G: Fundamental & Macro (G01-G03)
-H: Infrastructure & Regulation (H01-H08)
-
-## Access Levels
-
-- OPEN: Full text free
-- PART: Abstract free, full text may need subscription
-- PAY: Subscription required
-- ?: Unknown
+Start with INDEX.md. For the visual browser, open `../docs/index.html`.
