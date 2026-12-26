@@ -27,6 +27,7 @@ API_KEYS = {
     "doaj": os.getenv("DOAJ_API_KEY", "").strip(),
     "repec": os.getenv("REPEC_API_KEY", "").strip(),
     "github": os.getenv("GITHUB_TOKEN", "").strip(),
+    "fred": os.getenv("FRED_API_KEY", "").strip(),
 }
 
 CONTACT_EMAIL = os.getenv("TRADING_ENCYCLOPEDIA_CONTACT_EMAIL", "").strip()
@@ -76,6 +77,14 @@ OPEN_DOMAINS = [
     "mas.gov.sg", "iosco.org", "esma.europa.eu", "fca.org.uk",
     "github.com", "kaggle.com", "quantlib.org",
     "fixtrading.org", "databento.com",
+    # Phase-2 institutional/industry publishers (verified 2026-12-26)
+    "nasdaqtrader.com", "cmegroup.com", "eurex.com", "nyse.com", "ice.com",
+    "dtcc.com", "euroclear.com", "swift.com", "fatf-gafi.org",
+    "eur-lex.europa.eu", "data.imf.org", "fred.stlouisfed.org",
+    "newyorkfed.org", "bankofengland.co.uk", "interactivebrokers.com",
+    "coinbase.com", "binance.com", "alpaca.markets", "equinix.com",
+    "tradingview.com", "mql5.com", "bloomberg.github.io",
+    "professional.bloomberg.com",
 ]
 
 PAYWALL_DOMAINS = [

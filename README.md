@@ -51,3 +51,14 @@ connectors plus curated/expansion link files were added — but the big
 tables themselves need a full re-run with internet access and API keys
 before any "link for (almost) every term" claim is defensible.
 Full evidence: `AUDIT_FA.md`.
+
+Phase 1 (commit `a3affca`) added provenance-preserving harvesting:
+1,374 unique GitHub repos over 277 software queries plus Crossref/
+Wikipedia seeds, with the new Query column and exact coverage audit.
+Phase 2 adds the institutional/industry layer (`institutional_registry.py`,
+75 verified sources — exchange specs, FIX, regulators/central banks,
+clearing, vendor docs — plus live SEC EDGAR/FRED search in
+`api_institutional.py`) and renders the unified corpus in
+`output/phase2/` (1,611 rows, 387/1,661 queries covered exactly).
+The remaining zero-hit queries are mostly academic terms that need the
+full scholarly re-run on open internet; see `PHASE2_FA.md`.

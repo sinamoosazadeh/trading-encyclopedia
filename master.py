@@ -167,7 +167,7 @@ def _report(api_name, errors=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", required=True,
-                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|econstor|repec|wikipedia|github|all")
+                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|econstor|repec|wikipedia|github|institutional|all")
     args = parser.parse_args()
 
     if args.api == "all":

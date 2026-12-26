@@ -76,7 +76,7 @@
   (مثل `ib_insync async wrapper`، `preregistration empirical finance`،
   `Cont-Stoikov-Talreja LOB model`، `SIP delay arbitrage direct feed`) —
   شکاف واقعی فهرست که با منابع دانشگاهی/مستندات رسمی پر می‌شود، نه با GitHub.
-- **Crossref (از `fetch_page`) — ۱۲ رکورد نمونه‌برداری‌شده با دست**:
+- **Crossref (از `fetch_page`) — ۲۰ رکورد نمونه‌برداری‌شده با دست** (۱۲ رکورد در فاز ۱ + ۸ رکورد کلاسیک در فاز ۲؛ فهرست کامل در `output/phase1/crossref_harvest.jsonl`):
   Brunnermeier–Pedersen (‏`10.3386/w12939`، cited 74 →C02)،
   Budish–Cramton–Shim (‏`10.1093/qje/qjv027`، cited 731 →C04)،
   McLean–Pontiff (‏`10.2139/ssrn.2080900` →D05)،
@@ -94,11 +94,11 @@
 
 ## ۴) جداول فاز ۱ و ممیزی دقیق
 
-- `output/phase1/categories/*.md` — ۲۳ فایل دسته، ۱٬۴۴۳ ردیف (‏GitHub ‏۱٬۴۰۸،
-  Wikipedia ‏۲۳، Crossref ‏۱۱، arXiv ‏۱) با ستون Query.
+- `output/phase1/categories/*.md` — ۲۵ فایل دسته، ۱٬۴۵۱ ردیف (‏GitHub ‏۱٬۴۰۸،
+  Wikipedia ‏۲۳، Crossref ‏۱۹، arXiv ‏۱) با ستون Query.
 - `output/phase1/INDEX.md` — شمارش به تفکیک منبع و دسته.
 - `output/phase1/COVERAGE_PHASE1.md` — ممیزی در حالت **exact**:
-  از ۱٬۶۶۱ کوئری، **۲۷۵ کوئری از ۱٬۶۶۱ پوشش داده شده‌اند و ۱٬۳۸۶ کوئری هنوز صفر-هیت‌اند**.
+  از ۱٬۶۶۱ کوئری، **۲۸۱ کوئری از ۱٬۶۶۱ پوشش داده شده‌اند و ۱٬۳۸۰ کوئری هنوز صفر-هیت‌اند**.
   این عدد «وضعیت واقعی کانال‌های زندهٔ sandbox» است، نه سقف ممکن:
   کوئری‌های صفر عمدتاً منابع دانشگاهی‌اند که فقط با `fetch_page` تک‌تک قابل
   برداشت‌اند و ۱٬۴۰۰+ فراخوانی در این محیط عملی نیست؛ روی ماشین معمولی
