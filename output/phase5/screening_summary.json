@@ -1,0 +1,299 @@
+{
+  "base_commit": "eb8612e",
+  "by_category_occurrences": {
+    "A01_Optimization": {
+      "ACCEPT_CANDIDATE": 3560,
+      "HOLD_BORDERLINE": 7781,
+      "REJECT_CANDIDATE": 560
+    },
+    "A02_Simulation": {
+      "ACCEPT_CANDIDATE": 2684,
+      "HOLD_BORDERLINE": 5017,
+      "REJECT_CANDIDATE": 493
+    },
+    "A03_Prediction_Forecasting": {
+      "ACCEPT_CANDIDATE": 6437,
+      "HOLD_BORDERLINE": 10110,
+      "REJECT_CANDIDATE": 726
+    },
+    "A04_Backtesting_Validation": {
+      "ACCEPT_CANDIDATE": 2183,
+      "HOLD_BORDERLINE": 5217,
+      "REJECT_CANDIDATE": 385
+    },
+    "A05_Probability_Statistics_Econometrics": {
+      "ACCEPT_CANDIDATE": 4374,
+      "HOLD_BORDERLINE": 11072,
+      "REJECT_CANDIDATE": 669
+    },
+    "B01_Machine_Learning_Finance": {
+      "ACCEPT_CANDIDATE": 2521,
+      "HOLD_BORDERLINE": 7334,
+      "REJECT_CANDIDATE": 547
+    },
+    "B02_Deep_Learning_Neural_Networks": {
+      "ACCEPT_CANDIDATE": 1633,
+      "HOLD_BORDERLINE": 4344,
+      "REJECT_CANDIDATE": 203
+    },
+    "B03_Reinforcement_Learning_Control": {
+      "ACCEPT_CANDIDATE": 1627,
+      "HOLD_BORDERLINE": 3275,
+      "REJECT_CANDIDATE": 109
+    },
+    "B04_NLP_Sentiment_Alternative_Data": {
+      "ACCEPT_CANDIDATE": 1742,
+      "HOLD_BORDERLINE": 4437,
+      "REJECT_CANDIDATE": 300
+    },
+    "C01_Market_Microstructure_LOB": {
+      "ACCEPT_CANDIDATE": 2141,
+      "HOLD_BORDERLINE": 3200,
+      "REJECT_CANDIDATE": 305
+    },
+    "C02_Liquidity_OrderFlow_Informed": {
+      "ACCEPT_CANDIDATE": 3202,
+      "HOLD_BORDERLINE": 2727,
+      "REJECT_CANDIDATE": 326
+    },
+    "C03_Market_Impact_Execution": {
+      "ACCEPT_CANDIDATE": 1328,
+      "HOLD_BORDERLINE": 2828,
+      "REJECT_CANDIDATE": 155
+    },
+    "C04_HFT_MarketMaking": {
+      "ACCEPT_CANDIDATE": 1665,
+      "HOLD_BORDERLINE": 2887,
+      "REJECT_CANDIDATE": 180
+    },
+    "C05_Algorithmic_Systematic_Trading": {
+      "ACCEPT_CANDIDATE": 1145,
+      "HOLD_BORDERLINE": 2854,
+      "REJECT_CANDIDATE": 347
+    },
+    "C06_Trade_Lifecycle_Clearing": {
+      "ACCEPT_CANDIDATE": 1447,
+      "HOLD_BORDERLINE": 3019,
+      "REJECT_CANDIDATE": 199
+    },
+    "C07_Market_Participation_Modes": {
+      "ACCEPT_CANDIDATE": 1649,
+      "HOLD_BORDERLINE": 2669,
+      "REJECT_CANDIDATE": 225
+    },
+    "D01_Portfolio_Construction_Optimization": {
+      "ACCEPT_CANDIDATE": 2575,
+      "HOLD_BORDERLINE": 1864,
+      "REJECT_CANDIDATE": 189
+    },
+    "D02_Covariance_Factor_Models": {
+      "ACCEPT_CANDIDATE": 1163,
+      "HOLD_BORDERLINE": 3376,
+      "REJECT_CANDIDATE": 247
+    },
+    "D03_Risk_Management_Tail_Stress": {
+      "ACCEPT_CANDIDATE": 2170,
+      "HOLD_BORDERLINE": 3100,
+      "REJECT_CANDIDATE": 140
+    },
+    "D04_Position_Sizing_Kelly_Capital": {
+      "ACCEPT_CANDIDATE": 572,
+      "HOLD_BORDERLINE": 3057,
+      "REJECT_CANDIDATE": 232
+    },
+    "D05_Factor_Investing_Alpha_Anomalies": {
+      "ACCEPT_CANDIDATE": 1877,
+      "HOLD_BORDERLINE": 3330,
+      "REJECT_CANDIDATE": 337
+    },
+    "D06_Performance_Measurement_Attribution": {
+      "ACCEPT_CANDIDATE": 618,
+      "HOLD_BORDERLINE": 2418,
+      "REJECT_CANDIDATE": 183
+    },
+    "D07_Trading_Journal_Development": {
+      "ACCEPT_CANDIDATE": 487,
+      "HOLD_BORDERLINE": 2372,
+      "REJECT_CANDIDATE": 203
+    },
+    "E01_Derivatives_Options_Volatility": {
+      "ACCEPT_CANDIDATE": 2464,
+      "HOLD_BORDERLINE": 1395,
+      "REJECT_CANDIDATE": 97
+    },
+    "E02_Fixed_Income_Rates_Credit": {
+      "ACCEPT_CANDIDATE": 2769,
+      "HOLD_BORDERLINE": 1806,
+      "REJECT_CANDIDATE": 209
+    },
+    "E03_Forex_Commodities_CrossAsset": {
+      "ACCEPT_CANDIDATE": 2344,
+      "HOLD_BORDERLINE": 2129,
+      "REJECT_CANDIDATE": 193
+    },
+    "E04_Stochastic_Calculus_MathFinance": {
+      "ACCEPT_CANDIDATE": 554,
+      "HOLD_BORDERLINE": 2720,
+      "REJECT_CANDIDATE": 128
+    },
+    "E05_Statistical_Arbitrage_RelativeValue": {
+      "ACCEPT_CANDIDATE": 1103,
+      "HOLD_BORDERLINE": 1965,
+      "REJECT_CANDIDATE": 187
+    },
+    "F01_MarketProfile_AuctionTheory": {
+      "ACCEPT_CANDIDATE": 388,
+      "HOLD_BORDERLINE": 2517,
+      "REJECT_CANDIDATE": 318
+    },
+    "F02_OrderFlow_Footprint_Tape": {
+      "ACCEPT_CANDIDATE": 462,
+      "HOLD_BORDERLINE": 2110,
+      "REJECT_CANDIDATE": 191
+    },
+    "F03_Wyckoff_VSA": {
+      "ACCEPT_CANDIDATE": 478,
+      "HOLD_BORDERLINE": 4020,
+      "REJECT_CANDIDATE": 397
+    },
+    "F04_SmartMoney_ICT": {
+      "ACCEPT_CANDIDATE": 480,
+      "HOLD_BORDERLINE": 2077,
+      "REJECT_CANDIDATE": 226
+    },
+    "F05_Technical_Analysis_ChartPatterns": {
+      "ACCEPT_CANDIDATE": 286,
+      "HOLD_BORDERLINE": 2522,
+      "REJECT_CANDIDATE": 192
+    },
+    "F06_Harmonic_ElliottWave": {
+      "ACCEPT_CANDIDATE": 86,
+      "HOLD_BORDERLINE": 1881,
+      "REJECT_CANDIDATE": 116
+    },
+    "F07_Specialized_Trading_Schools": {
+      "ACCEPT_CANDIDATE": 140,
+      "HOLD_BORDERLINE": 1885,
+      "REJECT_CANDIDATE": 159
+    },
+    "F08_EventDriven_News_Trading": {
+      "ACCEPT_CANDIDATE": 986,
+      "HOLD_BORDERLINE": 1678,
+      "REJECT_CANDIDATE": 108
+    },
+    "F09_Trading_Styles_Timeframes": {
+      "ACCEPT_CANDIDATE": 838,
+      "HOLD_BORDERLINE": 1474,
+      "REJECT_CANDIDATE": 141
+    },
+    "F10_Chart_Types_Visualization": {
+      "ACCEPT_CANDIDATE": 142,
+      "HOLD_BORDERLINE": 1781,
+      "REJECT_CANDIDATE": 232
+    },
+    "F11_Market_Scanning_Screening": {
+      "ACCEPT_CANDIDATE": 322,
+      "HOLD_BORDERLINE": 1804,
+      "REJECT_CANDIDATE": 226
+    },
+    "G01_Fundamental_Analysis_Valuation": {
+      "ACCEPT_CANDIDATE": 1077,
+      "HOLD_BORDERLINE": 2063,
+      "REJECT_CANDIDATE": 131
+    },
+    "G02_Macro_Intermarket_CentralBanking": {
+      "ACCEPT_CANDIDATE": 1554,
+      "HOLD_BORDERLINE": 1749,
+      "REJECT_CANDIDATE": 110
+    },
+    "G03_Behavioral_Finance_Decision": {
+      "ACCEPT_CANDIDATE": 519,
+      "HOLD_BORDERLINE": 1868,
+      "REJECT_CANDIDATE": 224
+    },
+    "H01_Crypto_DeFi_OnChain": {
+      "ACCEPT_CANDIDATE": 1752,
+      "HOLD_BORDERLINE": 1993,
+      "REJECT_CANDIDATE": 115
+    },
+    "H02_TradingSystems_Engineering": {
+      "ACCEPT_CANDIDATE": 444,
+      "HOLD_BORDERLINE": 2345,
+      "REJECT_CANDIDATE": 156
+    },
+    "H03_Regulation_Compliance_Integrity": {
+      "ACCEPT_CANDIDATE": 979,
+      "HOLD_BORDERLINE": 2667,
+      "REJECT_CANDIDATE": 304
+    },
+    "H04_PropFirm_Retail_Grid": {
+      "ACCEPT_CANDIDATE": 321,
+      "HOLD_BORDERLINE": 1562,
+      "REJECT_CANDIDATE": 96
+    },
+    "H05_MarketData_Feeds_Architecture": {
+      "ACCEPT_CANDIDATE": 377,
+      "HOLD_BORDERLINE": 1825,
+      "REJECT_CANDIDATE": 169
+    },
+    "H06_Exchange_Connectivity_API_OMS": {
+      "ACCEPT_CANDIDATE": 226,
+      "HOLD_BORDERLINE": 2334,
+      "REJECT_CANDIDATE": 143
+    },
+    "H07_Network_Infrastructure_DataCenters": {
+      "ACCEPT_CANDIDATE": 225,
+      "HOLD_BORDERLINE": 2206,
+      "REJECT_CANDIDATE": 263
+    },
+    "H08_Trading_Platforms_Tools": {
+      "ACCEPT_CANDIDATE": 227,
+      "HOLD_BORDERLINE": 1165,
+      "REJECT_CANDIDATE": 73
+    }
+  },
+  "by_source": {
+    "CORE": {
+      "ACCEPT_CANDIDATE": 7117,
+      "HOLD_BORDERLINE": 19361,
+      "REJECT_CANDIDATE": 286
+    },
+    "Crossref": {
+      "ACCEPT_CANDIDATE": 18463,
+      "HOLD_BORDERLINE": 40937,
+      "REJECT_CANDIDATE": 1104
+    },
+    "EuropePMC": {
+      "ACCEPT_CANDIDATE": 2586,
+      "HOLD_BORDERLINE": 24517,
+      "REJECT_CANDIDATE": 4877
+    },
+    "OpenAlex": {
+      "ACCEPT_CANDIDATE": 10531,
+      "HOLD_BORDERLINE": 14059,
+      "REJECT_CANDIDATE": 545
+    },
+    "SemanticScholar": {
+      "ACCEPT_CANDIDATE": 13,
+      "HOLD_BORDERLINE": 19
+    },
+    "arXiv": {
+      "ACCEPT_CANDIDATE": 5834,
+      "HOLD_BORDERLINE": 23157,
+      "REJECT_CANDIDATE": 3407
+    }
+  },
+  "calibration": {
+    "IRRELEVANT|HOLD_BORDERLINE": 2,
+    "IRRELEVANT|REJECT_CANDIDATE": 6,
+    "OFFDOMAIN|REJECT_CANDIDATE": 2,
+    "RELEVANT|ACCEPT_CANDIDATE": 10
+  },
+  "note": "Provisional queues from stored title/venue only. ACCEPT_CANDIDATE still needs fetched evidence; REJECT_CANDIDATE still needs fetched evidence to reject; HOLD_BORDERLINE is retained by design.",
+  "queues": {
+    "ACCEPT_CANDIDATE": 44544,
+    "HOLD_BORDERLINE": 122050,
+    "REJECT_CANDIDATE": 10219
+  },
+  "unique_urls": 176813
+}

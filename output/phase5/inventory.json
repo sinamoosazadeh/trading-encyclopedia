@@ -1,0 +1,1934 @@
+{
+  "base_commit": "eb8612e",
+  "files": [
+    {
+      "access_values": {
+        "?": 4542,
+        "OPEN": 7361
+      },
+      "bytes": 2582644,
+      "empty_or_dash_authors": 708,
+      "empty_or_dash_pages_field": 8176,
+      "file": "A01_Optimization.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "2a7ee4ec89fd05d3709bf5c998ff4f6f71da3635bf30969ece55b951fd3e5e2e",
+      "src_values_top": [
+        [
+          "Cros",
+          3341
+        ],
+        [
+          "Open",
+          2834
+        ],
+        [
+          "Euro",
+          2273
+        ],
+        [
+          "arXi",
+          1788
+        ],
+        [
+          "CORE",
+          1635
+        ],
+        [
+          "Sema",
+          32
+        ]
+      ],
+      "unique_urls_in_file": 11901,
+      "valid_rows": 11903
+    },
+    {
+      "access_values": {
+        "?": 3391,
+        "OPEN": 4827
+      },
+      "bytes": 1739692,
+      "empty_or_dash_authors": 442,
+      "empty_or_dash_pages_field": 5769,
+      "file": "A02_Simulation.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "2acdd64c9800a7e9ac1215bb471a80763994e633e8ea88a750e812ee732895f8",
+      "src_values_top": [
+        [
+          "Cros",
+          2377
+        ],
+        [
+          "Open",
+          1782
+        ],
+        [
+          "Euro",
+          1568
+        ],
+        [
+          "CORE",
+          1345
+        ],
+        [
+          "arXi",
+          1146
+        ]
+      ],
+      "unique_urls_in_file": 8194,
+      "valid_rows": 8218
+    },
+    {
+      "access_values": {
+        "?": 7033,
+        "OPEN": 10270
+      },
+      "bytes": 3765125,
+      "empty_or_dash_authors": 709,
+      "empty_or_dash_pages_field": 11779,
+      "file": "A03_Prediction_Forecasting.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "2d76ae5521d01b97875de594a4e881137ca3500c7c25c4b5c6829fd991cbcc40",
+      "src_values_top": [
+        [
+          "Cros",
+          5306
+        ],
+        [
+          "Open",
+          3958
+        ],
+        [
+          "Euro",
+          3184
+        ],
+        [
+          "CORE",
+          2723
+        ],
+        [
+          "arXi",
+          2129
+        ],
+        [
+          "Sema",
+          3
+        ]
+      ],
+      "unique_urls_in_file": 17273,
+      "valid_rows": 17303
+    },
+    {
+      "access_values": {
+        "?": 2912,
+        "OPEN": 4889
+      },
+      "bytes": 1612476,
+      "empty_or_dash_authors": 711,
+      "empty_or_dash_pages_field": 5899,
+      "file": "A04_Backtesting_Validation.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "b9d32163603c39e2ce4a1bd601efdc646b8f332aafcede133a246b9c0150d3b1",
+      "src_values_top": [
+        [
+          "Cros",
+          2229
+        ],
+        [
+          "Open",
+          1788
+        ],
+        [
+          "Euro",
+          1264
+        ],
+        [
+          "arXi",
+          1260
+        ],
+        [
+          "CORE",
+          1260
+        ]
+      ],
+      "unique_urls_in_file": 7785,
+      "valid_rows": 7801
+    },
+    {
+      "access_values": {
+        "?": 6579,
+        "OPEN": 9588
+      },
+      "bytes": 3408076,
+      "empty_or_dash_authors": 1037,
+      "empty_or_dash_pages_field": 11166,
+      "file": "A05_Probability_Statistics_Econometrics.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "7c65075a3fca991e81d75e5cbc147fe59ae6aff6e13f5230cbb1093dab67a113",
+      "src_values_top": [
+        [
+          "Cros",
+          4944
+        ],
+        [
+          "Open",
+          3607
+        ],
+        [
+          "CORE",
+          2789
+        ],
+        [
+          "Euro",
+          2616
+        ],
+        [
+          "arXi",
+          2211
+        ]
+      ],
+      "unique_urls_in_file": 16115,
+      "valid_rows": 16167
+    },
+    {
+      "access_values": {
+        "?": 3718,
+        "OPEN": 6688
+      },
+      "bytes": 2275193,
+      "empty_or_dash_authors": 648,
+      "empty_or_dash_pages_field": 7353,
+      "file": "B01_Machine_Learning_Finance.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "8d41742516fa6d4bc93ec1dd84d1500d57d3eab9af387ccd4a16d21b55efede1",
+      "src_values_top": [
+        [
+          "Cros",
+          2881
+        ],
+        [
+          "Open",
+          2512
+        ],
+        [
+          "Euro",
+          2007
+        ],
+        [
+          "arXi",
+          1533
+        ],
+        [
+          "CORE",
+          1471
+        ],
+        [
+          "Sema",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 10402,
+      "valid_rows": 10406
+    },
+    {
+      "access_values": {
+        "?": 2368,
+        "OPEN": 3812
+      },
+      "bytes": 1349543,
+      "empty_or_dash_authors": 318,
+      "empty_or_dash_pages_field": 4168,
+      "file": "B02_Deep_Learning_Neural_Networks.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "f16bc5b8a2e5a0dcb938cb9fddb38eff83ef2ee2921364b5ee7d5a3ff41a9db3",
+      "src_values_top": [
+        [
+          "Cros",
+          1908
+        ],
+        [
+          "Open",
+          1536
+        ],
+        [
+          "CORE",
+          1199
+        ],
+        [
+          "Euro",
+          803
+        ],
+        [
+          "arXi",
+          734
+        ]
+      ],
+      "unique_urls_in_file": 6180,
+      "valid_rows": 6180
+    },
+    {
+      "access_values": {
+        "?": 1875,
+        "OPEN": 3138
+      },
+      "bytes": 1075984,
+      "empty_or_dash_authors": 206,
+      "empty_or_dash_pages_field": 3600,
+      "file": "B03_Reinforcement_Learning_Control.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "99705f497dc88a113ff52dc9b0963fd123b12c7f50a22982376d9a4674bd6773",
+      "src_values_top": [
+        [
+          "Cros",
+          1388
+        ],
+        [
+          "Open",
+          1182
+        ],
+        [
+          "arXi",
+          913
+        ],
+        [
+          "Euro",
+          821
+        ],
+        [
+          "CORE",
+          707
+        ],
+        [
+          "Sema",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 5011,
+      "valid_rows": 5013
+    },
+    {
+      "access_values": {
+        "?": 2278,
+        "OPEN": 4204
+      },
+      "bytes": 1390498,
+      "empty_or_dash_authors": 374,
+      "empty_or_dash_pages_field": 4705,
+      "file": "B04_NLP_Sentiment_Alternative_Data.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "7b5fb8c8030535ed9159cba630687e28c619beee74503dbb71b403dafb947cc5",
+      "src_values_top": [
+        [
+          "Cros",
+          1775
+        ],
+        [
+          "Open",
+          1519
+        ],
+        [
+          "Euro",
+          1207
+        ],
+        [
+          "CORE",
+          1041
+        ],
+        [
+          "arXi",
+          940
+        ]
+      ],
+      "unique_urls_in_file": 6479,
+      "valid_rows": 6482
+    },
+    {
+      "access_values": {
+        "?": 2226,
+        "OPEN": 3424
+      },
+      "bytes": 1164641,
+      "empty_or_dash_authors": 316,
+      "empty_or_dash_pages_field": 4224,
+      "file": "C01_Market_Microstructure_LOB.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "55f02fd75c4115b11e8a7b5ad3a71c68124962e1e70f051ed3ce4df716a41a75",
+      "src_values_top": [
+        [
+          "Cros",
+          1652
+        ],
+        [
+          "Open",
+          1161
+        ],
+        [
+          "arXi",
+          1009
+        ],
+        [
+          "CORE",
+          917
+        ],
+        [
+          "Euro",
+          911
+        ]
+      ],
+      "unique_urls_in_file": 5646,
+      "valid_rows": 5650
+    },
+    {
+      "access_values": {
+        "?": 2432,
+        "OPEN": 3838
+      },
+      "bytes": 1287571,
+      "empty_or_dash_authors": 300,
+      "empty_or_dash_pages_field": 4797,
+      "file": "C02_Liquidity_OrderFlow_Informed.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "2a7b1fe3a594e2de18f241fe64da01df48ad17b35af1df46be84bc68f14e81ea",
+      "src_values_top": [
+        [
+          "Cros",
+          1964
+        ],
+        [
+          "Open",
+          1419
+        ],
+        [
+          "arXi",
+          1190
+        ],
+        [
+          "CORE",
+          976
+        ],
+        [
+          "Euro",
+          721
+        ]
+      ],
+      "unique_urls_in_file": 6255,
+      "valid_rows": 6270
+    },
+    {
+      "access_values": {
+        "?": 1678,
+        "OPEN": 2633
+      },
+      "bytes": 893411,
+      "empty_or_dash_authors": 294,
+      "empty_or_dash_pages_field": 3226,
+      "file": "C03_Market_Impact_Execution.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "075c27ab9e4f65e46945d4130e02adff44660640cd33ebe9bc8b43110dfc1225",
+      "src_values_top": [
+        [
+          "Cros",
+          1341
+        ],
+        [
+          "Open",
+          933
+        ],
+        [
+          "arXi",
+          793
+        ],
+        [
+          "CORE",
+          697
+        ],
+        [
+          "Euro",
+          547
+        ]
+      ],
+      "unique_urls_in_file": 4311,
+      "valid_rows": 4311
+    },
+    {
+      "access_values": {
+        "?": 1833,
+        "OPEN": 2900
+      },
+      "bytes": 999880,
+      "empty_or_dash_authors": 222,
+      "empty_or_dash_pages_field": 3327,
+      "file": "C04_HFT_MarketMaking.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "5c701c3866512180b9e417219196075f3b86439e6ee61f133531e12f96706f89",
+      "src_values_top": [
+        [
+          "Cros",
+          1609
+        ],
+        [
+          "Open",
+          1066
+        ],
+        [
+          "arXi",
+          955
+        ],
+        [
+          "CORE",
+          720
+        ],
+        [
+          "Euro",
+          383
+        ]
+      ],
+      "unique_urls_in_file": 4732,
+      "valid_rows": 4733
+    },
+    {
+      "access_values": {
+        "?": 1652,
+        "OPEN": 2696
+      },
+      "bytes": 907935,
+      "empty_or_dash_authors": 387,
+      "empty_or_dash_pages_field": 3105,
+      "file": "C05_Algorithmic_Systematic_Trading.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "1b93c7510a0db43e8d28b53fca5c387454b2798f79e302ffbb2dadf5d029d537",
+      "src_values_top": [
+        [
+          "Cros",
+          1276
+        ],
+        [
+          "Open",
+          1060
+        ],
+        [
+          "arXi",
+          733
+        ],
+        [
+          "CORE",
+          643
+        ],
+        [
+          "Euro",
+          636
+        ]
+      ],
+      "unique_urls_in_file": 4346,
+      "valid_rows": 4348
+    },
+    {
+      "access_values": {
+        "?": 1586,
+        "OPEN": 3080
+      },
+      "bytes": 947387,
+      "empty_or_dash_authors": 359,
+      "empty_or_dash_pages_field": 3541,
+      "file": "C06_Trade_Lifecycle_Clearing.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "3e03af121a1fdbd5fbd4d7b7fe217d8fa54194bfb9e86063bf1253d92791d597",
+      "src_values_top": [
+        [
+          "Cros",
+          1248
+        ],
+        [
+          "Open",
+          1066
+        ],
+        [
+          "arXi",
+          982
+        ],
+        [
+          "CORE",
+          820
+        ],
+        [
+          "Euro",
+          550
+        ]
+      ],
+      "unique_urls_in_file": 4665,
+      "valid_rows": 4666
+    },
+    {
+      "access_values": {
+        "?": 1552,
+        "OPEN": 2993
+      },
+      "bytes": 931694,
+      "empty_or_dash_authors": 471,
+      "empty_or_dash_pages_field": 3324,
+      "file": "C07_Market_Participation_Modes.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "6aa02df3554c46aab286a8369eaae19848d2ee84a590585d8e6bd431af2e823c",
+      "src_values_top": [
+        [
+          "Cros",
+          1269
+        ],
+        [
+          "Open",
+          1100
+        ],
+        [
+          "arXi",
+          811
+        ],
+        [
+          "CORE",
+          706
+        ],
+        [
+          "Euro",
+          659
+        ]
+      ],
+      "unique_urls_in_file": 4543,
+      "valid_rows": 4545
+    },
+    {
+      "access_values": {
+        "?": 1938,
+        "OPEN": 2690
+      },
+      "bytes": 984566,
+      "empty_or_dash_authors": 160,
+      "empty_or_dash_pages_field": 3176,
+      "file": "D01_Portfolio_Construction_Optimization.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "3fadab1a7c8bc6c87a1c8ef6840656e4d608f706efef73cbbfca89a262ee5662",
+      "src_values_top": [
+        [
+          "Cros",
+          1437
+        ],
+        [
+          "Open",
+          1236
+        ],
+        [
+          "Euro",
+          705
+        ],
+        [
+          "arXi",
+          645
+        ],
+        [
+          "CORE",
+          604
+        ],
+        [
+          "Sema",
+          1
+        ]
+      ],
+      "unique_urls_in_file": 4628,
+      "valid_rows": 4628
+    },
+    {
+      "access_values": {
+        "?": 1966,
+        "OPEN": 2824
+      },
+      "bytes": 1008374,
+      "empty_or_dash_authors": 212,
+      "empty_or_dash_pages_field": 3511,
+      "file": "D02_Covariance_Factor_Models.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "a6c105ce8d9d58973923375036439618c89eedffb8c569a3f1ec85d6a337a800",
+      "src_values_top": [
+        [
+          "Cros",
+          1432
+        ],
+        [
+          "Open",
+          982
+        ],
+        [
+          "arXi",
+          866
+        ],
+        [
+          "Euro",
+          772
+        ],
+        [
+          "CORE",
+          738
+        ]
+      ],
+      "unique_urls_in_file": 4786,
+      "valid_rows": 4790
+    },
+    {
+      "access_values": {
+        "?": 2327,
+        "OPEN": 3084
+      },
+      "bytes": 1125272,
+      "empty_or_dash_authors": 269,
+      "empty_or_dash_pages_field": 3776,
+      "file": "D03_Risk_Management_Tail_Stress.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "29d179d52af44fb5ef86e4487afe5df956ca9477192acd6fa2000a91a0cbd9b3",
+      "src_values_top": [
+        [
+          "Cros",
+          1854
+        ],
+        [
+          "Open",
+          1386
+        ],
+        [
+          "CORE",
+          803
+        ],
+        [
+          "arXi",
+          707
+        ],
+        [
+          "Euro",
+          661
+        ]
+      ],
+      "unique_urls_in_file": 5410,
+      "valid_rows": 5411
+    },
+    {
+      "access_values": {
+        "?": 1475,
+        "OPEN": 2387
+      },
+      "bytes": 812873,
+      "empty_or_dash_authors": 277,
+      "empty_or_dash_pages_field": 2613,
+      "file": "D04_Position_Sizing_Kelly_Capital.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "e0955b6fbb2016424ec960d36677b38f4617c676f21f0df5cbc7c8155b169114",
+      "src_values_top": [
+        [
+          "Cros",
+          1116
+        ],
+        [
+          "Open",
+          1072
+        ],
+        [
+          "Euro",
+          581
+        ],
+        [
+          "CORE",
+          555
+        ],
+        [
+          "arXi",
+          538
+        ]
+      ],
+      "unique_urls_in_file": 3861,
+      "valid_rows": 3862
+    },
+    {
+      "access_values": {
+        "?": 2294,
+        "OPEN": 3256
+      },
+      "bytes": 1131887,
+      "empty_or_dash_authors": 206,
+      "empty_or_dash_pages_field": 4232,
+      "file": "D05_Factor_Investing_Alpha_Anomalies.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "a17a8aec9f03a748b109ddba335af93f4749fa14825f5a31b9755ccf39388a9a",
+      "src_values_top": [
+        [
+          "Cros",
+          1957
+        ],
+        [
+          "arXi",
+          1155
+        ],
+        [
+          "Open",
+          1062
+        ],
+        [
+          "CORE",
+          849
+        ],
+        [
+          "Euro",
+          527
+        ]
+      ],
+      "unique_urls_in_file": 5544,
+      "valid_rows": 5550
+    },
+    {
+      "access_values": {
+        "?": 1395,
+        "OPEN": 1825
+      },
+      "bytes": 645058,
+      "empty_or_dash_authors": 269,
+      "empty_or_dash_pages_field": 2587,
+      "file": "D06_Performance_Measurement_Attribution.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "c620273c01857392511f9bc4a7d2465a303037001ffd8b9429a3eb5b81b87c27",
+      "src_values_top": [
+        [
+          "Cros",
+          1189
+        ],
+        [
+          "arXi",
+          655
+        ],
+        [
+          "CORE",
+          642
+        ],
+        [
+          "Euro",
+          590
+        ],
+        [
+          "Open",
+          144
+        ]
+      ],
+      "unique_urls_in_file": 3219,
+      "valid_rows": 3220
+    },
+    {
+      "access_values": {
+        "?": 1322,
+        "OPEN": 1750
+      },
+      "bytes": 607559,
+      "empty_or_dash_authors": 414,
+      "empty_or_dash_pages_field": 2433,
+      "file": "D07_Trading_Journal_Development.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "1327b2e5fb0c5abdc639885f89db6e19a91b3f3b594776f282832b5383b1d525",
+      "src_values_top": [
+        [
+          "Cros",
+          1136
+        ],
+        [
+          "Euro",
+          689
+        ],
+        [
+          "CORE",
+          687
+        ],
+        [
+          "arXi",
+          556
+        ],
+        [
+          "Open",
+          4
+        ]
+      ],
+      "unique_urls_in_file": 3062,
+      "valid_rows": 3072
+    },
+    {
+      "access_values": {
+        "?": 1713,
+        "OPEN": 2243
+      },
+      "bytes": 781928,
+      "empty_or_dash_authors": 260,
+      "empty_or_dash_pages_field": 3068,
+      "file": "E01_Derivatives_Options_Volatility.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "2e8978968992bb497eac98eca86e9cb72b313b0ca236dff16f32c99acfdca1e7",
+      "src_values_top": [
+        [
+          "Cros",
+          1512
+        ],
+        [
+          "arXi",
+          999
+        ],
+        [
+          "CORE",
+          673
+        ],
+        [
+          "Euro",
+          392
+        ],
+        [
+          "Open",
+          380
+        ]
+      ],
+      "unique_urls_in_file": 3956,
+      "valid_rows": 3956
+    },
+    {
+      "access_values": {
+        "?": 2113,
+        "OPEN": 2671
+      },
+      "bytes": 939658,
+      "empty_or_dash_authors": 340,
+      "empty_or_dash_pages_field": 3848,
+      "file": "E02_Fixed_Income_Rates_Credit.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "c7c4c8e3f4a4bfdb970a1189d263441d77de7d40181b10684a7e73e33c8056a0",
+      "src_values_top": [
+        [
+          "Cros",
+          1833
+        ],
+        [
+          "arXi",
+          1055
+        ],
+        [
+          "CORE",
+          976
+        ],
+        [
+          "Euro",
+          614
+        ],
+        [
+          "Open",
+          306
+        ]
+      ],
+      "unique_urls_in_file": 4784,
+      "valid_rows": 4784
+    },
+    {
+      "access_values": {
+        "?": 2132,
+        "OPEN": 2538
+      },
+      "bytes": 931509,
+      "empty_or_dash_authors": 343,
+      "empty_or_dash_pages_field": 3617,
+      "file": "E03_Forex_Commodities_CrossAsset.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "72393fb9bdf369fa7aa88b0d2d9127b41caecde6d40b55d83dc29fe409f5a1c1",
+      "src_values_top": [
+        [
+          "Cros",
+          1854
+        ],
+        [
+          "arXi",
+          882
+        ],
+        [
+          "CORE",
+          870
+        ],
+        [
+          "Euro",
+          689
+        ],
+        [
+          "Open",
+          373
+        ],
+        [
+          "Sema",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 4666,
+      "valid_rows": 4670
+    },
+    {
+      "access_values": {
+        "?": 1465,
+        "OPEN": 1948
+      },
+      "bytes": 671092,
+      "empty_or_dash_authors": 239,
+      "empty_or_dash_pages_field": 2423,
+      "file": "E04_Stochastic_Calculus_MathFinance.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "7a8752596711ecf9c24f08405d27cb7c7ae801679bcbc4fb4f1b79a5712389d4",
+      "src_values_top": [
+        [
+          "Cros",
+          1268
+        ],
+        [
+          "arXi",
+          892
+        ],
+        [
+          "CORE",
+          660
+        ],
+        [
+          "Euro",
+          489
+        ],
+        [
+          "Open",
+          104
+        ]
+      ],
+      "unique_urls_in_file": 3402,
+      "valid_rows": 3413
+    },
+    {
+      "access_values": {
+        "?": 1494,
+        "OPEN": 1763
+      },
+      "bytes": 650639,
+      "empty_or_dash_authors": 234,
+      "empty_or_dash_pages_field": 2509,
+      "file": "E05_Statistical_Arbitrage_RelativeValue.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "aebe904214e0ce0b46f6583531aa13997e657be0dd425c797da193f97316467d",
+      "src_values_top": [
+        [
+          "Cros",
+          1248
+        ],
+        [
+          "arXi",
+          683
+        ],
+        [
+          "CORE",
+          652
+        ],
+        [
+          "Euro",
+          449
+        ],
+        [
+          "Open",
+          225
+        ]
+      ],
+      "unique_urls_in_file": 3255,
+      "valid_rows": 3257
+    },
+    {
+      "access_values": {
+        "?": 1439,
+        "OPEN": 1788
+      },
+      "bytes": 623388,
+      "empty_or_dash_authors": 479,
+      "empty_or_dash_pages_field": 2629,
+      "file": "F01_MarketProfile_AuctionTheory.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "414531f1d24cf5ba74a39a5aa3241aefd8f2d264f33adb9e20986f2fed11b85b",
+      "src_values_top": [
+        [
+          "Cros",
+          1226
+        ],
+        [
+          "CORE",
+          757
+        ],
+        [
+          "arXi",
+          704
+        ],
+        [
+          "Euro",
+          537
+        ],
+        [
+          "Open",
+          3
+        ]
+      ],
+      "unique_urls_in_file": 3223,
+      "valid_rows": 3227
+    },
+    {
+      "access_values": {
+        "?": 1377,
+        "OPEN": 1416
+      },
+      "bytes": 549203,
+      "empty_or_dash_authors": 384,
+      "empty_or_dash_pages_field": 2148,
+      "file": "F02_OrderFlow_Footprint_Tape.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "789655774adf2026e8c2763e452a0d6cc3e682d8e26d796ffa3ec5cfc58e67dc",
+      "src_values_top": [
+        [
+          "Cros",
+          1175
+        ],
+        [
+          "arXi",
+          599
+        ],
+        [
+          "Euro",
+          525
+        ],
+        [
+          "CORE",
+          457
+        ],
+        [
+          "Open",
+          37
+        ]
+      ],
+      "unique_urls_in_file": 2763,
+      "valid_rows": 2793
+    },
+    {
+      "access_values": {
+        "?": 2208,
+        "OPEN": 2692
+      },
+      "bytes": 975913,
+      "empty_or_dash_authors": 639,
+      "empty_or_dash_pages_field": 3725,
+      "file": "F03_Wyckoff_VSA.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "41ab1745843148925c296d967abc5d5aa9415d553214228ce01fcbc53424cb5d",
+      "src_values_top": [
+        [
+          "Cros",
+          1850
+        ],
+        [
+          "arXi",
+          1039
+        ],
+        [
+          "CORE",
+          918
+        ],
+        [
+          "Euro",
+          781
+        ],
+        [
+          "Open",
+          312
+        ]
+      ],
+      "unique_urls_in_file": 4895,
+      "valid_rows": 4900
+    },
+    {
+      "access_values": {
+        "?": 1200,
+        "OPEN": 1591
+      },
+      "bytes": 539592,
+      "empty_or_dash_authors": 349,
+      "empty_or_dash_pages_field": 2180,
+      "file": "F04_SmartMoney_ICT.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "8d1e51d18f3fc5be9d8499876601268db18bc643e84f307e95a6d01a25e041ea",
+      "src_values_top": [
+        [
+          "Cros",
+          1075
+        ],
+        [
+          "arXi",
+          822
+        ],
+        [
+          "CORE",
+          581
+        ],
+        [
+          "Euro",
+          303
+        ],
+        [
+          "Open",
+          10
+        ]
+      ],
+      "unique_urls_in_file": 2783,
+      "valid_rows": 2791
+    },
+    {
+      "access_values": {
+        "?": 1429,
+        "OPEN": 1574
+      },
+      "bytes": 566214,
+      "empty_or_dash_authors": 584,
+      "empty_or_dash_pages_field": 2264,
+      "file": "F05_Technical_Analysis_ChartPatterns.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "c3817b5f75db9e16435f3788292e0b3806b2968b888ca88ae83c3f34e269586d",
+      "src_values_top": [
+        [
+          "Cros",
+          1220
+        ],
+        [
+          "CORE",
+          827
+        ],
+        [
+          "arXi",
+          492
+        ],
+        [
+          "Euro",
+          433
+        ],
+        [
+          "Open",
+          31
+        ]
+      ],
+      "unique_urls_in_file": 3000,
+      "valid_rows": 3003
+    },
+    {
+      "access_values": {
+        "?": 1306,
+        "OPEN": 779
+      },
+      "bytes": 401294,
+      "empty_or_dash_authors": 351,
+      "empty_or_dash_pages_field": 1348,
+      "file": "F06_Harmonic_ElliottWave.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "eddc73be67c9b5cf78cc32268864adc19864dd06db0d71c687cd1f5341e6cd2e",
+      "src_values_top": [
+        [
+          "Cros",
+          1163
+        ],
+        [
+          "CORE",
+          549
+        ],
+        [
+          "Euro",
+          328
+        ],
+        [
+          "arXi",
+          42
+        ],
+        [
+          "Open",
+          3
+        ]
+      ],
+      "unique_urls_in_file": 2083,
+      "valid_rows": 2085
+    },
+    {
+      "access_values": {
+        "?": 1229,
+        "OPEN": 957
+      },
+      "bytes": 417801,
+      "empty_or_dash_authors": 367,
+      "empty_or_dash_pages_field": 1538,
+      "file": "F07_Specialized_Trading_Schools.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "aaecb3a5fcb52baa01806731f359c6bc39aedd514be45aa9ecc3bce0d19ff19d",
+      "src_values_top": [
+        [
+          "Cros",
+          1127
+        ],
+        [
+          "CORE",
+          589
+        ],
+        [
+          "Euro",
+          305
+        ],
+        [
+          "arXi",
+          165
+        ]
+      ],
+      "unique_urls_in_file": 2184,
+      "valid_rows": 2186
+    },
+    {
+      "access_values": {
+        "?": 1376,
+        "OPEN": 1397
+      },
+      "bytes": 544560,
+      "empty_or_dash_authors": 306,
+      "empty_or_dash_pages_field": 2198,
+      "file": "F08_EventDriven_News_Trading.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "565b97cce3fd3f9b618c815d467035526a69bb8211177fbb100176f108453981",
+      "src_values_top": [
+        [
+          "Cros",
+          1218
+        ],
+        [
+          "Euro",
+          567
+        ],
+        [
+          "CORE",
+          505
+        ],
+        [
+          "arXi",
+          427
+        ],
+        [
+          "Open",
+          56
+        ]
+      ],
+      "unique_urls_in_file": 2772,
+      "valid_rows": 2773
+    },
+    {
+      "access_values": {
+        "?": 1349,
+        "OPEN": 1105
+      },
+      "bytes": 490280,
+      "empty_or_dash_authors": 297,
+      "empty_or_dash_pages_field": 1795,
+      "file": "F09_Trading_Styles_Timeframes.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "1dbb59ccf47606f10f036529a9565befad4fea82a3d89449fb7c6b2622da0d1b",
+      "src_values_top": [
+        [
+          "Cros",
+          1144
+        ],
+        [
+          "Euro",
+          602
+        ],
+        [
+          "arXi",
+          568
+        ],
+        [
+          "Open",
+          78
+        ],
+        [
+          "CORE",
+          62
+        ]
+      ],
+      "unique_urls_in_file": 2453,
+      "valid_rows": 2454
+    },
+    {
+      "access_values": {
+        "?": 1264,
+        "OPEN": 895
+      },
+      "bytes": 417097,
+      "empty_or_dash_authors": 588,
+      "empty_or_dash_pages_field": 1813,
+      "file": "F10_Chart_Types_Visualization.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "e0f940d4b3eb74e7582ddd203f4e97bad4a2f69ce8f184fff8e9818d782a23e2",
+      "src_values_top": [
+        [
+          "Cros",
+          1067
+        ],
+        [
+          "arXi",
+          592
+        ],
+        [
+          "Euro",
+          495
+        ],
+        [
+          "CORE",
+          3
+        ],
+        [
+          "Open",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 2155,
+      "valid_rows": 2159
+    },
+    {
+      "access_values": {
+        "?": 1320,
+        "OPEN": 1032
+      },
+      "bytes": 462234,
+      "empty_or_dash_authors": 346,
+      "empty_or_dash_pages_field": 1800,
+      "file": "F11_Market_Scanning_Screening.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "b704097ac1f4c694fc75a4a8f0b1bb9b6090b71750ee29d32b3d37958981d222",
+      "src_values_top": [
+        [
+          "Cros",
+          1125
+        ],
+        [
+          "arXi",
+          776
+        ],
+        [
+          "Euro",
+          447
+        ],
+        [
+          "CORE",
+          2
+        ],
+        [
+          "Open",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 2352,
+      "valid_rows": 2352
+    },
+    {
+      "access_values": {
+        "?": 1758,
+        "OPEN": 1516
+      },
+      "bytes": 662513,
+      "empty_or_dash_authors": 326,
+      "empty_or_dash_pages_field": 2387,
+      "file": "G01_Fundamental_Analysis_Valuation.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "84bacf9f8c225faeae43433de0b057512ec6694a83801557822f5e8bc82cec51",
+      "src_values_top": [
+        [
+          "Cros",
+          1517
+        ],
+        [
+          "arXi",
+          783
+        ],
+        [
+          "Euro",
+          701
+        ],
+        [
+          "CORE",
+          139
+        ],
+        [
+          "Open",
+          133
+        ],
+        [
+          "Sema",
+          1
+        ]
+      ],
+      "unique_urls_in_file": 3271,
+      "valid_rows": 3274
+    },
+    {
+      "access_values": {
+        "?": 1767,
+        "OPEN": 1646
+      },
+      "bytes": 662993,
+      "empty_or_dash_authors": 368,
+      "empty_or_dash_pages_field": 2816,
+      "file": "G02_Macro_Intermarket_CentralBanking.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "a963bbaa15be778aabd1cfbad7a1f9075a1819f9a607c1b2d6b1f2aaf8ed8584",
+      "src_values_top": [
+        [
+          "Cros",
+          1529
+        ],
+        [
+          "Euro",
+          675
+        ],
+        [
+          "arXi",
+          615
+        ],
+        [
+          "CORE",
+          436
+        ],
+        [
+          "Open",
+          158
+        ]
+      ],
+      "unique_urls_in_file": 3413,
+      "valid_rows": 3413
+    },
+    {
+      "access_values": {
+        "?": 1542,
+        "OPEN": 1073
+      },
+      "bytes": 525058,
+      "empty_or_dash_authors": 167,
+      "empty_or_dash_pages_field": 2048,
+      "file": "G03_Behavioral_Finance_Decision.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "c7150ceded0a93ba32f3ccd82496e7adcca4b48a0f8fedf55b11fa3f3d5134c0",
+      "src_values_top": [
+        [
+          "Cros",
+          1277
+        ],
+        [
+          "Euro",
+          705
+        ],
+        [
+          "arXi",
+          552
+        ],
+        [
+          "Open",
+          42
+        ],
+        [
+          "CORE",
+          39
+        ]
+      ],
+      "unique_urls_in_file": 2611,
+      "valid_rows": 2615
+    },
+    {
+      "access_values": {
+        "?": 1799,
+        "OPEN": 2062
+      },
+      "bytes": 802795,
+      "empty_or_dash_authors": 199,
+      "empty_or_dash_pages_field": 2878,
+      "file": "H01_Crypto_DeFi_OnChain.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "667bbb8f74d9e93a998f59383f23db4f253c33e190f6a739938363d574c38e59",
+      "src_values_top": [
+        [
+          "Cros",
+          1651
+        ],
+        [
+          "arXi",
+          1018
+        ],
+        [
+          "Euro",
+          687
+        ],
+        [
+          "Open",
+          417
+        ],
+        [
+          "CORE",
+          87
+        ],
+        [
+          "Sema",
+          1
+        ]
+      ],
+      "unique_urls_in_file": 3860,
+      "valid_rows": 3861
+    },
+    {
+      "access_values": {
+        "?": 1639,
+        "OPEN": 1307
+      },
+      "bytes": 609981,
+      "empty_or_dash_authors": 276,
+      "empty_or_dash_pages_field": 1899,
+      "file": "H02_TradingSystems_Engineering.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "b69cf00c523f859b9d5dceb1e604d3bf910e390d1b092c1c2619055960ab6eb7",
+      "src_values_top": [
+        [
+          "Cros",
+          1522
+        ],
+        [
+          "arXi",
+          727
+        ],
+        [
+          "Euro",
+          570
+        ],
+        [
+          "Open",
+          73
+        ],
+        [
+          "CORE",
+          54
+        ]
+      ],
+      "unique_urls_in_file": 2945,
+      "valid_rows": 2946
+    },
+    {
+      "access_values": {
+        "?": 2042,
+        "OPEN": 1910
+      },
+      "bytes": 816133,
+      "empty_or_dash_authors": 367,
+      "empty_or_dash_pages_field": 2910,
+      "file": "H03_Regulation_Compliance_Integrity.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "93cdd73216a8fdb340f81d5885acf03fc35786e65f74ebde06cc70810fe32977",
+      "src_values_top": [
+        [
+          "Cros",
+          1676
+        ],
+        [
+          "Euro",
+          1030
+        ],
+        [
+          "arXi",
+          589
+        ],
+        [
+          "Open",
+          399
+        ],
+        [
+          "CORE",
+          258
+        ]
+      ],
+      "unique_urls_in_file": 3950,
+      "valid_rows": 3952
+    },
+    {
+      "access_values": {
+        "?": 1157,
+        "OPEN": 822
+      },
+      "bytes": 390030,
+      "empty_or_dash_authors": 282,
+      "empty_or_dash_pages_field": 1362,
+      "file": "H04_PropFirm_Retail_Grid.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "21b84edf441a74c733917edda2406039266161a5c8f5ab86e29f9280007f8e66",
+      "src_values_top": [
+        [
+          "Cros",
+          1044
+        ],
+        [
+          "arXi",
+          500
+        ],
+        [
+          "Euro",
+          376
+        ],
+        [
+          "CORE",
+          35
+        ],
+        [
+          "Open",
+          24
+        ]
+      ],
+      "unique_urls_in_file": 1979,
+      "valid_rows": 1979
+    },
+    {
+      "access_values": {
+        "?": 1472,
+        "OPEN": 899
+      },
+      "bytes": 468371,
+      "empty_or_dash_authors": 367,
+      "empty_or_dash_pages_field": 1769,
+      "file": "H05_MarketData_Feeds_Architecture.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "c477efd74e587fafcf8f5c706fe80323f5e4965dac244d724d27788b522948ca",
+      "src_values_top": [
+        [
+          "Cros",
+          1301
+        ],
+        [
+          "arXi",
+          558
+        ],
+        [
+          "Euro",
+          435
+        ],
+        [
+          "CORE",
+          53
+        ],
+        [
+          "Open",
+          24
+        ]
+      ],
+      "unique_urls_in_file": 2371,
+      "valid_rows": 2371
+    },
+    {
+      "access_values": {
+        "?": 1411,
+        "OPEN": 1292
+      },
+      "bytes": 543568,
+      "empty_or_dash_authors": 290,
+      "empty_or_dash_pages_field": 2012,
+      "file": "H06_Exchange_Connectivity_API_OMS.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "e85f4662b26b993466cb449bfdfd8267707e5b2018fb0fa7fc83c40088034046",
+      "src_values_top": [
+        [
+          "Cros",
+          1274
+        ],
+        [
+          "arXi",
+          840
+        ],
+        [
+          "Euro",
+          587
+        ],
+        [
+          "Open",
+          2
+        ]
+      ],
+      "unique_urls_in_file": 2703,
+      "valid_rows": 2703
+    },
+    {
+      "access_values": {
+        "?": 1431,
+        "OPEN": 1277
+      },
+      "bytes": 570055,
+      "empty_or_dash_authors": 244,
+      "empty_or_dash_pages_field": 1815,
+      "file": "H07_Network_Infrastructure_DataCenters.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "8138a37183e03272e79c11106b847c9e1b55401f155fde466e0f5bd28f6f1a6b",
+      "src_values_top": [
+        [
+          "Cros",
+          1334
+        ],
+        [
+          "arXi",
+          727
+        ],
+        [
+          "Euro",
+          430
+        ],
+        [
+          "CORE",
+          111
+        ],
+        [
+          "Open",
+          106
+        ]
+      ],
+      "unique_urls_in_file": 2694,
+      "valid_rows": 2708
+    },
+    {
+      "access_values": {
+        "?": 991,
+        "OPEN": 474
+      },
+      "bytes": 285407,
+      "empty_or_dash_authors": 243,
+      "empty_or_dash_pages_field": 911,
+      "file": "H08_Trading_Platforms_Tools.md",
+      "malformed_examples": [],
+      "malformed_rows": 0,
+      "sha256": "79e94eca461fa294aa339a42d1bbd8429c9b8172cb3adeed75c880bf0fc8875c",
+      "src_values_top": [
+        [
+          "Cros",
+          982
+        ],
+        [
+          "arXi",
+          409
+        ],
+        [
+          "Euro",
+          72
+        ],
+        [
+          "CORE",
+          1
+        ],
+        [
+          "Open",
+          1
+        ]
+      ],
+      "unique_urls_in_file": 1465,
+      "valid_rows": 1465
+    }
+  ],
+  "totals": {
+    "files": 50,
+    "malformed_rows": 0,
+    "src_short_suspects_top": [
+      [
+        "Cros",
+        82841
+      ],
+      [
+        "arXi",
+        42304
+      ],
+      [
+        "Euro",
+        38899
+      ],
+      [
+        "Open",
+        37710
+      ],
+      [
+        "CORE",
+        34821
+      ],
+      [
+        "Sema",
+        44
+      ]
+    ],
+    "total_bytes": 48946645,
+    "unique_urls": 176813,
+    "url_occurrence_histogram": {
+      "1": 130416,
+      "10": 4,
+      "11": 3,
+      "12": 2,
+      "13": 5,
+      "14": 3,
+      "18": 1,
+      "2": 35577,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "28": 1,
+      "3": 8909,
+      "38": 1,
+      "4": 1547,
+      "5": 282,
+      "6": 46,
+      "7": 8,
+      "8": 4,
+      "9": 1
+    },
+    "valid_rows": 236619
+  }
+}
