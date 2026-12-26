@@ -6,7 +6,9 @@ BASE = "https://api.core.ac.uk/v3/search/works"
 
 def search(query, limit=RESULTS_PER_QUERY):
     key = API_KEYS.get("core", "")
-    if not key: return []
+    if not key:
+        log.warning("CORE: skipped -- no CORE_API_KEY configured (set it in .env)")
+        return []
     session = requests.Session()
     session.headers.update({"Authorization": "Bearer " + key})
     results = []

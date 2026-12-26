@@ -101,6 +101,8 @@ def _item_line(item):
     acc     = item.get("access_level","UNKNOWN")
     acc_tag = ACCESS_ICONS.get(acc, "?")
     kws     = _safe(item.get("keywords"), 150)
+    # Provenance: the exact taxonomy query that fetched this item.
+    query   = _safe(item.get("_query") or item.get("query"), 120)
 
     link = "[LINK](" + url + ")" if url and url != "-" else "NO-LINK"
 
@@ -116,14 +118,15 @@ def _item_line(item):
         " | " + acc_tag +
         " | " + kws +
         " | " + (ab if ab != "-" else "") +
+        " | " + query +
         " | " + link + " |"
     )
 
 TABLE_HEADER = (
     "| Title | Authors | Year | Pages | Venue | Type"
-    " | Cited | Src | Access | Keywords | Abstract | Link |\n"
+    " | Cited | Src | Access | Keywords | Abstract | Query | Link |\n"
     "|-------|---------|------|-------|-------|------"
-    "|-------|-----|--------|---------|----------|------|"
+    "|-------|-----|--------|---------|----------|------|-------|------|"
 )
 
 def _write(path, content):
@@ -242,6 +245,26 @@ def build_statistics(categorized, stats):
     for k, v in sorted(acc_counts.items(), key=lambda x:-x[1]):
         lines.append("| " + k + " | " + str(v) + " |")
     lines.append("")
+    # Exact per-query coverage (provenance-based; Phase-1).
+    per_query = stats.get("per_query") or {}
+    lines.append("## Per-Query Coverage (exact, from provenance)")
+    lines.append("")
+    zero_q = []
+    for cat_id, queries in CATEGORIES.items():
+        for q in queries:
+            if per_query.get(cat_id + "::" + q, 0) == 0:
+                zero_q.append((cat_id, q))
+    total_q = sum(len(v) for v in CATEGORIES.values())
+    lines.append(f"Queries: {total_q} | with at least one fetched item: "
+                 f"{total_q - len(zero_q)} | zero: {len(zero_q)}")
+    lines.append("")
+    if zero_q:
+        lines.append("### Zero-hit queries")
+        lines.append("")
+        for cat_id, q in zero_q:
+            lines.append("- `" + cat_id + "` — " + q)
+        lines.append("")
+
     lines.append("## Top 50 Most Cited Items")
     lines.append("")
     all_items = []
@@ -375,6 +398,7 @@ def build_readme():
         "| Access | OPEN=free, PARTIAL=abstract free, PAYWALL=subscription needed |",
         "| Keywords | Author-provided keywords |",
         "| Abstract | Short excerpt |",
+        "| Query | Exact taxonomy query that fetched this item (provenance) |",
         "| Link | Direct URL (click to open) |",
         "",
         "## 50 Categories in 8 Blocks",

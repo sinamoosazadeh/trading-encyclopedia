@@ -128,11 +128,25 @@ def main():
             f"{open_n / len(rows) * 100:.1f}% | {trunc / len(rows) * 100:.1f}% |"
         )
     lines.append("")
-    lines.append("## Per-query zero/low hits (proxy, see module docstring)")
+    lines.append("## Per-query zero/low hits (exact if Query column present, else title proxy)")
     lines.append("")
+    # Exact mode when the tables carry a Query (provenance) column
+    # (md_builder Phase-1 format); title-proxy mode for legacy tables.
+    exact_seen = set()
+    for cat, rows in rows_by_cat.items():
+        for r in rows:
+            q = (r.get("Query") or "").strip()
+            if q and q != "-":
+                exact_seen.add((cat, q))
+    exact_mode = len(exact_seen) >= 100
     zero = []
     low = []
     for cat, queries in CATEGORIES.items():
+        if exact_mode:
+            for q in queries:
+                if (cat, q) not in exact_seen:
+                    zero.append((cat, q))
+            continue
         titles_lower = [r["_title"].lower() for r in rows_by_cat.get(cat, [])]
         for q in queries:
             hits = query_hits(q, titles_lower)
@@ -140,6 +154,8 @@ def main():
                 zero.append((cat, q))
             elif hits <= 2:
                 low.append((cat, q, hits))
+    if exact_mode:
+        lines.append("- Mode: EXACT (Query provenance column present)")
     total_q = sum(len(v) for v in CATEGORIES.values())
     lines.append(f"- Queries total: {total_q}")
     lines.append(f"- Zero-hit queries: {len(zero)}")
