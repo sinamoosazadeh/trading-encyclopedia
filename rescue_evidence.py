@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
-"""Phase-5 rescue evidence harvester (bulk, resumable).
+"""Phase-5 rescue evidence harvester v2 (bulk, resumable).
 
 For each URL queued by rescue_screen.py, re-fetch REAL evidence
 (abstract/metadata) from the six original source APIs only:
 Crossref, arXiv, EuropePMC, CORE, OpenAlex, Semantic Scholar.
 Keys are read from the local gitignored .env (CORE_API_KEY,
-OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY, SPRINGER_* are not used
-here because Springer is not one of the six corpus sources;
-CONTACT_EMAIL is used for Crossref polite pool if set).
+OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY; CONTACT_EMAIL for the
+Crossref polite pool). Springer is not a corpus source and is not
+called.
 
-Resumable: URLs already present in the output JSONL are skipped
-unless they are recorded fetch_failed and --retry-failed is given.
-Each record carries evidence_level in {abstract, metadata_only,
-fetch_failed} plus the source actually used and a short error class
-on failure. No verdict is made here: relevance adjudication happens
-in the audit step on top of this evidence.
+v2 fixes learned from run off0 (see PHASE5_RESCUE_STATUS_FA.md):
+- Landing-page URLs without DOI/OpenAlex/arXiv ids now fall back to
+  TITLE search (OpenAlex -> Crossref -> EuropePMC) using the stored
+  title, accepted only under a strict title-containment check, so a
+  wrong-paper match cannot silently become evidence.
+- arXiv-API calls are spaced >=3s apart per host (arXiv etiquette);
+  arXiv items try OpenAlex via the arXiv DOI (10.48550/arXiv.*)
+  first, which is far less rate-limited.
+- HTTP 429/503 are retried once honouring Retry-After (capped 30s);
+  per-host minimum intervals apply to every API host.
+- Errors record the HTTP status code; an empty attempt list is
+  recorded explicitly as no_identifier_or_title.
 
-Usage:
-  python3 rescue_evidence.py --queue ACCEPT_CANDIDATE --limit 100
-  python3 rescue_evidence.py --urls-file output/phase5/calibration.jsonl --limit 6
-Network: requires open egress to the six APIs (not available in some
-sandboxes); failures are recorded honestly per URL.
+Resumable: URLs already in the output JSONL are skipped unless
+fetch_failed and --retry-failed is given. Records carry
+evidence_level in {abstract, metadata_only, fetch_failed},
+source_used, match_method (identifier|title_search), and errors.
+No relevance verdict is made here.
 """
 import argparse
 import gzip
@@ -38,8 +44,15 @@ DOI_RE = re.compile(r"(10\.\d{4,9}/[^\s?#\"']+)")
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})")
 CORE_RE = re.compile(r"core\.ac\.uk/(?:works|download)/(\d+)")
 OPENALEX_RE = re.compile(r"openalex\.org/(W\d+)")
-EPMC_RE = re.compile(r"europepmc\.org/article/([A-Z]+)/([^/\s]+)")
-S2_RE = re.compile(r"semanticscholar\.org/paper/([^/\s]+)")
+HOST_INTERVAL = {
+    "export.arxiv.org": 3.0,
+    "api.openalex.org": 0.15,
+    "api.crossref.org": 0.15,
+    "www.ebi.ac.uk": 0.2,
+    "api.core.ac.uk": 0.25,
+    "api.semanticscholar.org": 1.0,
+}
+_last = {}
 
 
 def load_dotenv(path=".env"):
@@ -68,11 +81,45 @@ def extract_arxiv(url: str):
     return m.group(1) if m else None
 
 
+def arxiv_doi(aid: str):
+    return f"10.48550/arXiv.{aid}"
+
+
+def _throttle(host):
+    nxt = _last.get(host, 0.0)
+    now = time.time()
+    if nxt > now:
+        time.sleep(nxt - now)
+    _last[host] = time.time() + HOST_INTERVAL.get(host, 0.15)
+
+
+def http_get(url, headers=None, timeout=20):
+    """GET bytes with one 429/503 retry honouring Retry-After."""
+    host = urllib.parse.urlparse(url).hostname or ""
+    last_exc = None
+    for attempt in range(2):
+        _throttle(host)
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "trading-encyclopedia-rescue/0.2", **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last_exc = e
+            if e.code in (429, 503) and attempt == 0:
+                ra = e.headers.get("Retry-After", "5") if e.headers else "5"
+                try:
+                    wait = min(float(ra), 30.0)
+                except ValueError:
+                    wait = 5.0
+                time.sleep(wait)
+                continue
+            raise
+    raise last_exc
+
+
 def fetch_json(url, headers=None, timeout=20):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "trading-encyclopedia-rescue/0.1", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+    return json.loads(http_get(url, headers, timeout).decode("utf-8", "replace"))
 
 
 def strip_jats(text):
@@ -91,10 +138,27 @@ def inv_index_to_text(inv):
     return " ".join(w for _, w in sorted(words)) or None
 
 
+def _norm_tokens(s):
+    return set(re.findall(r"[a-z0-9]+", (s or "").lower()))
+
+
+def title_contained(stored: str, fetched: str) -> bool:
+    """True when (nearly) all stored-title tokens appear in fetched.
+
+    Stored titles may be truncated, hence containment in the stored
+    direction rather than symmetric Jaccard.
+    """
+    a, b = _norm_tokens(stored), _norm_tokens(fetched)
+    if len(a) < 3 or not b:
+        return False
+    return len(a & b) / len(a) >= 0.9
+
+
 def ev_crossref(doi, timeout):
-    q = {"mailto": os.getenv("TRADING_ENCYCLOPEDIA_CONTACT_EMAIL", "")}
-    url = ("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
-           + ("?" + urllib.parse.urlencode(q) if q["mailto"] else ""))
+    mail = os.getenv("TRADING_ENCYCLOPEDIA_CONTACT_EMAIL", "")
+    url = ("https://api.crossref.org/works/"
+           + urllib.parse.quote(doi, safe="")
+           + (f"?mailto={urllib.parse.quote(mail)}" if mail else ""))
     m = fetch_json(url, timeout=timeout)["message"]
     year = None
     try:
@@ -107,12 +171,25 @@ def ev_crossref(doi, timeout):
             "year": year, "cited": m.get("is-referenced-by-count")}
 
 
+def ev_crossref_title(title, timeout):
+    mail = os.getenv("TRADING_ENCYCLOPEDIA_CONTACT_EMAIL", "")
+    q = {"query.title": title, "rows": "3"}
+    if mail:
+        q["mailto"] = mail
+    url = "https://api.crossref.org/works?" + urllib.parse.urlencode(q)
+    items = fetch_json(url, timeout=timeout)["message"].get("items") or []
+    for it in items:
+        t = (it.get("title") or [None])[0]
+        if t and title_contained(title, t):
+            ev = ev_crossref(it["DOI"], timeout)
+            ev["match_method"] = "title_search"
+            return ev
+    raise ValueError("title_search_no_match")
+
+
 def ev_arxiv(aid, timeout):
-    url = ("https://export.arxiv.org/api/query?id_list=" + aid)
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "trading-encyclopedia-rescue/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
+    url = "https://export.arxiv.org/api/query?id_list=" + aid
+    raw = http_get(url, timeout=timeout)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     e = ET.fromstring(raw).find("a:entry", ns)
     if e is None:
@@ -133,25 +210,60 @@ def ev_openalex(doi, wid, timeout):
     if key:
         url += ("&" if "?" in url else "?") + "api_key=" + urllib.parse.quote(key)
     w = fetch_json(url, timeout=timeout)
-    return {"title": w.get("title"), "abstract": inv_index_to_text(
-        w.get("abstract_inverted_index")), "venue": None,
-        "year": w.get("publication_year"),
-        "cited": w.get("cited_by_count")}
+    return {"title": w.get("title"),
+            "abstract": inv_index_to_text(w.get("abstract_inverted_index")),
+            "venue": None, "year": w.get("publication_year"),
+            "cited": w.get("cited_by_count")}
+
+
+def ev_openalex_title(title, timeout):
+    key = os.getenv("OPENALEX_API_KEY", "")
+    q = {"search": title, "per-page": "3"}
+    if key:
+        q["api_key"] = key
+    url = "https://api.openalex.org/works?" + urllib.parse.urlencode(q)
+    for w in fetch_json(url, timeout=timeout).get("results") or []:
+        if w.get("title") and title_contained(title, w["title"]):
+            ev = {"title": w.get("title"),
+                  "abstract": inv_index_to_text(
+                      w.get("abstract_inverted_index")),
+                  "venue": None, "year": w.get("publication_year"),
+                  "cited": w.get("cited_by_count"),
+                  "match_method": "title_search"}
+            return ev
+    raise ValueError("title_search_no_match")
 
 
 def ev_europepmc(doi, timeout):
-    q = urllib.parse.urlencode({"query": f"DOI:{doi}",
-                                  "format": "json", "resultType": "core"})
+    q = urllib.parse.urlencode({"query": f"DOI:{doi}", "format": "json",
+                                  "resultType": "core"})
     d = fetch_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
                    + q, timeout=timeout)
     res = (d.get("resultList") or {}).get("result") or []
     if not res:
         raise ValueError("europepmc no result")
     r = res[0]
+    ji = r.get("journalInfo") if isinstance(r.get("journalInfo"), dict) else {}
     return {"title": r.get("title"), "abstract": r.get("abstractText"),
-            "venue": r.get("journalInfo", {}).get("journal", {}).get("title")
-            if isinstance(r.get("journalInfo"), dict) else None,
+            "venue": (ji.get("journal") or {}).get("title"),
             "year": r.get("pubYear"), "cited": r.get("citedByCount")}
+
+
+def ev_europepmc_title(title, timeout):
+    q = urllib.parse.urlencode(
+        {"query": f'TITLE:"{title}"', "format": "json",
+         "resultType": "core", "pageSize": "3"})
+    d = fetch_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
+                   + q, timeout=timeout)
+    for r in (d.get("resultList") or {}).get("result") or []:
+        if r.get("title") and title_contained(title, r["title"]):
+            ev = ev_europepmc(r["doi"], timeout) if r.get("doi") else {
+                "title": r.get("title"), "abstract": r.get("abstractText"),
+                "venue": None, "year": r.get("pubYear"),
+                "cited": r.get("citedByCount")}
+            ev["match_method"] = "title_search"
+            return ev
+    raise ValueError("title_search_no_match")
 
 
 def ev_core(core_id, doi, timeout):
@@ -181,47 +293,69 @@ def ev_s2(doi, timeout):
             "cited": w.get("citationCount")}
 
 
-def fetch_evidence(url, preferred_src, timeout):
+def _err_name(name, e):
+    if isinstance(e, urllib.error.HTTPError):
+        return f"{name}:HTTP{e.code}"
+    return f"{name}:{type(e).__name__}"
+
+
+def fetch_evidence(url, preferred_src, title, timeout):
     doi = extract_doi(url)
     aid = extract_arxiv(url)
     core_id = m.group(1) if (m := CORE_RE.search(url)) else None
     oa_id = m.group(1) if (m := OPENALEX_RE.search(url)) else None
+    adoi = arxiv_doi(aid) if aid else None
     attempts = []
-    if aid:
-        attempts.append(("arXiv", lambda: ev_arxiv(aid, timeout)))
-    if preferred_src == "Crossref" and doi:
-        attempts.append(("Crossref", lambda: ev_crossref(doi, timeout)))
-    if preferred_src == "EuropePMC" and doi:
-        attempts.append(("EuropePMC", lambda: ev_europepmc(doi, timeout)))
-    if preferred_src == "CORE" and (core_id or doi):
-        attempts.append(("CORE", lambda: ev_core(core_id, doi, timeout)))
-    if preferred_src == "OpenAlex" and (doi or oa_id):
-        attempts.append(("OpenAlex", lambda: ev_openalex(doi, oa_id, timeout)))
-    if preferred_src == "SemanticScholar" and doi:
-        attempts.append(("SemanticScholar", lambda: ev_s2(doi, timeout)))
-    if core_id and all(n != "CORE" for n, _ in attempts):
-        attempts.append(("CORE", lambda: ev_core(core_id, doi, timeout)))
-    # fallbacks in a fixed order
-    for name, fn in [("Crossref", lambda: ev_crossref(doi, timeout)),
-                     ("OpenAlex", lambda: ev_openalex(doi, oa_id, timeout)),
-                     ("EuropePMC", lambda: ev_europepmc(doi, timeout)),
-                     ("SemanticScholar", lambda: ev_s2(doi, timeout))]:
-        if doi and all(n != name for n, _ in attempts):
+
+    def add(name, fn):
+        if all(n != name for n, _ in attempts):
             attempts.append((name, fn))
+
+    if aid:
+        add("OpenAlex", lambda: ev_openalex(adoi, None, timeout))
+        add("arXiv", lambda: ev_arxiv(aid, timeout))
+        add("Crossref", lambda: ev_crossref(adoi, timeout))
+    if preferred_src == "Crossref" and doi:
+        add("Crossref", lambda: ev_crossref(doi, timeout))
+    if preferred_src == "EuropePMC" and doi:
+        add("EuropePMC", lambda: ev_europepmc(doi, timeout))
+    if preferred_src == "CORE" and (core_id or doi):
+        add("CORE", lambda: ev_core(core_id, doi, timeout))
+    if preferred_src == "OpenAlex" and (doi or oa_id):
+        add("OpenAlex", lambda: ev_openalex(doi, oa_id, timeout))
+    if preferred_src == "SemanticScholar" and doi:
+        add("SemanticScholar", lambda: ev_s2(doi, timeout))
+    if doi:
+        for name, fn in [("Crossref", lambda: ev_crossref(doi, timeout)),
+                         ("OpenAlex", lambda: ev_openalex(doi, oa_id, timeout)),
+                         ("EuropePMC", lambda: ev_europepmc(doi, timeout)),
+                         ("SemanticScholar", lambda: ev_s2(doi, timeout))]:
+            add(name, fn)
+    if core_id:
+        add("CORE", lambda: ev_core(core_id, doi, timeout))
+    if title:
+        add("OpenAlex", lambda: ev_openalex_title(title, timeout))
+        add("Crossref", lambda: ev_crossref_title(title, timeout))
+        add("EuropePMC", lambda: ev_europepmc_title(title, timeout))
+
     errors = []
     for name, fn in attempts:
         try:
             ev = fn()
+            ev.setdefault("match_method", "identifier")
             ev["source_used"] = name
             ev["evidence_level"] = "abstract" if ev.get("abstract") \
                 else "metadata_only"
-            ev["doi"] = doi
+            ev["doi"] = doi or adoi
             ev["arxiv_id"] = aid
             return ev
-        except Exception as e:  # noqa: BLE001 - record class, keep going
-            errors.append(f"{name}:{type(e).__name__}")
+        except Exception as e:  # noqa: BLE001 - record and keep going
+            errors.append(_err_name(name, e))
+    if not attempts:
+        errors.append("no_identifier_or_title")
     return {"source_used": None, "evidence_level": "fetch_failed",
-            "doi": doi, "arxiv_id": aid, "errors": errors}
+            "match_method": None, "doi": doi or adoi, "arxiv_id": aid,
+            "errors": errors}
 
 
 def load_targets(args):
@@ -231,15 +365,18 @@ def load_targets(args):
                 encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
-                out.append((r["url"], r.get("src") or r.get("source") or ""))
+                out.append((r["url"], r.get("src") or r.get("source") or "",
+                            (r.get("stored") or {}).get("title", "")))
         return out
     out = []
     with gzip.open("output/phase5/screening.tsv.gz", "rt",
                    encoding="utf-8") as f:
         for line in f:
-            url, q, _why, src = line.rstrip("\n").split("\t")
+            parts = line.rstrip("\n").split("\t")
+            url, q, _why, src = parts[:4]
+            title = parts[4] if len(parts) > 4 else ""
             if q == args.queue:
-                out.append((url, src))
+                out.append((url, src, title))
     return out
 
 
@@ -251,12 +388,13 @@ def main():
     ap.add_argument("--offset", type=int, default=0,
                     help="skip this many queue entries before slicing")
     ap.add_argument("--timeout", type=float, default=20.0)
-    ap.add_argument("--delay", type=float, default=0.2)
+    ap.add_argument("--delay", type=float, default=0.0,
+                    help="extra seconds between URLs (host limits apply anyway)")
     ap.add_argument("--out", default="output/phase5/evidence_bulk.jsonl")
     ap.add_argument("--retry-failed", action="store_true")
     args = ap.parse_args()
     load_dotenv()
-    targets = load_targets(args)
+    targets = load_targets(args)[args.offset:]
     done = {}
     outp = pathlib.Path(args.out)
     if outp.exists():
@@ -264,15 +402,14 @@ def main():
             if line.strip():
                 r = json.loads(line)
                 done[r["url"]] = r.get("evidence_level")
-    targets = targets[args.offset:]
-    todo = [(u, s) for u, s in targets
+    todo = [(u, s, t) for u, s, t in targets
             if u not in done or (args.retry_failed
                                  and done[u] == "fetch_failed")][:args.limit]
     outp.parent.mkdir(parents=True, exist_ok=True)
     counts = {"abstract": 0, "metadata_only": 0, "fetch_failed": 0}
     with outp.open("a", encoding="utf-8") as fh:
-        for i, (url, src) in enumerate(todo, 1):
-            ev = fetch_evidence(url, src, args.timeout)
+        for i, (url, src, title) in enumerate(todo, 1):
+            ev = fetch_evidence(url, src, title, args.timeout)
             ev["url"] = url
             ev["preferred_src"] = src
             fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
