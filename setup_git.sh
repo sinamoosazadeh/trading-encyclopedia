@@ -1,27 +1,14 @@
 #!/bin/bash
-# Setup Git for Trading Encyclopedia
-# Run once before first git_sync.py
-
-cd ~/encyclopedia
-
-echo "Setting up Git..."
-git init 2>/dev/null || true
+# One-time local Git configuration for a clone of trading-encyclopedia.
+# Safe to re-run: it never overwrites repository files (including .gitignore)
+# and never handles tokens/passwords. Authentication is via your credential
+# helper / `gh auth login` (see https://cli.github.com/).
+set -euo pipefail
+cd "$(dirname "$0")"
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+  git init
+fi
 git remote remove origin 2>/dev/null || true
 git remote add origin https://github.com/sinamoosazadeh/trading-encyclopedia.git
-git config user.email "sinamoosazadeh@github.com"
-git config user.name "Sina Moosazadeh"
-
-# Create .gitignore
-cat > .gitignore << EOF
-data/
-__pycache__/
-*.pyc
-*.tmp
-run.log
-preflight_report.json
-EOF
-
-echo "Git configured."
-echo ""
-echo "Next time you push, enter your GitHub token as password."
-echo "Repo: https://github.com/sinamoosazadeh/trading-encyclopedia"
+echo "Origin set to https://github.com/sinamoosazadeh/trading-encyclopedia.git"
+echo "Authenticate with: gh auth login   (never paste tokens into scripts)"

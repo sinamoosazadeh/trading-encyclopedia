@@ -1,69 +1,116 @@
-# Statistics
+# Statistics (Phase-2 canonical corpus)
 
-> Generated: 2026-10-15 15:03
+- Generated: 2026-12-26 (Phase 2/3/4 release promotion)
+- Total rows (cat,url,query): **1611**
+- Unique URLs (approx. by (cat,url) dedup in audit): see COVERAGE_AUDIT.md
+- Queries covered: **387 / 1661 (23.3%)**
 
-## By Category
+## By source
 
-| Category | Items |
-|----------|------:|
-| Optimization & Calibration | 11903 |
-| Simulation & Synthetic Data | 8218 |
-| Prediction & Forecasting | 17303 |
-| Backtesting & Strategy Validation | 7801 |
-| Probability Statistics & Econometrics | 16167 |
-| Machine Learning in Finance | 10406 |
-| Deep Learning & Neural Networks | 6180 |
-| Reinforcement Learning & Control | 5013 |
-| NLP Sentiment & Alternative Data | 6482 |
-| Market Microstructure & Order Book | 5650 |
-| Liquidity Order Flow & Informed Trading | 6270 |
-| Market Impact & Execution | 4311 |
-| HFT & Market Making | 4733 |
-| Algorithmic & Systematic Trading | 4348 |
-| Trade Lifecycle Clearing & Settlement | 4666 |
-| Market Participation Modes & Accounts | 4545 |
-| Portfolio Construction & Optimization | 4628 |
-| Covariance Estimation & Factor Models | 4790 |
-| Risk Management Tail Risk & Stress | 5411 |
-| Position Sizing Kelly & Capital Allocation | 3862 |
-| Factor Investing Alpha & Anomalies | 5550 |
-| Performance Measurement & Attribution | 3220 |
-| Trading Journal & Trader Development | 3072 |
-| Derivatives Options & Volatility | 3956 |
-| Fixed Income Rates & Credit | 4784 |
-| Forex Commodities & Cross-Asset | 4670 |
-| Stochastic Calculus & Mathematical Finance | 3413 |
-| Statistical Arbitrage & Relative Value | 3257 |
-| Market Profile & Auction Theory | 3227 |
-| Order Flow Footprint & Tape Reading | 2793 |
-| Wyckoff Method & VSA | 4900 |
-| Smart Money Concepts & ICT | 2791 |
-| Technical Analysis & Chart Patterns | 3003 |
-| Harmonic Patterns & Elliott Wave | 2085 |
-| Specialized Trading Schools | 2186 |
-| Event-Driven & News-Based Trading | 2773 |
-| Trading Styles & Timeframes | 2454 |
-| Chart Types & Price Visualization | 2159 |
-| Market Scanning & Signal Discovery | 2352 |
-| Fundamental Analysis & Valuation | 3274 |
-| Macroeconomics Intermarket & Central Banking | 3413 |
-| Behavioral Finance & Decision Theory | 2615 |
-| Cryptocurrency DeFi & On-Chain | 3861 |
-| Trading Systems Engineering | 2946 |
-| Regulation Compliance & Market Integrity | 3952 |
-| Prop-Firm Retail & Grid Trading | 1979 |
-| Market Data Levels Feeds & Architecture | 2371 |
-| Exchange Connectivity APIs & OMS | 2703 |
-| Network Infrastructure & Data Centers | 2708 |
-| Trading Platforms & Tools | 1465 |
+| Source | Rows |
+|---|---:|
+| GitHub | 1408 |
+| Wikipedia | 23 |
+| Crossref | 19 |
+| Nasdaq Trader | 14 |
+| CME Group | 13 |
+| Interactive Brokers | 10 |
+| U.S. SEC | 9 |
+| NYSE (ICE) | 8 |
+| Equinix | 8 |
+| MetaQuotes | 7 |
+| ESMA | 6 |
+| BIS | 6 |
+| Databento | 6 |
+| Binance (GitHub) | 6 |
+| BIS / CPMI-IOSCO | 5 |
+| DTCC | 4 |
+| Federal Reserve / OCC / FDIC | 4 |
+| Federal Reserve Bank of St. Louis | 4 |
+| TradingView | 4 |
+| FIX Trading Community | 4 |
+| Euroclear | 3 |
+| Federal Reserve | 3 |
+| FATF | 3 |
+| U.S. CFTC | 3 |
+| Bloomberg (open docs) | 3 |
+| Eurex (Deutsche Börse) | 2 |
+| Federal Reserve Bank of New York | 2 |
+| International Monetary Fund | 2 |
+| Deribit | 2 |
+| European Union (EUR-Lex) | 2 |
+| FCA (UK) | 2 |
+| Coinbase (GitHub) | 2 |
+| arXiv | 1 |
+| Euroclear UK & International | 1 |
+| Swift | 1 |
+| Bank of England | 1 |
+| BIS / BCBS | 1 |
+| Financial Stability Board | 1 |
+| IOSCO | 1 |
+| Bloomberg Professional | 1 |
+| ICE Data Services | 1 |
+| LSEG / Refinitiv (GitHub) | 1 |
+| Alpaca | 1 |
+| CCXT | 1 |
+| Coinbase Developer Documentation | 1 |
+| GitHub (QuickFIX) | 1 |
 
-## By Source
+## By category
 
-| Source | Items |
-|--------|------:|
-| CrossRef | 60778 |
-| arXiv | 32398 |
-| EuropePMC | 32296 |
-| CORE | 26771 |
-| OpenAlex | 25169 |
-| SemanticScholar | 32 |
+| Category | Rows |
+|---|---:|
+| A01_Optimization | 0 |
+| A02_Simulation | 0 |
+| A03_Prediction_Forecasting | 0 |
+| A04_Backtesting_Validation | 294 |
+| A05_Probability_Statistics_Econometrics | 0 |
+| B01_Machine_Learning_Finance | 0 |
+| B02_Deep_Learning_Neural_Networks | 0 |
+| B03_Reinforcement_Learning_Control | 187 |
+| B04_NLP_Sentiment_Alternative_Data | 0 |
+| C01_Market_Microstructure_LOB | 152 |
+| C02_Liquidity_OrderFlow_Informed | 2 |
+| C03_Market_Impact_Execution | 3 |
+| C04_HFT_MarketMaking | 113 |
+| C05_Algorithmic_Systematic_Trading | 5 |
+| C06_Trade_Lifecycle_Clearing | 18 |
+| C07_Market_Participation_Modes | 1 |
+| D01_Portfolio_Construction_Optimization | 0 |
+| D02_Covariance_Factor_Models | 1 |
+| D03_Risk_Management_Tail_Stress | 8 |
+| D04_Position_Sizing_Kelly_Capital | 1 |
+| D05_Factor_Investing_Alpha_Anomalies | 3 |
+| D06_Performance_Measurement_Attribution | 3 |
+| D07_Trading_Journal_Development | 0 |
+| E01_Derivatives_Options_Volatility | 0 |
+| E02_Fixed_Income_Rates_Credit | 2 |
+| E03_Forex_Commodities_CrossAsset | 0 |
+| E04_Stochastic_Calculus_MathFinance | 0 |
+| E05_Statistical_Arbitrage_RelativeValue | 0 |
+| F01_MarketProfile_AuctionTheory | 5 |
+| F02_OrderFlow_Footprint_Tape | 2 |
+| F03_Wyckoff_VSA | 2 |
+| F04_SmartMoney_ICT | 0 |
+| F05_Technical_Analysis_ChartPatterns | 0 |
+| F06_Harmonic_ElliottWave | 2 |
+| F07_Specialized_Trading_Schools | 2 |
+| F08_EventDriven_News_Trading | 0 |
+| F09_Trading_Styles_Timeframes | 3 |
+| F10_Chart_Types_Visualization | 3 |
+| F11_Market_Scanning_Screening | 0 |
+| G01_Fundamental_Analysis_Valuation | 1 |
+| G02_Macro_Intermarket_CentralBanking | 16 |
+| G03_Behavioral_Finance_Decision | 0 |
+| H01_Crypto_DeFi_OnChain | 156 |
+| H02_TradingSystems_Engineering | 224 |
+| H03_Regulation_Compliance_Integrity | 19 |
+| H04_PropFirm_Retail_Grid | 4 |
+| H05_MarketData_Feeds_Architecture | 31 |
+| H06_Exchange_Connectivity_API_OMS | 216 |
+| H07_Network_Infrastructure_DataCenters | 8 |
+| H08_Trading_Platforms_Tools | 124 |
+
+## History
+
+The 2026-10-15 run (236,619 assignments / 176,813 unique URLs, generated by the legacy `merge_light.py`) is preserved in git history (base `eb8612e`) and analysed in `AUDIT_FA.md`. It is no longer the canonical table set because its relevance gate was pre-fix and its per-query coverage was unmeasurable.

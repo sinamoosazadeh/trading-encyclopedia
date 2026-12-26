@@ -8,7 +8,14 @@ FIELDS = "title,authors,externalIds,url,venue,openAccessPdf,publicationDate,cita
 def search(query, limit=RESULTS_PER_QUERY):
     key = API_KEYS.get("semantic_scholar", "")
     headers = {}
-    if key: headers["x-api-key"] = key
+    if key:
+        headers["x-api-key"] = key
+    else:
+        # Unauthenticated Semantic Scholar search is aggressively
+        # rate-limited (429s) -- it contributed only 32 items to the
+        # 2026-10-15 corpus. Warn loudly instead of silently returning [].
+        log.warning("SemanticScholar: no SEMANTIC_SCHOLAR_API_KEY -- "
+                    "unauthenticated requests will be rate-limited (429)")
     session = requests.Session()
     session.headers.update(headers)
     results = []

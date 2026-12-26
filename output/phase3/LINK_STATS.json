@@ -1,0 +1,149 @@
+{
+  "unique_urls": 1455,
+  "by_status": {
+    "LIVE": 1356,
+    "UNREACHABLE_SSL": 98,
+    "UNREACHABLE": 1
+  },
+  "by_source": {
+    "GitHub": {
+      "LIVE": 1352
+    },
+    "Crossref": {
+      "UNREACHABLE_SSL": 19
+    },
+    "arXiv": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Wikipedia": {
+      "UNREACHABLE_SSL": 15
+    },
+    "Equinix": {
+      "UNREACHABLE_SSL": 2
+    },
+    "NYSE (ICE)": {
+      "UNREACHABLE_SSL": 5
+    },
+    "Nasdaq Trader": {
+      "UNREACHABLE_SSL": 3
+    },
+    "CME Group": {
+      "UNREACHABLE_SSL": 5
+    },
+    "U.S. SEC": {
+      "UNREACHABLE_SSL": 3
+    },
+    "ESMA": {
+      "UNREACHABLE_SSL": 3
+    },
+    "Eurex (Deutsche Börse)": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Euroclear": {
+      "UNREACHABLE_SSL": 1
+    },
+    "DTCC": {
+      "UNREACHABLE_SSL": 2
+    },
+    "BIS / CPMI-IOSCO": {
+      "UNREACHABLE_SSL": 2
+    },
+    "Federal Reserve Bank of New York": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Euroclear UK & International": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Federal Reserve / OCC / FDIC": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Swift": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Bank of England": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Federal Reserve": {
+      "UNREACHABLE_SSL": 1
+    },
+    "BIS": {
+      "UNREACHABLE_SSL": 2
+    },
+    "Federal Reserve Bank of St. Louis": {
+      "UNREACHABLE_SSL": 1
+    },
+    "FCA (UK)": {
+      "UNREACHABLE_SSL": 1
+    },
+    "U.S. CFTC": {
+      "UNREACHABLE_SSL": 2
+    },
+    "FATF": {
+      "UNREACHABLE_SSL": 2
+    },
+    "Deribit": {
+      "UNREACHABLE_SSL": 1
+    },
+    "International Monetary Fund": {
+      "UNREACHABLE_SSL": 1
+    },
+    "European Union (EUR-Lex)": {
+      "UNREACHABLE_SSL": 1
+    },
+    "FIX Trading Community": {
+      "UNREACHABLE": 1,
+      "UNREACHABLE_SSL": 1
+    },
+    "BIS / BCBS": {
+      "UNREACHABLE_SSL": 1
+    },
+    "IOSCO": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Financial Stability Board": {
+      "UNREACHABLE_SSL": 1
+    },
+    "TradingView": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Databento": {
+      "UNREACHABLE_SSL": 3
+    },
+    "MetaQuotes": {
+      "UNREACHABLE_SSL": 3
+    },
+    "ICE Data Services": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Bloomberg (open docs)": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Bloomberg Professional": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Interactive Brokers": {
+      "UNREACHABLE_SSL": 2
+    },
+    "Alpaca": {
+      "UNREACHABLE_SSL": 1
+    },
+    "CCXT": {
+      "UNREACHABLE_SSL": 1
+    },
+    "Coinbase Developer Documentation": {
+      "UNREACHABLE_SSL": 1
+    },
+    "LSEG / Refinitiv (GitHub)": {
+      "LIVE": 1
+    },
+    "Binance (GitHub)": {
+      "LIVE": 1
+    },
+    "GitHub (QuickFIX)": {
+      "LIVE": 1
+    },
+    "Coinbase (GitHub)": {
+      "LIVE": 1
+    }
+  }
+}

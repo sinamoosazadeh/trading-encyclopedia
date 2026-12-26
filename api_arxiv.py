@@ -1,6 +1,6 @@
 import requests, time
 import xml.etree.ElementTree as ET
-from utils import retry_get, clean_title, clean_authors, is_english, is_valid_url, get_access_level, log
+from utils import retry_get, clean_title, clean_authors, is_english, is_valid_url, get_access_level, log, offtopic_leak, hard_finance
 from config import RESULTS_PER_QUERY, REQUEST_DELAY
 
 BASE = "http://export.arxiv.org/api/query"
@@ -27,6 +27,11 @@ def search(query, limit=RESULTS_PER_QUERY):
             raw = (entry.findtext("atom:title", "", NS) or "").replace("\n", " ")
             title = clean_title(raw)
             if not title or not is_english(title): continue
+            # arXiv spans all of science; a bare ti:/abs: method-word search
+            # also hits q-bio/cs physics. Drop clear off-topic leakage here;
+            # classifier.classify() applies the same gate at merge time.
+            if offtopic_leak(title) and not hard_finance(title):
+                continue
             author_els = entry.findall("atom:author", NS)
             authors = clean_authors([{"name": el.findtext("atom:name", "", NS)} for el in author_els])
             entry_id = entry.findtext("atom:id", "", NS).strip()

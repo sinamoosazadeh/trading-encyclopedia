@@ -67,6 +67,9 @@ def search(query, limit=RESULTS_PER_QUERY):
     results = []
     meta_key = API_KEYS.get("springer_meta", "")
     oa_key   = API_KEYS.get("springer_oa", "")
+    if not meta_key and not oa_key:
+        log.warning("Springer: skipped -- no SPRINGER_META_API_KEY / "
+                    "SPRINGER_OA_API_KEY configured (set them in .env)")
     if meta_key:
         results.extend(_search_api(BASE_META, query, meta_key, limit, "Springer"))
     if oa_key:

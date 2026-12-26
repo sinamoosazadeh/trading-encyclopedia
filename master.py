@@ -11,6 +11,9 @@ Usage:
   python master.py --api europepmc
   python master.py --api doaj
   python master.py --api repec
+  python master.py --api wikipedia
+  python master.py --api github
+  python master.py --api econstor   # RePEc replacement (api.repec.org needs an application)
   python master.py --api all
 """
 import os, sys, time, json, signal, argparse
@@ -20,7 +23,8 @@ from utils import deduplicate, save_json, load_json, log, cache_lock, progress_b
 
 import api_crossref, api_openalex, api_semanticscholar
 import api_springer, api_arxiv, api_core
-import api_europepmc, api_doaj, api_repec
+import api_europepmc, api_doaj
+import api_wikipedia, api_github, api_econstor, api_repec
 
 API_MAP = {
     "crossref":        api_crossref.search,
@@ -31,7 +35,10 @@ API_MAP = {
     "core":            api_core.search,
     "europepmc":       api_europepmc.search,
     "doaj":            api_doaj.search,
-    "repec":           api_repec.search,
+    "wikipedia":       api_wikipedia.search,
+    "github":          api_github.search,
+    "econstor":        api_econstor.search,
+    "repec":           api_repec.search,  # deprecated shim -> EconStor
 }
 
 _cache = {}
@@ -53,6 +60,9 @@ def search_one(api_name, func, category, kw):
         valid = [r for r in results if r.get("title") and r.get("url")]
         for r in valid:
             r["_src_cat"] = category
+            # Provenance (Phase-1): record the fetching query so per-query
+            # coverage becomes exactly measurable (AUDIT_FA defect D8).
+            r["_query"] = kw
         with cache_lock:
             existing = _cache.get(key, [])
             _cache[key] = existing + valid
@@ -103,6 +113,7 @@ def run(api_name):
     print()
 
     save_counter = 0
+    err_count = 0
 
     def sigint_handler(sig, frame):
         print("\n\n  Interrupted — saving cache...")
@@ -120,15 +131,16 @@ def run(api_name):
             save_counter += 1
             progress_bar(_done, _total)
             if err:
-                log.debug("[" + an + "] ERROR on '" + kw[:30] + "': " + err[:50])
+                err_count += 1
+                log.warning("[" + an + "] ERROR on '" + kw[:30] + "': " + err[:80])
             if save_counter % 30 == 0:
                 save_cache(api_name)
 
     print()
     save_cache(api_name)
-    _report(api_name)
+    _report(api_name, err_count)
 
-def _report(api_name):
+def _report(api_name, errors=0):
     total_items = sum(len(v) for v in _cache.values())
     unique = deduplicate([item for items in _cache.values() for item in items])
     print("\n" + "="*55)
@@ -136,13 +148,26 @@ def _report(api_name):
     print("="*55)
     print("  Raw items    : " + str(total_items))
     print("  Unique items : " + str(len(unique)))
+    print("  Failed queries: " + str(errors))
     print("  Cache file   : " + cache_path(api_name))
+    # Loud zero-output: a source returning nothing across ~1,661 queries is
+    # a broken/unauthenticated connector, not a coverage result (DOAJ and
+    # RePEc silently shipped 0 items in the 2026-10-15 corpus).
+    if total_items == 0:
+        msg = ("ZERO OUTPUT: API '%s' returned 0 items for all queries. "
+               "Check endpoint/API key/rate limits before trusting this run."
+               % api_name)
+        print("  !!! " + msg)
+        log.warning(msg)
+    elif errors and errors > total_items:
+        log.warning("API '%s': %s failed queries vs %s raw items -- "
+                    "inspect warnings above", api_name, errors, total_items)
     print("  Next: run same command to continue OR run merge.py\n")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", required=True,
-                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|repec|all")
+                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|econstor|repec|wikipedia|github|institutional|all")
     args = parser.parse_args()
 
     if args.api == "all":

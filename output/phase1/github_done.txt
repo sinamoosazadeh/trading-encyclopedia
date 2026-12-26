@@ -1,0 +1,277 @@
+H08_Trading_Platforms_Tools::MetaTrader 4 MT4 expert advisor
+H08_Trading_Platforms_Tools::MQL4 programming language automation
+H08_Trading_Platforms_Tools::MetaTrader 5 MT5 strategy tester
+H08_Trading_Platforms_Tools::MQL5 object-oriented trading
+H08_Trading_Platforms_Tools::TradingView Pine Script strategy
+H08_Trading_Platforms_Tools::TradingView alert webhook execution
+H08_Trading_Platforms_Tools::cTrader cAlgo C# algorithmic
+H08_Trading_Platforms_Tools::NinjaTrader NinjaScript strategy
+H08_Trading_Platforms_Tools::NinjaTrader market replay order flow
+H08_Trading_Platforms_Tools::Sierra Chart DOM footprint chart
+H08_Trading_Platforms_Tools::Bloomberg Terminal EMSX PORT
+H08_Trading_Platforms_Tools::Bloomberg BQL query language API
+H08_Trading_Platforms_Tools::FactSet S&P Capital IQ platform
+H08_Trading_Platforms_Tools::QuantConnect Lean engine C# Python
+H08_Trading_Platforms_Tools::Zipline backtesting Python framework
+H08_Trading_Platforms_Tools::Backtrader Python framework
+H08_Trading_Platforms_Tools::VectorBT vectorized backtesting
+H08_Trading_Platforms_Tools::PyAlgoTrade backtesting framework
+H08_Trading_Platforms_Tools::QuantLib derivatives pricing library
+H08_Trading_Platforms_Tools::Jupyter notebook quantitative research
+H08_Trading_Platforms_Tools::Google Colab GPU quantitative
+H08_Trading_Platforms_Tools::Bookmap order book heatmap platform
+H08_Trading_Platforms_Tools::Jigsaw Trading DOM tape platform
+H08_Trading_Platforms_Tools::ATAS advanced time sales
+H08_Trading_Platforms_Tools::Quantower multi-asset platform
+H08_Trading_Platforms_Tools::statsmodels arch PyMC finance
+H08_Trading_Platforms_Tools::PyTorch JAX deep learning finance
+H08_Trading_Platforms_Tools::pandas polars Numba quantitative
+H08_Trading_Platforms_Tools::paperswithcode ML finance research
+H08_Trading_Platforms_Tools::GitHub quantitative finance repos
+H02_TradingSystems_Engineering::event-driven trading system architecture
+H02_TradingSystems_Engineering::event sourcing CQRS trading
+H02_TradingSystems_Engineering::determinism idempotency order submission
+H02_TradingSystems_Engineering::exactly-once processing stream finance
+H02_TradingSystems_Engineering::append-only log hash chain trading
+H02_TradingSystems_Engineering::write-ahead logging durability
+H02_TradingSystems_Engineering::stream processing Kafka market data
+H02_TradingSystems_Engineering::distributed consensus Raft Paxos
+H02_TradingSystems_Engineering::monotonic wall clock trading system
+H02_TradingSystems_Engineering::tail latency p99 performance
+H02_TradingSystems_Engineering::circuit breaker pattern resilience
+H02_TradingSystems_Engineering::bulkhead backpressure trading system
+H02_TradingSystems_Engineering::chaos engineering fault injection
+H02_TradingSystems_Engineering::observability metrics logs traces
+H02_TradingSystems_Engineering::feature store point-in-time correctness
+H02_TradingSystems_Engineering::training serving skew prevention
+H02_TradingSystems_Engineering::schema evolution Avro Protobuf
+H02_TradingSystems_Engineering::market data normalization timestamp
+H02_TradingSystems_Engineering::backtest live parity code path
+H02_TradingSystems_Engineering::C++ low-latency trading engine
+H02_TradingSystems_Engineering::Rust memory-safe trading development
+H02_TradingSystems_Engineering::Python NumPy Pandas quantitative research
+H02_TradingSystems_Engineering::Julia scientific computing finance
+H02_TradingSystems_Engineering::kdb+ Q tick database query
+H02_TradingSystems_Engineering::ClickHouse QuestDB TimescaleDB
+H02_TradingSystems_Engineering::ZeroMQ Aeron messaging trading
+H02_TradingSystems_Engineering::lock-free data structure trading
+H02_TradingSystems_Engineering::SIMD vectorization trading computation
+H02_TradingSystems_Engineering::arena allocator custom memory trading
+H02_TradingSystems_Engineering::structure of arrays SoA trading
+H02_TradingSystems_Engineering::memory-mapped file mmap trading
+H02_TradingSystems_Engineering::shared memory IPC trading system
+H02_TradingSystems_Engineering::canary shadow deployment trading
+H02_TradingSystems_Engineering::MLOps model versioning finance
+H02_TradingSystems_Engineering::reproducibility experiment tracking
+H06_Exchange_Connectivity_API_OMS::REST API trading exchange connectivity
+H06_Exchange_Connectivity_API_OMS::WebSocket real-time streaming trading
+H06_Exchange_Connectivity_API_OMS::FIX protocol session application layer
+H06_Exchange_Connectivity_API_OMS::FIX NewOrderSingle ExecutionReport
+H06_Exchange_Connectivity_API_OMS::FIX drop copy trade confirmation
+H06_Exchange_Connectivity_API_OMS::HMAC SHA256 signature API authentication
+H06_Exchange_Connectivity_API_OMS::Ed25519 digital signature API
+H06_Exchange_Connectivity_API_OMS::API key secret pair management
+H06_Exchange_Connectivity_API_OMS::IP whitelisting API security
+H06_Exchange_Connectivity_API_OMS::request timestamp nonce replay attack
+H06_Exchange_Connectivity_API_OMS::rate limiting requests per second
+H06_Exchange_Connectivity_API_OMS::HTTP 429 rate limit handling
+H06_Exchange_Connectivity_API_OMS::exponential backoff retry strategy
+H06_Exchange_Connectivity_API_OMS::order management system OMS
+H06_Exchange_Connectivity_API_OMS::execution management system EMS
+H06_Exchange_Connectivity_API_OMS::order lifecycle state machine
+H06_Exchange_Connectivity_API_OMS::order routing compliance pre-trade
+H06_Exchange_Connectivity_API_OMS::fat finger check pre-trade risk
+H06_Exchange_Connectivity_API_OMS::position tracking real-time MTM
+H06_Exchange_Connectivity_API_OMS::order blotter reconciliation
+H06_Exchange_Connectivity_API_OMS::Interactive Brokers TWS API
+H06_Exchange_Connectivity_API_OMS::Alpaca Markets REST WebSocket
+H06_Exchange_Connectivity_API_OMS::Binance API REST WebSocket FIX
+H06_Exchange_Connectivity_API_OMS::Bybit OKX exchange API
+H06_Exchange_Connectivity_API_OMS::Coinbase Advanced Trade API
+H06_Exchange_Connectivity_API_OMS::Deribit options futures API
+H06_Exchange_Connectivity_API_OMS::CCXT cryptocurrency library unified
+H06_Exchange_Connectivity_API_OMS::ib_insync async wrapper
+H06_Exchange_Connectivity_API_OMS::paper demo trading API
+H06_Exchange_Connectivity_API_OMS::sub-account API key permission
+H06_Exchange_Connectivity_API_OMS::read-only trade withdraw permissions
+H06_Exchange_Connectivity_API_OMS::API key rotation security policy
+H06_Exchange_Connectivity_API_OMS::idempotency key order deduplication
+A04_Backtesting_Validation::backtesting trading strategy
+A04_Backtesting_Validation::backtested trading system performance
+A04_Backtesting_Validation::walk-forward optimization WFO
+A04_Backtesting_Validation::out-of-sample testing strategy
+A04_Backtesting_Validation::in-sample out-of-sample trading
+A04_Backtesting_Validation::historical testing trading strategy
+A04_Backtesting_Validation::strategy tester validation
+A04_Backtesting_Validation::bar replay trading simulation
+A04_Backtesting_Validation::equity curve analysis trading
+A04_Backtesting_Validation::drawdown trading strategy analysis
+A04_Backtesting_Validation::maximum drawdown trading system
+A04_Backtesting_Validation::Sharpe ratio strategy evaluation
+A04_Backtesting_Validation::Sortino ratio downside risk
+A04_Backtesting_Validation::Calmar ratio performance trading
+A04_Backtesting_Validation::Omega ratio trading performance
+A04_Backtesting_Validation::information ratio active management
+A04_Backtesting_Validation::profit factor trading system
+A04_Backtesting_Validation::win rate trading strategy
+A04_Backtesting_Validation::risk-adjusted return trading
+A04_Backtesting_Validation::alpha beta strategy evaluation
+A04_Backtesting_Validation::Jensen alpha portfolio evaluation
+A04_Backtesting_Validation::maximum adverse excursion trading
+A04_Backtesting_Validation::maximum favorable excursion trading
+A04_Backtesting_Validation::paper trading validation forward test
+A04_Backtesting_Validation::dry run trading strategy
+A04_Backtesting_Validation::robustness testing trading parameters
+A04_Backtesting_Validation::backtest overfitting probability PBO
+A04_Backtesting_Validation::data snooping bias trading
+A04_Backtesting_Validation::survivorship bias backtest database
+A04_Backtesting_Validation::look-ahead bias trading system
+A04_Backtesting_Validation::slippage commission backtest realism
+A04_Backtesting_Validation::transaction costs backtesting
+A04_Backtesting_Validation::Monte Carlo permutation backtest
+A04_Backtesting_Validation::combinatorial purged cross-validation CPCV
+A04_Backtesting_Validation::deflated Sharpe ratio multiple testing
+A04_Backtesting_Validation::probability backtest overfitting Bailey
+A04_Backtesting_Validation::benchmark comparison trading strategy
+A04_Backtesting_Validation::performance metrics trading evaluation
+A04_Backtesting_Validation::execution modeling backtest realism
+A04_Backtesting_Validation::corporate actions backtest adjustment
+A04_Backtesting_Validation::regime-wise strategy validation
+A04_Backtesting_Validation::stress path backtesting
+A04_Backtesting_Validation::minimum track record length Sharpe
+A04_Backtesting_Validation::reality check data snooping White
+A04_Backtesting_Validation::superior predictive ability test Hansen
+A04_Backtesting_Validation::false discovery rate Benjamini Hochberg
+A04_Backtesting_Validation::researcher degrees freedom garden forking
+A04_Backtesting_Validation::publication bias p-hacking finance
+A04_Backtesting_Validation::preregistration empirical finance
+C01_Market_Microstructure_LOB::limit order book dynamics
+C01_Market_Microstructure_LOB::LOB limit order book reconstruction
+C01_Market_Microstructure_LOB::order book event data ITCH
+C01_Market_Microstructure_LOB::market-by-price versus market-by-order
+C01_Market_Microstructure_LOB::Hawkes process order flow model
+C01_Market_Microstructure_LOB::self-exciting point process trades
+C01_Market_Microstructure_LOB::Cont-Stoikov-Talreja LOB model
+C01_Market_Microstructure_LOB::CTMC continuous time Markov LOB
+C01_Market_Microstructure_LOB::hydrodynamic limit order book
+C01_Market_Microstructure_LOB::zero-intelligence limit order book
+C01_Market_Microstructure_LOB::queue-reactive model order book
+C01_Market_Microstructure_LOB::stochastic model order book dynamics
+C01_Market_Microstructure_LOB::Gould limit order book review
+C01_Market_Microstructure_LOB::LOB queue position value
+C01_Market_Microstructure_LOB::tick size market quality effects
+C01_Market_Microstructure_LOB::price clustering discreteness market
+C01_Market_Microstructure_LOB::hidden liquidity iceberg orders
+C01_Market_Microstructure_LOB::limit versus market order choice
+C01_Market_Microstructure_LOB::fleeting orders cancellations liquidity
+C01_Market_Microstructure_LOB::trade classification Lee-Ready
+C01_Market_Microstructure_LOB::bulk volume classification
+C01_Market_Microstructure_LOB::volume clock sampling bars
+C01_Market_Microstructure_LOB::price discovery information share Hasbrouck
+C01_Market_Microstructure_LOB::lead-lag cross-market information
+C01_Market_Microstructure_LOB::Hayashi-Yoshida estimator high frequency
+C01_Market_Microstructure_LOB::market fragmentation smart order routing
+C01_Market_Microstructure_LOB::dark pool price discovery ATS
+C01_Market_Microstructure_LOB::clearing settlement central counterparty
+C01_Market_Microstructure_LOB::order book depth elasticity slope
+C01_Market_Microstructure_LOB::microprice weighted mid fair value
+C01_Market_Microstructure_LOB::market depth resiliency recovery
+C01_Market_Microstructure_LOB::L1 L2 L3 market data depth levels
+C01_Market_Microstructure_LOB::best bid ask NBBO consolidated
+C01_Market_Microstructure_LOB::market-by-price aggregated depth
+C01_Market_Microstructure_LOB::individual order full queue depth
+C01_Market_Microstructure_LOB::order book heatmap visualization
+C01_Market_Microstructure_LOB::Bookmap order flow visualization
+B03_Reinforcement_Learning_Control::reinforcement learning trading strategy
+B03_Reinforcement_Learning_Control::deep reinforcement learning portfolio
+B03_Reinforcement_Learning_Control::Markov decision process trading
+B03_Reinforcement_Learning_Control::partially observable MDP market
+B03_Reinforcement_Learning_Control::Q-learning trading strategy
+B03_Reinforcement_Learning_Control::DQN deep Q-network trading
+B03_Reinforcement_Learning_Control::double DQN dueling DQN trading
+B03_Reinforcement_Learning_Control::policy gradient trading strategy
+B03_Reinforcement_Learning_Control::proximal policy optimization trading
+B03_Reinforcement_Learning_Control::soft actor critic trading
+B03_Reinforcement_Learning_Control::deep deterministic policy gradient trading
+B03_Reinforcement_Learning_Control::PPO trading market making
+B03_Reinforcement_Learning_Control::SAC continuous action trading
+B03_Reinforcement_Learning_Control::RL optimal execution order
+B03_Reinforcement_Learning_Control::RL market making inventory
+B03_Reinforcement_Learning_Control::RL portfolio allocation
+B03_Reinforcement_Learning_Control::offline batch reinforcement learning finance
+B03_Reinforcement_Learning_Control::sim-to-real transfer trading RL
+B03_Reinforcement_Learning_Control::optimal stopping trading theory
+B03_Reinforcement_Learning_Control::stochastic control portfolio Merton
+B03_Reinforcement_Learning_Control::Hamilton-Jacobi-Bellman portfolio
+B03_Reinforcement_Learning_Control::dynamic programming trading decision
+B03_Reinforcement_Learning_Control::transaction costs dynamic portfolio RL
+B03_Reinforcement_Learning_Control::inverse reinforcement learning market
+B03_Reinforcement_Learning_Control::off-policy evaluation trading strategy
+B03_Reinforcement_Learning_Control::reward shaping financial RL
+B03_Reinforcement_Learning_Control::multi-agent reinforcement learning market
+B03_Reinforcement_Learning_Control::world model market simulation RL
+B03_Reinforcement_Learning_Control::model-based reinforcement learning finance
+B03_Reinforcement_Learning_Control::safe reinforcement learning trading risk
+C04_HFT_MarketMaking::high-frequency trading market quality
+C04_HFT_MarketMaking::Avellaneda-Stoikov market making model
+C04_HFT_MarketMaking::Ho-Stoll inventory model market maker
+C04_HFT_MarketMaking::optimal spread quoting inventory
+C04_HFT_MarketMaking::reservation price market making
+C04_HFT_MarketMaking::Guéant market making multi-asset
+C04_HFT_MarketMaking::latency arbitrage speed competition
+C04_HFT_MarketMaking::co-location proximity hosting exchange
+C04_HFT_MarketMaking::cross-connect exchange matching engine
+C04_HFT_MarketMaking::FPGA trading market making hardware
+C04_HFT_MarketMaking::kernel bypass DPDK OpenOnload
+C04_HFT_MarketMaking::ITCH OUCH binary protocol trading
+C04_HFT_MarketMaking::SBE simple binary encoding CME
+C04_HFT_MarketMaking::tick-to-trade latency measurement
+C04_HFT_MarketMaking::hardware timestamping NIC trading
+C04_HFT_MarketMaking::RDMA remote direct memory access trading
+C04_HFT_MarketMaking::microwave network trading route
+C04_HFT_MarketMaking::hollow-core fiber trading latency
+C04_HFT_MarketMaking::millimeter wave trading communication
+C04_HFT_MarketMaking::nanosecond timestamping PTP IEEE 1588
+C04_HFT_MarketMaking::NUMA tuning CPU pinning trading
+C04_HFT_MarketMaking::lock-free SPSC queue trading C++
+C04_HFT_MarketMaking::SIP delay arbitrage direct feed
+C04_HFT_MarketMaking::rebate arbitrage ECN liquidity
+C04_HFT_MarketMaking::sub-penny arbitrage SEC Rule 612
+C04_HFT_MarketMaking::flash crash market dynamics HFT
+C04_HFT_MarketMaking::Budish Cramton Shim speed trading
+C04_HFT_MarketMaking::Hasbrouck Saar low-latency trading
+C04_HFT_MarketMaking::Menkveld high-frequency trading market
+C04_HFT_MarketMaking::HFT market making profitability
+H01_Crypto_DeFi_OnChain::perpetual swap funding rate mechanism
+H01_Crypto_DeFi_OnChain::mark price index price liquidation crypto
+H01_Crypto_DeFi_OnChain::auto-deleveraging ADL insurance fund
+H01_Crypto_DeFi_OnChain::liquidation cascade leverage crypto
+H01_Crypto_DeFi_OnChain::crypto market microstructure
+H01_Crypto_DeFi_OnChain::Bitcoin price discovery spot futures
+H01_Crypto_DeFi_OnChain::cross-exchange arbitrage crypto
+H01_Crypto_DeFi_OnChain::crypto wash trading detection
+H01_Crypto_DeFi_OnChain::stablecoin peg dynamics arbitrage
+H01_Crypto_DeFi_OnChain::Tether USDT market impact Griffin
+H01_Crypto_DeFi_OnChain::Uniswap v2 constant product AMM
+H01_Crypto_DeFi_OnChain::Uniswap v3 concentrated liquidity
+H01_Crypto_DeFi_OnChain::AMM impermanent loss calculation
+H01_Crypto_DeFi_OnChain::Curve StableSwap invariant amplification
+H01_Crypto_DeFi_OnChain::MEV maximal extractable value
+H01_Crypto_DeFi_OnChain::sandwich attack front-running DEX
+H01_Crypto_DeFi_OnChain::Flashbots MEV-Boost PBS
+H01_Crypto_DeFi_OnChain::flash loan arbitrage DeFi
+H01_Crypto_DeFi_OnChain::on-chain analytics exchange flows
+H01_Crypto_DeFi_OnChain::address clustering blockchain heuristic
+H01_Crypto_DeFi_OnChain::crypto factor model cross-sectional
+H01_Crypto_DeFi_OnChain::Bitcoin volatility jump behavior
+H01_Crypto_DeFi_OnChain::crypto derivative Deribit options
+H01_Crypto_DeFi_OnChain::MiCA regulation crypto markets EU
+H01_Crypto_DeFi_OnChain::DeFi lending liquidation Aave Compound
+H01_Crypto_DeFi_OnChain::oracle manipulation price DeFi
+H01_Crypto_DeFi_OnChain::cross-chain bridge protocol
+H01_Crypto_DeFi_OnChain::tokenomics valuation crypto
+H01_Crypto_DeFi_OnChain::mining economics hashrate signal
+H01_Crypto_DeFi_OnChain::token listing delisting exchange
+H01_Crypto_DeFi_OnChain::CEX DEX interaction arbitrage
+H01_Crypto_DeFi_OnChain::crypto stress event flash crash
+H01_Crypto_DeFi_OnChain::retail investor loss crypto leverage

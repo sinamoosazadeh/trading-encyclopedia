@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 """
-Lightweight merge - processes in chunks to save RAM
+LEGACY (Phase-4 decision, 2026-12-26): kept ONLY for reproducibility of the
+2026-10-15 corpus (base commit eb8612e). Do NOT use for new builds.
+
+The canonical pipeline is master.py -> merge.py + md_builder.py, and the
+canonical committed corpus is built by phase2_harvest.py + build_phase2.py
++ promote_release.py. This script executes at import time (no __main__
+guard) by historical accident; never import it.
 """
 import os, sys, json, re, gc
-sys.path.insert(0, os.path.expanduser("~/encyclopedia"))
-from config import CATEGORIES, DATA_DIR, OUTPUT_DIR, CATS_DIR, SDCARD_DIR
+# NOTE: this script executes at import time (no __main__ guard) -- run it as
+# a script, never import it. Paths come from config.py (env-overridable);
+# merge.py + md_builder.py are the canonical pipeline, this file is kept
+# only for low-RAM devices and must produce the same tables.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config import CATEGORIES, DATA_DIR, OUTPUT_DIR, CATS_DIR, SDCARD_DIR, BASE_DIR
 from classifier import classify
 
 def is_en(text):
@@ -18,7 +28,7 @@ def dedup(items):
     seen_doi, seen_title, out = set(), set(), []
     for item in items:
         doi = re.sub(r"https?://doi.org/","", str(item.get("doi",""))).lower().strip()
-        tn = re.sub(r"\W+","", str(item.get("title","")).lower())[:80]
+        tn = re.sub(r"\W+","", str(item.get("title","")).lower())  # full title, not [:80] prefix (see utils.deduplicate)
         if doi and doi in seen_doi: continue
         if tn and tn in seen_title: continue
         if doi: seen_doi.add(doi)
@@ -29,12 +39,17 @@ def dedup(items):
 def safe(t, n=300):
     return str(t or "-").replace("|","—").replace("\n"," ")[:n] or "-"
 
-DATA_DIR   = os.path.expanduser("~/encyclopedia/data")
-OUTPUT_DIR = os.path.expanduser("~/encyclopedia/output")
-CATS_DIR   = os.path.join(OUTPUT_DIR, "categories")
-SDCARD_DIR = "/sdcard/Download/trading-encyclopedia"
-for d in [OUTPUT_DIR, CATS_DIR, SDCARD_DIR, os.path.join(SDCARD_DIR,"categories")]:
+# DATA_DIR/OUTPUT_DIR/CATS_DIR/SDCARD_DIR now come from config.py above
+# (previously hard-coded ~/encyclopedia + /sdcard, which crashed on any
+# desktop/CI machine). The sdcard export is best-effort: fall back to a
+# sibling directory when /sdcard is not writable (non-Android hosts).
+for d in (OUTPUT_DIR, CATS_DIR):
     os.makedirs(d, exist_ok=True)
+try:
+    os.makedirs(os.path.join(SDCARD_DIR, "categories"), exist_ok=True)
+except OSError:
+    SDCARD_DIR = os.path.join(BASE_DIR, "sdcard_export")
+    os.makedirs(os.path.join(SDCARD_DIR, "categories"), exist_ok=True)
 
 print("\n" + "="*55)
 print("  LIGHTWEIGHT MERGE & BUILD")
@@ -71,7 +86,7 @@ for fname in batch_files:
     added = 0
     for item in items:
         doi = re.sub(r"https?://doi.org/","", str(item.get("doi",""))).lower().strip()
-        tn  = re.sub(r"\W+","", str(item.get("title","")).lower())[:80]
+        tn  = re.sub(r"\W+","", str(item.get("title","")).lower())  # full title, not [:80] prefix
         if doi and doi in seen_doi_global: continue
         if tn and tn in seen_title_global: continue
         if doi: seen_doi_global.add(doi)
@@ -93,7 +108,8 @@ categorized = {cat: [] for cat in CATEGORIES}
 src_stats = {}
 
 for item in all_unique:
-    cats = classify(item.get("title",""), item.get("_src_cat",""))
+    cats = classify(item.get("title",""), item.get("_src_cat",""),
+                    item.get("abstract",""))
     for cat in cats:
         if cat in categorized:
             categorized[cat].append(item)

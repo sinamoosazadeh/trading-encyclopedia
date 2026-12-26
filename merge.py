@@ -27,10 +27,15 @@ def run():
         data = load_json(path)
         count = 0
         for key, items in data.items():
-            cat = key.split("::")[0]
+            parts = key.split("::", 1)
+            cat = parts[0]
+            fetch_query = parts[1] if len(parts) > 1 else ""
             for item in items:
                 if item.get("title") and item.get("url"):
                     item["_src_cat"] = cat
+                    # Provenance: the cache key is authoritative for the
+                    # fetching query (Phase-1, AUDIT_FA defect D8).
+                    item["_query"] = fetch_query or item.get("_query", "")
                     all_items.append(item)
                     count += 1
         print("  " + fname + " -> " + str(count) + " items")
@@ -51,7 +56,8 @@ def run():
     source_stats = {}
 
     for item in unique:
-        cats = classify(item.get("title",""), item.get("_src_cat",""))
+        cats = classify(item.get("title",""), item.get("_src_cat",""),
+                        item.get("abstract",""))
         for cat in cats:
             if cat in categorized:
                 categorized[cat].append(item)
@@ -71,7 +77,15 @@ def run():
 
     # ── Save master JSON ──────────────────────────────────
     master_path = os.path.join(DATA_DIR, "master_classified.json")
-    stats_obj = {"source_stats": source_stats, "per_category": {k: len(v) for k,v in categorized.items()}, "total": total_unique}
+    # Exact per-query coverage from provenance (_src_cat + _query).
+    per_query = {}
+    for cat_id, cat_items in categorized.items():
+        for it in cat_items:
+            q = it.get("_query", "")
+            if q:
+                k = cat_id + "::" + q
+                per_query[k] = per_query.get(k, 0) + 1
+    stats_obj = {"source_stats": source_stats, "per_category": {k: len(v) for k,v in categorized.items()}, "per_query": per_query, "total": total_unique}
     save_json({"categorized": categorized, "stats": stats_obj}, master_path)
     print("  Master JSON: " + master_path)
 
