@@ -152,6 +152,8 @@ INFORMAL_PATTERNS = {
         r"\bgarch\b", r"\bcopula\b", r"\bextreme value\b",
         r"\bbayesian\b", r"\bregression\b", r"\bbootstrap\b",
         r"\bpca\b", r"\bvar\b", r"\bcvar\b",
+        r"\bheteroskedastic", r"\bautocorrelat", r"\bstationarity\b",
+        r"\beconometric", r"\bengle\b", r"\bgranger\b", r"\bjohansen\b",
     ],
     "B01_Machine_Learning_Finance": [
         r"\bmachine learning\b", r"\bdeep learning\b",
@@ -288,7 +290,7 @@ INFORMAL_PATTERNS = {
     ],
     "E04_Stochastic_Calculus_MathFinance": [
         r"\bstochastic calculus\b", r"\bito.?s lemma\b",
-        r"\bbownian motion\b", r"\bwiener process\b",
+        r"\bbrownian motion\b", r"\bwiener process\b",
         r"\bgirsanov\b", r"\bmartingale\b",
         r"\bsde\b", r"\bfokker.planck\b",
         r"\bfeynman.kac\b", r"\bmalliavin\b",
@@ -313,10 +315,13 @@ INFORMAL_PATTERNS = {
     ],
     "F03_Wyckoff_VSA": [
         r"\bwyckoff\b", r"\bvolume spread\b", r"\bvsa\b",
-        r"\baccumulat", r"\bdistribution\b",
-        r"\bselling climax\b", r"\bspring\b",
+        # Bare "distribution"/"spring" removed: in titles they overwhelmingly
+        # mean statistics/biology/mechanics, not Wyckoff distribution/spring.
+        # The gated generic "accumulat" stem is kept (needs finance context).
+        r"\baccumulat", r"\bupthrust\b",
+        r"\bselling climax\b",
         r"\bno demand\b", r"\bno supply\b",
-        r"\bsign of strength\b",
+        r"\bsign of strength\b", r"\bsign of weakness\b",
     ],
     "F04_SmartMoney_ICT": [
         r"\bsmart money\b", r"\bsmc\b", r"\bict\b",
@@ -462,20 +467,84 @@ def _compile_informal():
 
 _INF_COMPILED = _compile_informal()
 
-def classify(title, source_category=None):
+# Generic method stems: on their own they match every science, not trading
+# ("protein structure prediction", "distribution of macrophage accumulation",
+# "optimization of a force field", ...). A category matched *only* through a
+# generic stem is accepted only when the title (or abstract) also carries a
+# finance/economics context; see utils.FINANCE_CONTEXT_RE. Proper-method
+# patterns (unit root, cointegration, walk-forward, kelly, garch-in-finance,
+# hyperparameter search, ...) are treated as strong and need no context.
+_GENERIC_FRAGMENTS = (
+    "optimi[sz]", "calibrat", r"tuning", r"tuned", "evolutionary",
+    "simulat", "predict", "forecast", "validat",
+    "statistic", "probabilit", r"distribution", "regression",
+    "regulariz", "cross.validat", "ensemble",
+    "queue", r"execution", "covariance", "shrinkage",
+    "momentum", "carry", r"alpha", "anomal",
+    "accumulat", "enterpr", "valuat",
+    r"bond", "gold", "derivative", "spring",
+    "feature select", "sentiment", "social media", "satellite",
+    "clearing", "settlement", "netting",
+    "performance measur", "benchmark",
+)
+
+def _is_generic_pattern(pattern_text):
+    return any(frag in pattern_text for frag in _GENERIC_FRAGMENTS)
+
+# _compile_informal() loses the source text of each regex; keep (raw, compiled)
+# pairs so classify() can tell generic stems from strong patterns even if a
+# raw pattern ever fails to compile and is skipped.
+_INF_PAIRS = {}
+for _cat, _raws in INFORMAL_PATTERNS.items():
+    _pairs = []
+    for _raw in _raws:
+        try:
+            _pairs.append((_raw, re.compile(_raw, re.IGNORECASE)))
+        except re.error:
+            continue
+    _INF_PAIRS[_cat] = _pairs
+
+def classify(title, source_category=None, abstract=""):
+    """Return category ids for an item.
+
+    Relevance gate (added after the 2026-10-15 corpus audit showed ~65% of
+    assignments had no finance term in the title, driven by EuropePMC
+    biomedical leakage sorted to the top by citation count):
+
+    * strong pattern hit                       -> category accepted
+    * generic-stem hit + finance context       -> category accepted
+    * generic-stem hit, no finance context     -> rejected for that category
+    * clear biomedical/natural-science leakage and no hard-finance term
+                                               -> item dropped entirely
+    * source_category (the query that fetched the item) is a *vote*, not an
+      automatic assignment: it is kept only if the item passed the gate
+      above in some category, or the title/abstract has finance context
+      and is not off-topic leakage. Previously it was added unconditionally,
+      which imported whatever the APIs returned for broad queries verbatim.
+    """
+    from utils import finance_context, hard_finance, offtopic_leak
+
+    raw_title = str(title or "")
+    text = (raw_title + " " + str(abstract or "")).lower()
+    title_only = raw_title.lower()
+    ctx = finance_context(text)
+
+    if offtopic_leak(title_only) and not hard_finance(text):
+        return []
+
     matched = set()
-    if source_category and source_category in CATEGORIES:
-        matched.add(source_category)
-
-    text = str(title).lower()
-
-    # Match using informal/comprehensive patterns
-    for cat, pats in _INF_COMPILED.items():
-        for pat in pats:
+    for cat, pairs in _INF_PAIRS.items():
+        for raw_pat, pat in pairs:
             if pat.search(text):
+                if _is_generic_pattern(raw_pat) and not ctx:
+                    continue
                 matched.add(cat)
                 break
 
-    return sorted(matched) if matched else (
-        [source_category] if source_category else []
-    )
+    if source_category and source_category in CATEGORIES:
+        if source_category in matched:
+            pass
+        elif ctx and not offtopic_leak(title_only):
+            matched.add(source_category)
+
+    return sorted(matched)

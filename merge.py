@@ -51,7 +51,8 @@ def run():
     source_stats = {}
 
     for item in unique:
-        cats = classify(item.get("title",""), item.get("_src_cat",""))
+        cats = classify(item.get("title",""), item.get("_src_cat",""),
+                        item.get("abstract",""))
         for cat in cats:
             if cat in categorized:
                 categorized[cat].append(item)

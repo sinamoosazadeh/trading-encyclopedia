@@ -1,0 +1,8 @@
+# Runtime dependencies (see preflight.py).
+# requests  - all api_*.py connectors
+requests>=2.31
+# optional: loads .env in config.py (code degrades gracefully without it)
+python-dotenv>=1.0
+# optional: language detection in utils.is_english (falls back to a
+# Latin-script ratio heuristic when unavailable)
+langdetect>=1.0.1

@@ -1,12 +1,26 @@
 import os, re, time, json, logging, threading, unicodedata
+from urllib.parse import urlparse
+
+# Log file lives next to the runtime home configured in config.py, but utils
+# must stay importable before that directory exists (fresh checkout / CI).
+# Create the parent directory lazily and never crash at import time.
+_LOG_PATH = os.path.expanduser(
+    os.getenv("TRADING_ENCYCLOPEDIA_LOG", "~/encyclopedia/run.log")
+)
+try:
+    os.makedirs(os.path.dirname(_LOG_PATH), exist_ok=True)
+    _handlers = [
+        logging.FileHandler(_LOG_PATH, encoding="utf-8"),
+        logging.StreamHandler(),
+    ]
+except OSError:
+    _handlers = [logging.StreamHandler()]
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[
-        logging.FileHandler(os.path.expanduser("~/encyclopedia/run.log"), encoding="utf-8"),
-        logging.StreamHandler()
-    ]
+    handlers=_handlers,
+    force=True,
 )
 log = logging.getLogger("encyclopedia")
 cache_lock = threading.Lock()
@@ -84,15 +98,31 @@ def parse_pages(item):
         except: return fp + "-" + lp
     return "-"
 
+def _host_of(url):
+    try:
+        return (urlparse(str(url)).netloc or "").lower().split("@")[-1].split(":")[0]
+    except Exception:
+        return ""
+
+def _host_matches(host, domains):
+    # Suffix match on the real host (not substring anywhere in the URL, which
+    # let e.g. "arxiv.org.evil.example" or a query string claim OPEN access).
+    for d in domains:
+        d = d.lower()
+        if host == d or host.endswith("." + d):
+            return True
+    return False
+
 def get_access_level(item):
     from config import OPEN_DOMAINS, PAYWALL_DOMAINS
     url = str(item.get("url","")).lower()
     oa  = item.get("open_access", False)
     if oa: return "OPEN"
-    for d in OPEN_DOMAINS:
-        if d in url: return "OPEN"
-    for d in PAYWALL_DOMAINS:
-        if d in url: return "PARTIAL"
+    host = _host_of(url)
+    if _host_matches(host, OPEN_DOMAINS): return "OPEN"
+    if _host_matches(host, PAYWALL_DOMAINS): return "PARTIAL"
+    # DOI links resolve to the publisher; without resolving we cannot know
+    # the access level, so DOI URLs stay UNKNOWN unless flagged OA above.
     if item.get("unpaywall_pdf"): return "OPEN"
     return "UNKNOWN"
 
@@ -100,13 +130,68 @@ def deduplicate(items):
     seen_doi, seen_title, unique = set(), set(), []
     for item in items:
         doi = re.sub(r"https?://doi\.org/","", str(item.get("doi",""))).lower().strip()
-        title_norm = re.sub(r"\W+","", str(item.get("title","")).lower())[:80]
+        # Full normalized title (not an 80-char prefix): the old [:80] cut made
+        # distinct long titles sharing an 80-char prefix collide and silently
+        # drop legitimate items.
+        title_norm = re.sub(r"\W+","", str(item.get("title","")).lower())
         if doi and doi in seen_doi: continue
         if title_norm and title_norm in seen_title: continue
         if doi: seen_doi.add(doi)
         if title_norm: seen_title.add(title_norm)
         unique.append(item)
     return unique
+
+# ---------------------------------------------------------------
+# Relevance gates (shared by classifier and API connectors)
+# ---------------------------------------------------------------
+# The 2026-10-15 corpus was built by fetching generic method words
+# (prediction, simulation, optimization, distribution, ...) from sources
+# with no subject filter (notably EuropePMC, whose collection is mainly
+# biomedical). Highly-cited biology papers therefore flooded the output.
+# These gates let a *generic method* match qualify a category only in a
+# finance/economics context, and drop clear off-topic leakage outright.
+
+FINANCE_CONTEXT_RE = re.compile(
+    r"\b(trad\w*|financ\w*|stock\w*|market\w*|portfol\w*|equit\w*|bonds?|"
+    r"options?|derivatives?|arbitrage|hedg\w*|liquidity|volatil\w*|yield|"
+    r"credit|futures|perpetual swap|broker\w*|exchange|interest rate\w*|"
+    r"monetary|fiscal|econometr\w*|asset pricing|capital market\w*|"
+    r"crypto\w*|bitcoin|ethereum|order book|order flow|candlestick\w*|"
+    r"ohlcv|vwap|twap|sharpe|kelly|markowitz|black.scholes|garch|"
+    r"cointegrat\w*|time series|hurst|value at risk|expected shortfall)\b",
+    re.IGNORECASE,
+)
+
+HARD_FINANCE_RE = re.compile(
+    r"\b(trad\w*|financ\w*|stock\w*|portfol\w*|equit\w*|arbitrage|hedg\w*|"
+    r"market microstructure|limit order book|order book|liquidity|"
+    r"cryptocurrenc\w*|bitcoin|ethereum|derivatives?|candlestick\w*|"
+    r"ohlcv|brokerage|securities|fixed income|yield curve|"
+    r"technical analysis|fundamental analysis)\b",
+    re.IGNORECASE,
+)
+
+# Strong signals that a title belongs to biomedicine / natural science
+# leakage rather than trading, *unless* a hard-finance term is present.
+OFFTOPIC_LEAK_RE = re.compile(
+    r"\b(proteins?|genom\w*|transcriptom\w*|phylogen\w*|cancer|tumou?rs?|"
+    r"carcinoma|metastasis|clinical|patients?|disease\w*|viruses|viral|"
+    r"bacteri\w*|antibiotic\w*|pharmac\w*|drug\w*|vaccin\w*|"
+    r"single.cell|rna|dna sequencing|gene expression|crispr|"
+    r"ecolog\w*|species|climate change|weather forecast\w*|"
+    r"neuroscience|brain|neurons?|mice|rats|zebrafish|"
+    r"crystallograph\w*|molecular dynamics|quantum chemistry)\b",
+    re.IGNORECASE,
+)
+
+def finance_context(text):
+    return bool(text) and bool(FINANCE_CONTEXT_RE.search(str(text)))
+
+def hard_finance(text):
+    return bool(text) and bool(HARD_FINANCE_RE.search(str(text)))
+
+def offtopic_leak(text):
+    return bool(text) and bool(OFFTOPIC_LEAK_RE.search(str(text)))
 
 def save_json(data, path):
     tmp = path + ".tmp"

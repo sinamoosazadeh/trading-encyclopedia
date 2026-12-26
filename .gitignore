@@ -4,3 +4,4 @@ __pycache__/
 *.tmp
 run.log
 preflight_report.json
+.env

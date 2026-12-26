@@ -11,6 +11,8 @@ Usage:
   python master.py --api europepmc
   python master.py --api doaj
   python master.py --api repec
+  python master.py --api wikipedia
+  python master.py --api github
   python master.py --api all
 """
 import os, sys, time, json, signal, argparse
@@ -21,6 +23,7 @@ from utils import deduplicate, save_json, load_json, log, cache_lock, progress_b
 import api_crossref, api_openalex, api_semanticscholar
 import api_springer, api_arxiv, api_core
 import api_europepmc, api_doaj, api_repec
+import api_wikipedia, api_github
 
 API_MAP = {
     "crossref":        api_crossref.search,
@@ -32,6 +35,8 @@ API_MAP = {
     "europepmc":       api_europepmc.search,
     "doaj":            api_doaj.search,
     "repec":           api_repec.search,
+    "wikipedia":       api_wikipedia.search,
+    "github":          api_github.search,
 }
 
 _cache = {}
@@ -142,7 +147,7 @@ def _report(api_name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", required=True,
-                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|repec|all")
+                        help="API name: crossref|openalex|semanticscholar|springer|arxiv|core|europepmc|doaj|repec|wikipedia|github|all")
     args = parser.parse_args()
 
     if args.api == "all":

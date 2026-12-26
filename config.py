@@ -26,6 +26,7 @@ API_KEYS = {
     "europepmc": os.getenv("EUROPEPMC_API_KEY", "").strip(),
     "doaj": os.getenv("DOAJ_API_KEY", "").strip(),
     "repec": os.getenv("REPEC_API_KEY", "").strip(),
+    "github": os.getenv("GITHUB_TOKEN", "").strip(),
 }
 
 CONTACT_EMAIL = os.getenv("TRADING_ENCYCLOPEDIA_CONTACT_EMAIL", "").strip()
