@@ -248,6 +248,8 @@ def main():
     ap.add_argument("--queue", default="ACCEPT_CANDIDATE")
     ap.add_argument("--urls-file", default="")
     ap.add_argument("--limit", type=int, default=100)
+    ap.add_argument("--offset", type=int, default=0,
+                    help="skip this many queue entries before slicing")
     ap.add_argument("--timeout", type=float, default=20.0)
     ap.add_argument("--delay", type=float, default=0.2)
     ap.add_argument("--out", default="output/phase5/evidence_bulk.jsonl")
@@ -262,6 +264,7 @@ def main():
             if line.strip():
                 r = json.loads(line)
                 done[r["url"]] = r.get("evidence_level")
+    targets = targets[args.offset:]
     todo = [(u, s) for u, s in targets
             if u not in done or (args.retry_failed
                                  and done[u] == "fetch_failed")][:args.limit]

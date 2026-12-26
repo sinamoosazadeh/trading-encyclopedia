@@ -18,6 +18,11 @@ on:
           - ACCEPT_CANDIDATE
           - HOLD_BORDERLINE
           - REJECT_CANDIDATE
+      offset:
+        description: Skip this many queue entries first (slicing)
+        required: true
+        default: "0"
+        type: string
       limit:
         description: Max URLs this run (0 = all remaining)
         required: true
@@ -43,10 +48,12 @@ jobs:
           LIMIT="${{ inputs.limit }}"
           if [ "$LIMIT" = "0" ]; then LIMIT=1000000; fi
           python3 rescue_evidence.py --queue "${{ inputs.queue }}" \
+            --offset "${{ inputs.offset }}" \
             --limit "$LIMIT" --timeout 30 --delay 0.15
       - name: Upload evidence artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rescue-evidence-${{ inputs.queue }}
+          name: rescue-evidence-${{ inputs.queue }}-off${{ inputs.offset }}
           path: output/phase5/evidence_bulk.jsonl
           if-no-files-found: error
