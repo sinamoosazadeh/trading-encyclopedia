@@ -137,7 +137,8 @@ def main() -> int:
         by_source[src][q] += 1
         for c in set(r["old_categories"]):
             by_cat[c][q] += 1
-        lines.append(f"{url}\t{q}\t{why}\t{src}\n")
+        clean = lambda s: s.replace("\t", " ").replace("\n", " ").replace("\r", " ")
+        lines.append(f"{url}\t{q}\t{why}\t{src}\t{clean(r['title'])}\t{clean(r['venue'])}\n")
     out = pathlib.Path("output/phase5/screening.tsv.gz")
     out.parent.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(filename="", mode="wb", fileobj=out.open("wb"),

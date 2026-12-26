@@ -49,6 +49,22 @@ class TestExtractors(unittest.TestCase):
             self.assertEqual(os.environ.get("RESCUE_TEST_KEY"), "abc123")
             del os.environ["RESCUE_TEST_KEY"]
 
+    def test_title_contained_truncated(self):
+        self.assertTrue(ev.title_contained(
+            "Uniform approximation of the Cox-Ingersoll-Ross process",
+            "Uniform approximation of the Cox-Ingersoll-Ross process in practice"))
+        self.assertFalse(ev.title_contained(
+            "Uniform approximation of the Cox-Ingersoll-Ross process",
+            "Deep learning for image segmentation"))
+
+    def test_arxiv_doi(self):
+        self.assertEqual(ev.arxiv_doi("1312.0876"), "10.48550/arXiv.1312.0876")
+
+    def test_no_identifier_no_title(self):
+        r = ev.fetch_evidence("https://example.org/some/landing", "", "", 1)
+        self.assertEqual(r["evidence_level"], "fetch_failed")
+        self.assertEqual(r["errors"], ["no_identifier_or_title"])
+
 
 if __name__ == "__main__":
     unittest.main()
