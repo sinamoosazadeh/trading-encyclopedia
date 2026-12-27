@@ -98,7 +98,7 @@ jobs:
             if [ -f "$OUT" ]; then before=$(wc -l < "$OUT"); fi
             python3 /tmp/harvester.py --queue "${{ inputs.queue }}" \
               --offset "${{ inputs.offset }}" \
-              --limit "$cur" --timeout 12 --delay 0.05 \
+              --limit "$cur" --timeout 12 --delay 0.05 --workers 4 \
               --out "$OUT"
             after=$(wc -l < "$OUT")
             echo "chunk: $before -> $after rows"
