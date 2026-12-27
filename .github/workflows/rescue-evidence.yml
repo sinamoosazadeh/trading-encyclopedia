@@ -53,6 +53,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Overlay latest harvester from master
+        run: |
+          git fetch --no-tags --depth=1 origin master
+          git show FETCH_HEAD:rescue_evidence.py > rescue_evidence.py
       - name: Harvest evidence
         env:
           CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
@@ -66,17 +70,32 @@ jobs:
             --offset "${{ inputs.offset }}" \
             --limit "$LIMIT" --timeout 30 --delay 0.15 \
             --out "output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
-      - name: Commit evidence slice to data branch
+      - name: Commit evidence slice to data branch (retry-safe for parallel runs)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
-          if git diff --cached --quiet; then
-            echo "No new evidence rows to commit."
-          else
+          FILE="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
+          cp "$FILE" /tmp/evidence_slice.jsonl
+          for attempt in $(seq 1 20); do
+            git fetch --no-tags origin rescue-data
+            git checkout -B rescue-data FETCH_HEAD
+            mkdir -p output/phase5
+            cp /tmp/evidence_slice.jsonl "$FILE"
+            git add "$FILE"
+            if git diff --cached --quiet; then
+              echo "Slice already present on rescue-data."
+              exit 0
+            fi
             git commit -m "evidence ${{ inputs.queue }} off${{ inputs.offset }} (run ${{ github.run_id }})"
-            git push origin rescue-data
-          fi
+            if git push origin rescue-data; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing onto latest rescue-data..."
+            sleep $((attempt * 5))
+          done
+          echo "Failed to push slice after 20 attempts."
+          exit 1
       - name: Upload evidence artifact (backup)
         if: always()
         uses: actions/upload-artifact@v4
