@@ -65,6 +65,13 @@ class TestExtractors(unittest.TestCase):
         self.assertEqual(r["evidence_level"], "fetch_failed")
         self.assertEqual(r["errors"], ["no_identifier_or_title"])
 
+    def test_throttle_slots_increase(self):
+        ev._last.pop("api.openalex.org", None)
+        ev._throttle("api.openalex.org")
+        first = ev._last["api.openalex.org"]
+        ev._throttle("api.openalex.org")
+        self.assertGreaterEqual(ev._last["api.openalex.org"] - first, 0.14)
+
 
 if __name__ == "__main__":
     unittest.main()

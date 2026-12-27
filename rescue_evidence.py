@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase-5 rescue evidence harvester v3 (bulk, resumable).
+"""Phase-5 rescue evidence harvester v4 (bulk, resumable).
 
 For each URL queued by rescue_screen.py, re-fetch REAL evidence
 (abstract/metadata) from the six original source APIs only:
@@ -8,6 +8,10 @@ Keys are read from the local gitignored .env (CORE_API_KEY,
 OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY; CONTACT_EMAIL for the
 Crossref polite pool). Springer is not a corpus source and is not
 called.
+
+v4 changes (batch 10): optional --workers N thread pool. Per-host
+spacing is enforced by slot reservation under a lock, so arXiv
+calls stay >=3s apart while other hosts proceed in parallel.
 
 v3 changes (see PHASE5_RESCUE_STATUS_FA.md batch 10): shorter
 Retry-After cap (10s), no generic SemanticScholar attempt (only
@@ -40,6 +44,7 @@ import json
 import os
 import pathlib
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -59,6 +64,7 @@ HOST_INTERVAL = {
     "api.semanticscholar.org": 1.0,
 }
 _last = {}
+_last_lock = threading.Lock()
 
 
 def load_dotenv(path=".env"):
@@ -92,11 +98,14 @@ def arxiv_doi(aid: str):
 
 
 def _throttle(host):
-    nxt = _last.get(host, 0.0)
-    now = time.time()
-    if nxt > now:
-        time.sleep(nxt - now)
-    _last[host] = time.time() + HOST_INTERVAL.get(host, 0.15)
+    """Reserve the next slot for this host (thread-safe)."""
+    interval = HOST_INTERVAL.get(host, 0.15)
+    with _last_lock:
+        now = time.time()
+        start = max(now, _last.get(host, 0.0))
+        _last[host] = start + interval
+    if start > now:
+        time.sleep(start - now)
 
 
 def http_get(url, headers=None, timeout=20):
@@ -106,7 +115,7 @@ def http_get(url, headers=None, timeout=20):
     for attempt in range(2):
         _throttle(host)
         req = urllib.request.Request(url, headers={
-            "User-Agent": "trading-encyclopedia-rescue/0.3", **(headers or {})})
+            "User-Agent": "trading-encyclopedia-rescue/0.4", **(headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
@@ -396,6 +405,8 @@ def main():
                     help="extra seconds between URLs (host limits apply anyway)")
     ap.add_argument("--out", default="output/phase5/evidence_bulk.jsonl")
     ap.add_argument("--retry-failed", action="store_true")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="parallel fetch threads (host spacing still enforced)")
     args = ap.parse_args()
     load_dotenv()
     targets = load_targets(args)[args.offset:]
@@ -411,19 +422,36 @@ def main():
                                  and done[u] == "fetch_failed")][:args.limit]
     outp.parent.mkdir(parents=True, exist_ok=True)
     counts = {"abstract": 0, "metadata_only": 0, "fetch_failed": 0}
+
+    def process(item):
+        url, src, title = item
+        ev = fetch_evidence(url, src, title, args.timeout)
+        ev["url"] = url
+        ev["preferred_src"] = src
+        if args.delay:
+            time.sleep(args.delay)
+        return ev
+
     with outp.open("a", encoding="utf-8") as fh:
-        for i, (url, src, title) in enumerate(todo, 1):
-            ev = fetch_evidence(url, src, title, args.timeout)
-            ev["url"] = url
-            ev["preferred_src"] = src
+        def record(ev):
             fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
             fh.flush()
             counts[ev["evidence_level"]] = \
                 counts.get(ev["evidence_level"], 0) + 1
-            if args.delay:
-                time.sleep(args.delay)
-            if i % 25 == 0:
-                print(f"...{i}/{len(todo)} {dict(counts)}", flush=True)
+
+        if args.workers and args.workers > 1:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            with ThreadPoolExecutor(max_workers=args.workers) as ex:
+                futs = [ex.submit(process, it) for it in todo]
+                for i, fut in enumerate(as_completed(futs), 1):
+                    record(fut.result())
+                    if i % 25 == 0:
+                        print(f"...{i}/{len(todo)} {dict(counts)}", flush=True)
+        else:
+            for i, item in enumerate(todo, 1):
+                record(process(item))
+                if i % 25 == 0:
+                    print(f"...{i}/{len(todo)} {dict(counts)}", flush=True)
     print(f"processed={len(todo)} counts={counts} out={outp}")
 
 
