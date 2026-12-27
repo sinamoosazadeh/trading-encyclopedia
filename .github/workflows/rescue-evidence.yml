@@ -56,26 +56,66 @@ jobs:
       - name: Overlay latest harvester from master
         run: |
           git fetch --no-tags --depth=1 origin master
-          git show FETCH_HEAD:rescue_evidence.py > rescue_evidence.py
-      - name: Harvest evidence
+          git show FETCH_HEAD:rescue_evidence.py > /tmp/harvester.py
+      - name: Harvest evidence (chunked, checkpointed every 200 rows)
         env:
           CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           TRADING_ENCYCLOPEDIA_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           LIMIT="${{ inputs.limit }}"
           if [ "$LIMIT" = "0" ]; then LIMIT=1000000; fi
-          python3 rescue_evidence.py --queue "${{ inputs.queue }}" \
-            --offset "${{ inputs.offset }}" \
-            --limit "$LIMIT" --timeout 30 --delay 0.15 \
-            --out "output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
+          OUT="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
+          push_slice() {
+            cp "$OUT" /tmp/evidence_slice.jsonl
+            git checkout -- "$OUT" 2>/dev/null || true
+            for attempt in $(seq 1 20); do
+              git fetch --no-tags origin rescue-data
+              git checkout -B rescue-data FETCH_HEAD
+              mkdir -p output/phase5
+              cp /tmp/evidence_slice.jsonl "$OUT"
+              git add "$OUT"
+              if git diff --cached --quiet; then
+                return 0
+              fi
+              git commit -m "evidence ${{ inputs.queue }} off${{ inputs.offset }} checkpoint (run ${{ github.run_id }})"
+              if git push origin rescue-data; then
+                return 0
+              fi
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
+          CHUNK=200
+          remaining="$LIMIT"
+          while [ "$remaining" -gt 0 ]; do
+            cur="$CHUNK"
+            if [ "$cur" -gt "$remaining" ]; then cur="$remaining"; fi
+            before=0
+            if [ -f "$OUT" ]; then before=$(wc -l < "$OUT"); fi
+            python3 /tmp/harvester.py --queue "${{ inputs.queue }}" \
+              --offset "${{ inputs.offset }}" \
+              --limit "$cur" --timeout 12 --delay 0.05 \
+              --out "$OUT"
+            after=$(wc -l < "$OUT")
+            echo "chunk: $before -> $after rows"
+            push_slice
+            if [ "$after" -le "$before" ]; then
+              echo "No progress in chunk; slice fully covered."
+              break
+            fi
+            remaining=$((remaining - cur))
+          done
       - name: Commit evidence slice to data branch (retry-safe for parallel runs)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           FILE="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
           cp "$FILE" /tmp/evidence_slice.jsonl
+          git checkout -- "$FILE" 2>/dev/null || true
           for attempt in $(seq 1 20); do
             git fetch --no-tags origin rescue-data
             git checkout -B rescue-data FETCH_HEAD

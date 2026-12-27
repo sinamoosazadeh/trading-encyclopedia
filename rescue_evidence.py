@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase-5 rescue evidence harvester v2 (bulk, resumable).
+"""Phase-5 rescue evidence harvester v3 (bulk, resumable).
 
 For each URL queued by rescue_screen.py, re-fetch REAL evidence
 (abstract/metadata) from the six original source APIs only:
@@ -8,6 +8,12 @@ Keys are read from the local gitignored .env (CORE_API_KEY,
 OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY; CONTACT_EMAIL for the
 Crossref polite pool). Springer is not a corpus source and is not
 called.
+
+v3 changes (see PHASE5_RESCUE_STATUS_FA.md batch 10): shorter
+Retry-After cap (10s), no generic SemanticScholar attempt (only
+32 old rows; unauthenticated 429s wasted minutes), no EuropePMC
+title-search fallback (biomedical index, near-zero yield here;
+EuropePMC identifier lookup kept). Workflow runs use --timeout 12.
 
 v2 fixes learned from run off0 (see PHASE5_RESCUE_STATUS_FA.md):
 - Landing-page URLs without DOI/OpenAlex/arXiv ids now fall back to
@@ -100,7 +106,7 @@ def http_get(url, headers=None, timeout=20):
     for attempt in range(2):
         _throttle(host)
         req = urllib.request.Request(url, headers={
-            "User-Agent": "trading-encyclopedia-rescue/0.2", **(headers or {})})
+            "User-Agent": "trading-encyclopedia-rescue/0.3", **(headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
@@ -109,7 +115,7 @@ def http_get(url, headers=None, timeout=20):
             if e.code in (429, 503) and attempt == 0:
                 ra = e.headers.get("Retry-After", "5") if e.headers else "5"
                 try:
-                    wait = min(float(ra), 30.0)
+                    wait = min(float(ra), 10.0)
                 except ValueError:
                     wait = 5.0
                 time.sleep(wait)
@@ -328,15 +334,13 @@ def fetch_evidence(url, preferred_src, title, timeout):
     if doi:
         for name, fn in [("Crossref", lambda: ev_crossref(doi, timeout)),
                          ("OpenAlex", lambda: ev_openalex(doi, oa_id, timeout)),
-                         ("EuropePMC", lambda: ev_europepmc(doi, timeout)),
-                         ("SemanticScholar", lambda: ev_s2(doi, timeout))]:
+                         ("EuropePMC", lambda: ev_europepmc(doi, timeout))]:
             add(name, fn)
     if core_id:
         add("CORE", lambda: ev_core(core_id, doi, timeout))
     if title:
         add("OpenAlex", lambda: ev_openalex_title(title, timeout))
         add("Crossref", lambda: ev_crossref_title(title, timeout))
-        add("EuropePMC", lambda: ev_europepmc_title(title, timeout))
 
     errors = []
     for name, fn in attempts:
