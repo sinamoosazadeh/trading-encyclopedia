@@ -14,7 +14,7 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
 
 jobs:
   dispatch:
@@ -37,3 +37,27 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 /tmp/rescue_dispatch.py --repo "${{ github.repository }}" --max-concurrent 3
+      - name: Commit dispatcher debug line to data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FILE="output/phase5/dispatch_debug.jsonl"
+          cp "$FILE" /tmp/dispatch_debug.jsonl
+          git checkout -- "$FILE" 2>/dev/null || true
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags origin rescue-data
+            git checkout -B rescue-data FETCH_HEAD
+            mkdir -p output/phase5
+            cp /tmp/dispatch_debug.jsonl "$FILE"
+            git add "$FILE"
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "dispatcher debug (run ${{ github.run_id }})"
+            if git push origin rescue-data; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "debug push failed after retries (non-fatal)"
+          exit 0

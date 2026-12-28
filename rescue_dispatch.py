@@ -27,6 +27,7 @@ import json
 import os
 import pathlib
 import re
+import datetime
 import urllib.request
 
 QUEUES = ["ACCEPT_CANDIDATE", "HOLD_BORDERLINE", "REJECT_CANDIDATE"]
@@ -166,6 +167,22 @@ def main():
         inflight = int(d.get("total_count", 0))
     plan = plan_dispatch(queues, file_rows, urls, inflight,
                          args.max_concurrent)
+    debug = {"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+             "inflight": inflight, "plan": [list(x) for x in plan],
+             "queues": {}}
+    for q in QUEUES:
+        qurls = queues.get(q) or []
+        debug["queues"][q] = {
+            "size": len(qurls),
+            "union": len(urls.get(q, set())),
+            "prefix": covered_prefix(qurls, urls.get(q, set())),
+            "files": len(file_rows.get(q, {})),
+        }
+    dbg = pathlib.Path("output/phase5/dispatch_debug.jsonl")
+    dbg.parent.mkdir(parents=True, exist_ok=True)
+    with dbg.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(debug) + "\n")
+    print("DEBUG", json.dumps(debug))
     for q, off, lim in plan:
         print(f"dispatch queue={q} offset={off} limit={lim}")
         if token and args.repo and not args.dry_run:
