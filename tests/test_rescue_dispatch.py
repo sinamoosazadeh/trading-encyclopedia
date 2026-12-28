@@ -25,7 +25,7 @@ class TestDispatchPlan(unittest.TestCase):
         self.assertEqual(rd.covered_prefix(["a", "b"], {"b"}), 0)
 
     def test_complete_queue_skipped(self):
-        urls = {q: set(us) for q, us in self.queues.items()}
+        urls = {"ACCEPT_CANDIDATE": set(self.queues["ACCEPT_CANDIDATE"])}
         plan = rd.plan_dispatch(self.queues, {}, urls, inflight=0)
         self.assertEqual(plan[0][0], "HOLD_BORDERLINE")
 
