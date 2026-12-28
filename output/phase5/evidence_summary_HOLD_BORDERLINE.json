@@ -348,28 +348,51 @@
         "abstract": 1277,
         "metadata_only": 723
       }
+    },
+    "evidence_HOLD_BORDERLINE_off92000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 829,
+        "abstract": 1171
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off94000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 670,
+        "metadata_only": 1310,
+        "fetch_failed": 20
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off96000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1075,
+        "abstract": 919,
+        "fetch_failed": 6
+      }
     }
   },
-  "total_rows_all_files": 92000,
-  "unique_urls_with_evidence": 92000,
-  "covered_prefix": 92000,
-  "next_offset": 92000,
+  "total_rows_all_files": 98000,
+  "unique_urls_with_evidence": 98000,
+  "covered_prefix": 98000,
+  "next_offset": 98000,
   "levels_union": {
-    "abstract": 50992,
-    "metadata_only": 28675,
-    "fetch_failed": 12333
+    "abstract": 53752,
+    "metadata_only": 31889,
+    "fetch_failed": 12359
   },
   "levels_prefix": {
-    "metadata_only": 28675,
-    "fetch_failed": 12333,
-    "abstract": 50992
+    "metadata_only": 31889,
+    "fetch_failed": 12359,
+    "abstract": 53752
   },
   "sources_union": {
-    "OpenAlex": 26357,
-    "Crossref": 30979,
-    "null": 12333,
+    "OpenAlex": 26674,
+    "Crossref": 36144,
+    "null": 12359,
     "arXiv": 1,
     "CORE": 3687,
-    "EuropePMC": 18643
+    "EuropePMC": 19135
   }
 }
