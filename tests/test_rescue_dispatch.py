@@ -46,6 +46,16 @@ class TestDispatchPlan(unittest.TestCase):
         plan = rd.plan_dispatch(self.queues, {}, {}, inflight=3)
         self.assertEqual(plan, [])
 
+    def test_candidates_resume_then_continue_grid(self):
+        qurls = [f"h{i}" for i in range(10000)]
+        covered = set(qurls[:800])  # slice 0 partial
+        prefix, cands = rd.build_candidates(
+            "HOLD_BORDERLINE", qurls, {0: 800}, covered)
+        self.assertEqual(prefix, 800)
+        self.assertEqual(cands[0], (0, 2000))
+        self.assertEqual(cands[1], (2000, 2000))
+        self.assertEqual(cands[2], (4000, 2000))
+
 
 if __name__ == "__main__":
     unittest.main()

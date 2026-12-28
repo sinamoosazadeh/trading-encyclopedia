@@ -100,7 +100,15 @@ def build_candidates(queue, queue_urls, file_rows, covered):
         if exp and file_rows[off] < exp:
             cands.append((off, exp))
             seen_off.add(off)
-    nxt = prefix
+    # Next brand-new slices continue after the highest existing
+    # slice file (not from the covered prefix, which may point
+    # into the middle of an in-flight slice and would create
+    # overlapping offsets).
+    if file_rows:
+        end = max(file_rows) + SLICE
+        nxt = prefix if prefix > end else end
+    else:
+        nxt = prefix
     while nxt < size and len(cands) < 50:
         if nxt not in seen_off:
             cands.append((nxt, expected_rows(size, nxt)))
