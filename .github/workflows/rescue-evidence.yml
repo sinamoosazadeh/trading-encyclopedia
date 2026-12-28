@@ -90,7 +90,11 @@ jobs:
             return 1
           }
           CHUNK=200
-          remaining="$LIMIT"
+          already=0
+          if [ -f "$OUT" ]; then already=$(wc -l < "$OUT"); fi
+          remaining=$((LIMIT - already))
+          if [ "$remaining" -lt 0 ]; then remaining=0; fi
+          echo "pre-existing rows in slice: $already; remaining to harvest: $remaining"
           while [ "$remaining" -gt 0 ]; do
             cur="$CHUNK"
             if [ "$cur" -gt "$remaining" ]; then cur="$remaining"; fi
