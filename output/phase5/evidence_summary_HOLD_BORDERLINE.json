@@ -473,29 +473,53 @@
         "metadata_only": 926,
         "fetch_failed": 1
       }
+    },
+    "evidence_HOLD_BORDERLINE_retry_failed_off0.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "fetch_failed": 1371,
+        "metadata_only": 478,
+        "abstract": 151
+      }
+    },
+    "evidence_HOLD_BORDERLINE_retry_failed_off2000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 341,
+        "fetch_failed": 1237,
+        "metadata_only": 422
+      }
+    },
+    "evidence_HOLD_BORDERLINE_retry_failed_off4000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 379,
+        "fetch_failed": 1394,
+        "metadata_only": 227
+      }
     }
   },
-  "total_rows_all_files": 122050,
+  "total_rows_all_files": 128050,
   "unique_urls_with_evidence": 122050,
   "covered_prefix": 122050,
   "next_offset": 122050,
   "levels_union": {
-    "abstract": 64699,
-    "metadata_only": 42689,
-    "fetch_failed": 14662
+    "abstract": 65570,
+    "metadata_only": 43816,
+    "fetch_failed": 12664
   },
   "levels_prefix": {
-    "metadata_only": 42689,
-    "fetch_failed": 14662,
-    "abstract": 64699
+    "metadata_only": 43816,
+    "fetch_failed": 12664,
+    "abstract": 65570
   },
   "sources_union": {
     "OpenAlex": 28787,
-    "Crossref": 51622,
-    "null": 14662,
+    "Crossref": 52881,
+    "null": 12664,
     "EuropePMC": 23290,
     "SemanticScholar": 1,
     "arXiv": 1,
-    "CORE": 3687
+    "CORE": 4426
   }
 }
