@@ -17,11 +17,97 @@
         "metadata_only": 314
       }
     },
+    "evidence_HOLD_BORDERLINE_off100000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1966,
+        "metadata_only": 34
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off102000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1436,
+        "metadata_only": 558,
+        "fetch_failed": 6
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off104000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 678,
+        "metadata_only": 1321,
+        "fetch_failed": 1
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off106000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1583,
+        "abstract": 410,
+        "fetch_failed": 7
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off108000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 653,
+        "metadata_only": 1307,
+        "fetch_failed": 40
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off110000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 873,
+        "abstract": 1121,
+        "fetch_failed": 6
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off112000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1901,
+        "abstract": 99
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off114000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 893,
+        "abstract": 383,
+        "fetch_failed": 724
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off116000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 298,
+        "fetch_failed": 411,
+        "abstract": 1291
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off118000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 758,
+        "metadata_only": 486,
+        "fetch_failed": 756
+      }
+    },
     "evidence_HOLD_BORDERLINE_off12000.jsonl": {
       "rows": 2000,
       "levels": {
         "metadata_only": 287,
         "abstract": 1713
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off120000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1045,
+        "metadata_only": 616,
+        "fetch_failed": 339
       }
     },
     "evidence_HOLD_BORDERLINE_off14000.jsonl": {
@@ -153,11 +239,147 @@
         "metadata_only": 373
       }
     },
+    "evidence_HOLD_BORDERLINE_off44000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 800,
+        "metadata_only": 301,
+        "fetch_failed": 899
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off46000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 667,
+        "fetch_failed": 187,
+        "metadata_only": 1146
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off48000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1148,
+        "abstract": 852
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off50000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1894,
+        "abstract": 106
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off52000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 655,
+        "abstract": 1345
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off54000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 673,
+        "metadata_only": 1051,
+        "fetch_failed": 276
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off56000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 717,
+        "abstract": 1283
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off58000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 541,
+        "abstract": 1054,
+        "fetch_failed": 405
+      }
+    },
     "evidence_HOLD_BORDERLINE_off6000.jsonl": {
       "rows": 2000,
       "levels": {
         "abstract": 1677,
         "metadata_only": 323
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off60000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "fetch_failed": 40,
+        "metadata_only": 1149,
+        "abstract": 811
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off62000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 291,
+        "abstract": 1709
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off64000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1601,
+        "metadata_only": 398,
+        "fetch_failed": 1
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off66000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 774,
+        "abstract": 1221,
+        "fetch_failed": 5
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off68000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1456,
+        "metadata_only": 544
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off70000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 757,
+        "abstract": 1241,
+        "fetch_failed": 2
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off72000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1815,
+        "abstract": 185
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off74000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1126,
+        "abstract": 874
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off76000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1181,
+        "metadata_only": 814,
+        "fetch_failed": 5
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off78000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 638,
+        "abstract": 1353,
+        "fetch_failed": 9
       }
     },
     "evidence_HOLD_BORDERLINE_off8000.jsonl": {
@@ -166,27 +388,106 @@
         "abstract": 1660,
         "metadata_only": 340
       }
+    },
+    "evidence_HOLD_BORDERLINE_off80000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1180,
+        "metadata_only": 819,
+        "fetch_failed": 1
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off82000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 509,
+        "abstract": 1489,
+        "fetch_failed": 2
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off84000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1015,
+        "metadata_only": 981,
+        "fetch_failed": 4
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off86000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1356,
+        "abstract": 642,
+        "fetch_failed": 2
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off88000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1365,
+        "metadata_only": 635
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off90000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1277,
+        "metadata_only": 723
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off92000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 829,
+        "abstract": 1171
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off94000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 670,
+        "metadata_only": 1310,
+        "fetch_failed": 20
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off96000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1075,
+        "abstract": 919,
+        "fetch_failed": 6
+      }
+    },
+    "evidence_HOLD_BORDERLINE_off98000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1073,
+        "metadata_only": 926,
+        "fetch_failed": 1
+      }
     }
   },
-  "total_rows_all_files": 44000,
-  "unique_urls_with_evidence": 44000,
-  "covered_prefix": 44000,
-  "next_offset": 44000,
+  "total_rows_all_files": 122000,
+  "unique_urls_with_evidence": 122000,
+  "covered_prefix": 122000,
+  "next_offset": 122000,
   "levels_union": {
-    "abstract": 25612,
-    "metadata_only": 7893,
-    "fetch_failed": 10495
+    "abstract": 64665,
+    "metadata_only": 42685,
+    "fetch_failed": 14650
   },
   "levels_prefix": {
-    "metadata_only": 7893,
-    "fetch_failed": 10495,
-    "abstract": 25612
+    "metadata_only": 42685,
+    "fetch_failed": 14650,
+    "abstract": 64665
   },
   "sources_union": {
-    "OpenAlex": 23930,
-    "Crossref": 6605,
-    "null": 10495,
+    "OpenAlex": 28749,
+    "Crossref": 51622,
+    "null": 14650,
+    "EuropePMC": 23290,
+    "SemanticScholar": 1,
     "arXiv": 1,
-    "CORE": 2969
+    "CORE": 3687
   }
 }
