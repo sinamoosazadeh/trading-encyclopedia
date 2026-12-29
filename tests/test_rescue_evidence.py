@@ -72,6 +72,23 @@ class TestExtractors(unittest.TestCase):
         ev._throttle("api.openalex.org")
         self.assertGreaterEqual(ev._last["api.openalex.org"] - first, 0.14)
 
+    def test_prefer_abstract_fallback(self):
+        import unittest.mock as mock
+        meta = {"title": "T", "abstract": None, "venue": "V",
+                "year": 2020, "cited": 1}
+        abstr = {"title": "T", "abstract": "Real abstract text.",
+                 "venue": "V", "year": 2020, "cited": 2}
+        url = "https://doi.org/10.1000/test123"
+        with mock.patch.object(ev, "ev_crossref", return_value=dict(meta)), \
+             mock.patch.object(ev, "ev_openalex", return_value=dict(abstr)):
+            r1 = ev.fetch_evidence(url, "Crossref", "", 1)
+            self.assertEqual(r1["evidence_level"], "metadata_only")
+            self.assertEqual(r1["source_used"], "Crossref")
+            r2 = ev.fetch_evidence(url, "Crossref", "", 1,
+                                   prefer_abstract=True)
+            self.assertEqual(r2["evidence_level"], "abstract")
+            self.assertEqual(r2["source_used"], "OpenAlex")
+
 
 if __name__ == "__main__":
     unittest.main()

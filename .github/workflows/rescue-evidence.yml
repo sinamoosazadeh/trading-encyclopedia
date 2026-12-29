@@ -29,6 +29,21 @@ on:
         required: true
         default: "5000"
         type: string
+      urls_file:
+        description: Optional urls-file (retry lists) instead of queue slicing
+        required: false
+        default: ""
+        type: string
+      tag:
+        description: Output naming tag for retry runs (e.g. _failed, _meta)
+        required: false
+        default: ""
+        type: string
+      prefer_abstract:
+        description: Keep trying sources for an abstract after metadata hit
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -57,6 +72,15 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin master
           git show FETCH_HEAD:rescue_evidence.py > /tmp/harvester.py
+      - name: Set output path
+        run: |
+          if [ -n "${{ inputs.urls_file }}" ]; then
+            OUT="output/phase5/evidence_${{ inputs.queue }}_retry${{ inputs.tag }}_off${{ inputs.offset }}.jsonl"
+          else
+            OUT="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
+          fi
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "slice output: $OUT"
       - name: Harvest evidence (chunked, checkpointed every 200 rows)
         env:
           CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
@@ -68,7 +92,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           LIMIT="${{ inputs.limit }}"
           if [ "$LIMIT" = "0" ]; then LIMIT=1000000; fi
-          OUT="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
           push_slice() {
             cp "$OUT" /tmp/evidence_slice.jsonl
             git checkout -- "$OUT" 2>/dev/null || true
@@ -100,10 +123,16 @@ jobs:
             if [ "$cur" -gt "$remaining" ]; then cur="$remaining"; fi
             before=0
             if [ -f "$OUT" ]; then before=$(wc -l < "$OUT"); fi
-            python3 /tmp/harvester.py --queue "${{ inputs.queue }}" \
-              --offset "${{ inputs.offset }}" \
-              --limit "$cur" --timeout 12 --delay 0.05 --workers 4 \
-              --out "$OUT"
+            ARGS=(--timeout 12 --delay 0.05 --workers 4 --out "$OUT" --limit "$cur")
+            if [ -n "${{ inputs.urls_file }}" ]; then
+              ARGS+=(--urls-file "${{ inputs.urls_file }}")
+            else
+              ARGS+=(--queue "${{ inputs.queue }}" --offset "${{ inputs.offset }}")
+            fi
+            if [ "${{ inputs.prefer_abstract }}" = "true" ]; then
+              ARGS+=(--prefer-abstract)
+            fi
+            python3 /tmp/harvester.py "${ARGS[@]}"
             after=$(wc -l < "$OUT")
             echo "chunk: $before -> $after rows"
             push_slice
@@ -117,7 +146,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          FILE="output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl"
+          FILE="$OUT"
           cp "$FILE" /tmp/evidence_slice.jsonl
           git checkout -- "$FILE" 2>/dev/null || true
           for attempt in $(seq 1 20); do
@@ -144,6 +173,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rescue-evidence-${{ inputs.queue }}-off${{ inputs.offset }}
-          path: output/phase5/evidence_${{ inputs.queue }}_off${{ inputs.offset }}.jsonl
+          name: rescue-evidence-${{ inputs.queue }}${{ inputs.tag }}-off${{ inputs.offset }}
+          path: ${{ env.OUT }}
           if-no-files-found: error

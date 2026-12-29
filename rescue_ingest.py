@@ -2,8 +2,8 @@
 """Phase-5 evidence ingestion audit (offline, deterministic).
 
 Scans every evidence slice file for a queue in output/phase5/
-(evidence_<QUEUE>_off*.jsonl, including _partial and _run1
-variants), dedupes records by URL keeping the best evidence
+(evidence_<QUEUE>_off*.jsonl plus retry files
+ evidence_<QUEUE>_retry*_off*.jsonl; _partial/_run1 included), dedupes records by URL keeping the best evidence
 level (abstract > metadata_only > fetch_failed), and computes
 coverage against the screening queue order: how many of the
 queue's URLs have any evidence, and the longest covered PREFIX
@@ -40,7 +40,7 @@ def main():
 
     queue_urls = load_queue(args.queue)
     files = sorted(glob.glob(
-        f"output/phase5/evidence_{args.queue}_off*.jsonl"))
+        f"output/phase5/evidence_{args.queue}_*.jsonl"))
     per_file = {}
     best = {}  # url -> (rank, level, source_used, file)
     total_rows = 0

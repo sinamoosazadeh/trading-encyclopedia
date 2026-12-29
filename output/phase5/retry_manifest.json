@@ -1,0 +1,84 @@
+{
+  "queues": {
+    "ACCEPT_CANDIDATE": {
+      "failed": {
+        "count": 4459,
+        "files": [
+          "retry_ACCEPT_CANDIDATE_failed_off0.jsonl",
+          "retry_ACCEPT_CANDIDATE_failed_off2000.jsonl",
+          "retry_ACCEPT_CANDIDATE_failed_off4000.jsonl"
+        ]
+      },
+      "meta": {
+        "count": 17146,
+        "files": [
+          "retry_ACCEPT_CANDIDATE_meta_off0.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off2000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off4000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off6000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off8000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off10000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off12000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off14000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta_off16000.jsonl"
+        ]
+      }
+    },
+    "HOLD_BORDERLINE": {
+      "failed": {
+        "count": 14662,
+        "files": [
+          "retry_HOLD_BORDERLINE_failed_off0.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off2000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off4000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off6000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off8000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off10000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off12000.jsonl",
+          "retry_HOLD_BORDERLINE_failed_off14000.jsonl"
+        ]
+      },
+      "meta": {
+        "count": 42689,
+        "files": [
+          "retry_HOLD_BORDERLINE_meta_off0.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off2000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off4000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off6000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off8000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off10000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off12000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off14000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off16000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off18000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off20000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off22000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off24000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off26000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off28000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off30000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off32000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off34000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off36000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off38000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off40000.jsonl",
+          "retry_HOLD_BORDERLINE_meta_off42000.jsonl"
+        ]
+      }
+    },
+    "REJECT_CANDIDATE": {
+      "failed": {
+        "count": 425,
+        "files": [
+          "retry_REJECT_CANDIDATE_failed_off0.jsonl"
+        ]
+      },
+      "meta": {
+        "count": 1767,
+        "files": [
+          "retry_REJECT_CANDIDATE_meta_off0.jsonl"
+        ]
+      }
+    }
+  }
+}
