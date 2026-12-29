@@ -11,6 +11,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Rescue evidence harvest (Phase 5)"]
+    types: [completed]
 
 permissions:
   actions: write
