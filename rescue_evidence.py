@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase-5 rescue evidence harvester v4 (bulk, resumable).
+"""Phase-5 rescue evidence harvester v5 (bulk, resumable).
 
 For each URL queued by rescue_screen.py, re-fetch REAL evidence
 (abstract/metadata) from the six original source APIs only:
@@ -8,6 +8,10 @@ Keys are read from the local gitignored .env (CORE_API_KEY,
 OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY; CONTACT_EMAIL for the
 Crossref polite pool). Springer is not a corpus source and is not
 called.
+
+v5 changes (batch 38): --prefer-abstract retries keep the first
+metadata-only result as fallback and keep trying other sources
+for an abstract before returning.
 
 v4 changes (batch 10): optional --workers N thread pool. Per-host
 spacing is enforced by slot reservation under a lock, so arXiv
@@ -115,7 +119,7 @@ def http_get(url, headers=None, timeout=20):
     for attempt in range(2):
         _throttle(host)
         req = urllib.request.Request(url, headers={
-            "User-Agent": "trading-encyclopedia-rescue/0.4", **(headers or {})})
+            "User-Agent": "trading-encyclopedia-rescue/0.5", **(headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
@@ -314,7 +318,8 @@ def _err_name(name, e):
     return f"{name}:{type(e).__name__}"
 
 
-def fetch_evidence(url, preferred_src, title, timeout):
+def fetch_evidence(url, preferred_src, title, timeout,
+                   prefer_abstract=False):
     doi = extract_doi(url)
     aid = extract_arxiv(url)
     core_id = m.group(1) if (m := CORE_RE.search(url)) else None
@@ -351,19 +356,29 @@ def fetch_evidence(url, preferred_src, title, timeout):
         add("OpenAlex", lambda: ev_openalex_title(title, timeout))
         add("Crossref", lambda: ev_crossref_title(title, timeout))
 
+    def finish(ev, name):
+        ev.setdefault("match_method", "identifier")
+        ev["source_used"] = name
+        ev["evidence_level"] = "abstract" if ev.get("abstract") \
+            else "metadata_only"
+        ev["doi"] = doi or adoi
+        ev["arxiv_id"] = aid
+        return ev
+
     errors = []
+    fallback = None
     for name, fn in attempts:
         try:
             ev = fn()
-            ev.setdefault("match_method", "identifier")
-            ev["source_used"] = name
-            ev["evidence_level"] = "abstract" if ev.get("abstract") \
-                else "metadata_only"
-            ev["doi"] = doi or adoi
-            ev["arxiv_id"] = aid
-            return ev
         except Exception as e:  # noqa: BLE001 - record and keep going
             errors.append(_err_name(name, e))
+            continue
+        if ev.get("abstract") or not prefer_abstract:
+            return finish(ev, name)
+        if fallback is None:
+            fallback = (ev, name)
+    if fallback is not None:
+        return finish(fallback[0], fallback[1])
     if not attempts:
         errors.append("no_identifier_or_title")
     return {"source_used": None, "evidence_level": "fetch_failed",
@@ -407,6 +422,8 @@ def main():
     ap.add_argument("--retry-failed", action="store_true")
     ap.add_argument("--workers", type=int, default=1,
                     help="parallel fetch threads (host spacing still enforced)")
+    ap.add_argument("--prefer-abstract", action="store_true",
+                    help="keep trying sources for an abstract even after a metadata-only hit")
     args = ap.parse_args()
     load_dotenv()
     targets = load_targets(args)[args.offset:]
@@ -425,7 +442,8 @@ def main():
 
     def process(item):
         url, src, title = item
-        ev = fetch_evidence(url, src, title, args.timeout)
+        ev = fetch_evidence(url, src, title, args.timeout,
+                                  args.prefer_abstract)
         ev["url"] = url
         ev["preferred_src"] = src
         if args.delay:
