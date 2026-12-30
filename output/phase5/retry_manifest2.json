@@ -1,0 +1,71 @@
+{
+  "queues": {
+    "ACCEPT_CANDIDATE": {
+      "failed2": {
+        "count": 3330,
+        "files": [
+          "retry_ACCEPT_CANDIDATE_failed2_off0.jsonl",
+          "retry_ACCEPT_CANDIDATE_failed2_off2000.jsonl"
+        ]
+      },
+      "meta2": {
+        "count": 10567,
+        "files": [
+          "retry_ACCEPT_CANDIDATE_meta2_off0.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta2_off2000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta2_off4000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta2_off6000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta2_off8000.jsonl",
+          "retry_ACCEPT_CANDIDATE_meta2_off10000.jsonl"
+        ]
+      }
+    },
+    "HOLD_BORDERLINE": {
+      "failed2": {
+        "count": 11065,
+        "files": [
+          "retry_HOLD_BORDERLINE_failed2_off0.jsonl",
+          "retry_HOLD_BORDERLINE_failed2_off2000.jsonl",
+          "retry_HOLD_BORDERLINE_failed2_off4000.jsonl",
+          "retry_HOLD_BORDERLINE_failed2_off6000.jsonl",
+          "retry_HOLD_BORDERLINE_failed2_off8000.jsonl",
+          "retry_HOLD_BORDERLINE_failed2_off10000.jsonl"
+        ]
+      },
+      "meta2": {
+        "count": 28090,
+        "files": [
+          "retry_HOLD_BORDERLINE_meta2_off0.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off2000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off4000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off6000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off8000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off10000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off12000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off14000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off16000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off18000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off20000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off22000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off24000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off26000.jsonl",
+          "retry_HOLD_BORDERLINE_meta2_off28000.jsonl"
+        ]
+      }
+    },
+    "REJECT_CANDIDATE": {
+      "failed2": {
+        "count": 372,
+        "files": [
+          "retry_REJECT_CANDIDATE_failed2_off0.jsonl"
+        ]
+      },
+      "meta2": {
+        "count": 1213,
+        "files": [
+          "retry_REJECT_CANDIDATE_meta2_off0.jsonl"
+        ]
+      }
+    }
+  }
+}
