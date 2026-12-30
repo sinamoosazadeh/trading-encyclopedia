@@ -52,5 +52,22 @@ class TestSuggest(unittest.TestCase):
         self.assertIn("api.crossref.org/works/10.1000/xyz123", s)
 
 
+class TestReadUrlsFile(unittest.TestCase):
+    def test_comments_blanks_and_dupes(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False,
+                                         encoding="utf-8") as fh:
+            fh.write("# comment\n\nhttps://a.example/1\nhttps://a.example/1\n")
+            fh.write("  https://b.example/2  \n# trailing\n")
+            path = fh.name
+        self.assertEqual(lc.read_urls_file(path),
+                         ["https://a.example/1", "https://b.example/2"])
+
+    def test_collect_file_targets_shape(self):
+        t = lc.collect_file_targets(["https://a.example/1"])
+        self.assertEqual(t["https://a.example/1"]["src"], "urls-file")
+        self.assertEqual(t["https://a.example/1"]["cats"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

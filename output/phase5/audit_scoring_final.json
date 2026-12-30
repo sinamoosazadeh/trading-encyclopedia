@@ -1,0 +1,61 @@
+{
+  "sample_file": "output/phase5/audit_blind_final.jsonl",
+  "key_file": "output/phase5/audit_key_final.jsonl",
+  "judgments_file": "output/phase5/audit_judgments_final.tsv",
+  "seed": 20261227,
+  "n_total": 950,
+  "strata": {
+    "ACCEPT_RESCUED": {
+      "n": 250,
+      "RELEVANT": 233,
+      "IRRELEVANT": 5,
+      "BORDERLINE": 12
+    },
+    "HOLD_BORDERLINE_DOMAIN": {
+      "n": 250,
+      "RELEVANT": 36,
+      "IRRELEVANT": 182,
+      "BORDERLINE": 32
+    },
+    "HOLD_NO_EVIDENCE": {
+      "n": 100,
+      "RELEVANT": 15,
+      "IRRELEVANT": 39,
+      "BORDERLINE": 46
+    },
+    "HOLD_RELEVANT_NO_CATEGORY": {
+      "n": 100,
+      "RELEVANT": 67,
+      "IRRELEVANT": 11,
+      "BORDERLINE": 22
+    },
+    "REJECT_FINAL": {
+      "n": 250,
+      "RELEVANT": 0,
+      "IRRELEVANT": 250,
+      "BORDERLINE": 0
+    }
+  },
+  "gates": {
+    "accept_false_positive_rate_irrelevant": 0.02,
+    "accept_false_positive_count": 5,
+    "accept_n": 250,
+    "accept_threshold": 0.02,
+    "accept_pass": true,
+    "reject_false_negative_rate_relevant": 0.0,
+    "reject_false_negative_count": 0,
+    "reject_n": 250,
+    "reject_threshold": 0.02,
+    "reject_pass": true
+  },
+  "note": "Gates use pre-registered definitions (blind IRRELEVANT among ACCEPT_RESCUED; blind RELEVANT among REJECT_FINAL). ACCEPT borderline count reported separately, not counted as false positives.",
+  "accept_borderline_count": 12,
+  "accept_false_positive_ids": [
+    "S0136",
+    "S0460",
+    "S0484",
+    "S0560",
+    "S0629"
+  ],
+  "reject_false_negative_ids": []
+}

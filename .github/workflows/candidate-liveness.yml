@@ -1,0 +1,153 @@
+name: Candidate liveness (Phase 5)
+
+# Manual liveness check of Phase-5 candidate-corpus URLs on GitHub
+# runners (open egress; the sandbox cannot reach publisher hosts).
+# Reads a plain-text URL slice file from the rescue-data branch and
+# writes per-URL status rows (link_checker.py taxonomy: LIVE / DEAD /
+# GATED / RATE_LIMITED / SERVER_ERROR / CLIENT_ERROR / REDIRECT_LOOP /
+# TIMEOUT / UNREACHABLE*) to output/phase5/liveness_<tag>_<slice>.jsonl
+# on the rescue-data branch, checkpointed every 500 checks so later
+# sessions can `git fetch` results directly. Artifact upload is backup.
+on:
+  workflow_dispatch:
+    inputs:
+      urls_file:
+        description: URL slice file on rescue-data (one URL per line)
+        required: true
+        type: string
+      slice_id:
+        description: Slice identifier for output naming (e.g. off0)
+        required: true
+        type: string
+      tag:
+        description: Wave tag for output naming (e.g. cand1)
+        required: false
+        default: "cand1"
+        type: string
+      workers:
+        description: Parallel HEAD requests
+        required: false
+        default: "24"
+        type: string
+      timeout_sec:
+        description: Per-request timeout in seconds
+        required: false
+        default: "15"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  liveness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Switch to data branch (create from master if absent)
+        run: |
+          git fetch --no-tags --depth=1 origin master rescue-data || true
+          if git rev-parse --verify origin/rescue-data >/dev/null 2>&1; then
+            git checkout rescue-data
+          else
+            git checkout master
+            git checkout -b rescue-data
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: pip install -q requests
+      - name: Overlay link checker from dispatch ref
+        run: |
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF_NAME}"
+          git show FETCH_HEAD:link_checker.py > /tmp/link_checker.py
+      - name: Set output path
+        run: |
+          OUT="output/phase5/liveness_${{ inputs.tag }}_${{ inputs.slice_id }}.jsonl"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "slice output: $OUT (urls: ${{ inputs.urls_file }})"
+      - name: Check URLs (chunked, checkpointed every 500 rows)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          URLS="${{ inputs.urls_file }}"
+          if [ ! -f "$URLS" ]; then echo "urls file not found: $URLS"; exit 1; fi
+          total=$(grep -cv '^\s*\(#\|$\)' "$URLS" || true)
+          echo "urls in slice file: $total"
+          push_slice() {
+            cp "$OUT" /tmp/liveness_slice.jsonl
+            git checkout -- "$OUT" 2>/dev/null || true
+            for attempt in $(seq 1 20); do
+              git fetch --no-tags origin rescue-data
+              git checkout -B rescue-data FETCH_HEAD
+              mkdir -p output/phase5
+              cp /tmp/liveness_slice.jsonl "$OUT"
+              git add "$OUT"
+              if git diff --cached --quiet; then
+                return 0
+              fi
+              git commit -m "liveness ${{ inputs.tag }} ${{ inputs.slice_id }} checkpoint (run ${{ github.run_id }})"
+              if git push origin rescue-data; then
+                return 0
+              fi
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
+          CHUNK=500
+          while true; do
+            before=0
+            if [ -f "$OUT" ]; then before=$(wc -l < "$OUT"); fi
+            python3 /tmp/link_checker.py --urls-file "$URLS" --cache "$OUT" \
+              --workers "${{ inputs.workers }}" --timeout "${{ inputs.timeout_sec }}" \
+              --limit "$CHUNK"
+            after=0
+            if [ -f "$OUT" ]; then after=$(wc -l < "$OUT"); fi
+            echo "chunk: $before -> $after rows (of ~$total urls)"
+            if [ "$after" -eq "$before" ]; then
+              echo "No progress in chunk; slice fully covered."
+              break
+            fi
+            push_slice
+            if [ "$after" -ge "$total" ]; then
+              echo "Slice complete."
+              break
+            fi
+          done
+      - name: Commit liveness slice to data branch (retry-safe)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FILE="$OUT"
+          cp "$FILE" /tmp/liveness_slice.jsonl
+          git checkout -- "$FILE" 2>/dev/null || true
+          for attempt in $(seq 1 20); do
+            git fetch --no-tags origin rescue-data
+            git checkout -B rescue-data FETCH_HEAD
+            mkdir -p output/phase5
+            cp /tmp/liveness_slice.jsonl "$FILE"
+            git add "$FILE"
+            if git diff --cached --quiet; then
+              echo "Slice already present on rescue-data."
+              exit 0
+            fi
+            git commit -m "liveness ${{ inputs.tag }} ${{ inputs.slice_id }} (run ${{ github.run_id }})"
+            if git push origin rescue-data; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing onto latest rescue-data..."
+            sleep $((attempt * 5))
+          done
+          echo "Failed to push slice after 20 attempts."
+          exit 1
+      - name: Upload liveness artifact (backup)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liveness-${{ inputs.tag }}-${{ inputs.slice_id }}
+          path: ${{ env.OUT }}
+          if-no-files-found: ignore

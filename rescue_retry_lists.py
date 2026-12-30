@@ -32,7 +32,7 @@ import json
 import pathlib
 
 QUEUES = ["ACCEPT_CANDIDATE", "HOLD_BORDERLINE", "REJECT_CANDIDATE"]
-RANK = {"abstract": 3, "metadata_only": 2, "fetch_failed": 1}
+RANK = {"fulltext": 4, "abstract": 3, "metadata_only": 2, "fetch_failed": 1}
 
 
 def chunked(items, n):
@@ -70,14 +70,20 @@ def best_levels(queue):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--chunk", type=int, default=2000)
+    ap.add_argument("--suffix", default="",
+                    help="appended to the kind name (e.g. '2' yields "
+                         "retry_<QUEUE>_meta2_off<N>.jsonl / tag _meta2) so a "
+                         "later retry wave never overwrites the evidence "
+                         "files of an earlier wave (same tag = same OUT path)")
     args = ap.parse_args()
     manifest = {"queues": {}}
     for q in QUEUES:
         screening = load_screening(q)
         best = best_levels(q)
         kinds = {}
-        for kind, level in [("failed", "fetch_failed"),
-                            ("meta", "metadata_only")]:
+        for kind0, level in [("failed", "fetch_failed"),
+                             ("meta", "metadata_only")]:
+            kind = kind0 + args.suffix
             items = [(u, s, t) for (u, s, t) in screening
                      if best.get(u) == level]
             files = []
@@ -95,7 +101,7 @@ def main():
             kinds[kind] = {"count": len(items), "files": files}
             print(f"{q} {kind}: {len(items)} urls -> {len(files)} files")
         manifest["queues"][q] = kinds
-    out = pathlib.Path("output/phase5/retry_manifest.json")
+    out = pathlib.Path(f"output/phase5/retry_manifest{args.suffix}.json")
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
                    encoding="utf-8")
     print(f"wrote {out}")

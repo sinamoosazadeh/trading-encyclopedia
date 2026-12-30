@@ -48,27 +48,60 @@
         "metadata_only": 404,
         "fetch_failed": 105
       }
+    },
+    "evidence_REJECT_CANDIDATE_retry_failed2_off0.jsonl": {
+      "rows": 372,
+      "levels": {
+        "fetch_failed": 367,
+        "metadata_only": 1,
+        "abstract": 4
+      }
+    },
+    "evidence_REJECT_CANDIDATE_retry_failed_off0.jsonl": {
+      "rows": 425,
+      "levels": {
+        "fetch_failed": 372,
+        "abstract": 26,
+        "metadata_only": 27
+      }
+    },
+    "evidence_REJECT_CANDIDATE_retry_meta2_off0.jsonl": {
+      "rows": 1213,
+      "levels": {
+        "metadata_only": 1032,
+        "fetch_failed": 68,
+        "abstract": 113
+      }
+    },
+    "evidence_REJECT_CANDIDATE_retry_meta_off0.jsonl": {
+      "rows": 1767,
+      "levels": {
+        "abstract": 581,
+        "metadata_only": 1148,
+        "fetch_failed": 38
+      }
     }
   },
-  "total_rows_all_files": 10219,
+  "total_rows_all_files": 13996,
   "unique_urls_with_evidence": 10219,
   "covered_prefix": 10219,
   "next_offset": 10219,
   "levels_union": {
-    "metadata_only": 1767,
-    "abstract": 8027,
-    "fetch_failed": 425
+    "abstract": 8751,
+    "fetch_failed": 367,
+    "metadata_only": 1101
   },
   "levels_prefix": {
-    "fetch_failed": 425,
-    "abstract": 8027,
-    "metadata_only": 1767
+    "fetch_failed": 367,
+    "abstract": 8751,
+    "metadata_only": 1101
   },
   "sources_union": {
-    "OpenAlex": 3788,
-    "Crossref": 1341,
-    "null": 425,
-    "CORE": 55,
-    "EuropePMC": 4610
+    "arXiv": 195,
+    "OpenAlex": 3935,
+    "Crossref": 983,
+    "null": 367,
+    "EuropePMC": 4651,
+    "CORE": 88
   }
 }
