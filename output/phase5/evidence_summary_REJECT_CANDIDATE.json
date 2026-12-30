@@ -49,6 +49,14 @@
         "fetch_failed": 105
       }
     },
+    "evidence_REJECT_CANDIDATE_retry_failed2_off0.jsonl": {
+      "rows": 372,
+      "levels": {
+        "fetch_failed": 367,
+        "metadata_only": 1,
+        "abstract": 4
+      }
+    },
     "evidence_REJECT_CANDIDATE_retry_failed_off0.jsonl": {
       "rows": 425,
       "levels": {
@@ -74,26 +82,26 @@
       }
     }
   },
-  "total_rows_all_files": 13624,
+  "total_rows_all_files": 13996,
   "unique_urls_with_evidence": 10219,
   "covered_prefix": 10219,
   "next_offset": 10219,
   "levels_union": {
-    "abstract": 8747,
-    "fetch_failed": 372,
-    "metadata_only": 1100
+    "abstract": 8751,
+    "fetch_failed": 367,
+    "metadata_only": 1101
   },
   "levels_prefix": {
-    "fetch_failed": 372,
-    "abstract": 8747,
-    "metadata_only": 1100
+    "fetch_failed": 367,
+    "abstract": 8751,
+    "metadata_only": 1101
   },
   "sources_union": {
     "arXiv": 195,
     "OpenAlex": 3935,
-    "Crossref": 982,
-    "null": 372,
+    "Crossref": 983,
+    "null": 367,
     "EuropePMC": 4651,
-    "CORE": 84
+    "CORE": 88
   }
 }
