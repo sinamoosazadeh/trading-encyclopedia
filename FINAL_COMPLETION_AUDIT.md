@@ -111,9 +111,10 @@ GitHub state).
 - [x] CI verify step modernised (no stale Phase-2 rerun)
 - [x] README / INDEX / STATISTICS / output README consistent
 - [x] CHANGELOG v2.0.0 entry
-- [ ] GitHub release v2.0.0 (cut after merge to master)
-- [ ] Pages redeploy confirmed after merge
+- [x] GitHub release v2.0.0 published (tag on master, 2026-12-30)
+- [x] Pages redeployed from master (build success; `status: built`) and
+      CI green on master (run 52865986923, success)
 
-**Verdict:** the project is fully implemented and audited; remaining
-items are publication mechanics (release tag + Pages confirmation),
-not engineering gaps.
+**Verdict:** the project is fully implemented, audited and published —
+CI green on master, Pages live, release v2.0.0 cut. No engineering or
+publication items remain open.
