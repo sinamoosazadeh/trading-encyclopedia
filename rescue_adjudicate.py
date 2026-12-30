@@ -140,16 +140,24 @@ def domain_judge(title, abstract, venue):
 
 # ------------------------------------------------------------- layer 2
 def build_taxonomy_index(categories):
-    """category -> list of (query, frozenset(content tokens))."""
-    index = {}
+    """(entries, token -> entry ids) for fast candidate lookup.
+
+    entries: list of (category, query, frozenset(content tokens)).
+    The inverted index restricts scoring to queries sharing a token
+    with the text; results are identical to scanning every query.
+    """
+    entries = []
+    token_to_ids = collections.defaultdict(list)
     for cat in sorted(categories):
-        items = []
         for q in categories[cat]:
             toks = frozenset(content_tokens(q))
-            if len(toks) >= 2:
-                items.append((q, toks))
-        index[cat] = items
-    return index
+            if len(toks) < 2:
+                continue
+            eid = len(entries)
+            entries.append((cat, q, toks))
+            for t in toks:
+                token_to_ids[t].append(eid)
+    return entries, token_to_ids
 
 
 def assign_category(title, abstract, taxonomy):
@@ -159,17 +167,21 @@ def assign_category(title, abstract, taxonomy):
     Deterministic tie-breaking: score desc, matched-count desc, then
     category and query ascending.
     """
+    entries, token_to_ids = taxonomy
     text_tokens = set(content_tokens(" ".join([title or "", abstract or ""])))
+    cand = set()
+    for t in text_tokens:
+        cand.update(token_to_ids.get(t, ()))
     best = None  # (sort_key, cat, query, matched, score)
-    for cat in sorted(taxonomy):
-        for query, qtoks in taxonomy[cat]:
-            matched = qtoks & text_tokens
-            if len(matched) < 2:
-                continue
-            score = len(matched) / len(qtoks)
-            key = (-score, -len(matched), cat, query)
-            if best is None or key < best[0]:
-                best = (key, cat, query, sorted(matched), score)
+    for eid in cand:
+        cat, query, qtoks = entries[eid]
+        matched = qtoks & text_tokens
+        if len(matched) < 2:
+            continue
+        score = len(matched) / len(qtoks)
+        key = (-score, -len(matched), cat, query)
+        if best is None or key < best[0]:
+            best = (key, cat, query, sorted(matched), score)
     if best is None:
         return None
     return best[1], best[2], best[3], best[4]
