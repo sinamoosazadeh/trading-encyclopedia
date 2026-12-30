@@ -3,6 +3,31 @@
 All notable changes to the Trading Encyclopedia are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.0] - 2026-12-30
+
+Phase-5 rescue + promotion. Canonical corpus completed and audited;
+site and CI brought in sync. See `FINAL_COMPLETION_AUDIT.md`.
+
+### Phase 5 — Rescue of the pre-gate corpus
+- 176,813-URL inventory; abstract-first evidence harvest (125,674 abstracts);
+  deterministic adjudication → 24,300 candidates (blind-audit FP 2.0 %,
+  FN 0 %); liveness gate on GitHub runners (LIVE 10,789 + GATED 12,049);
+  **22,834 rows promoted** into the canonical corpus (batch 65).
+- Canonical corpus: 24,445 rows / 24,289 unique URLs / 50 categories;
+  exact coverage **1,306 / 1,661 queries (78.6 %)**; 355 zero-hit.
+
+### Site & CI fixes (batch 67)
+- `build_site.py` rewritten to read the canonical tables (was Phase-2-only:
+  1,611 rows) — `docs/index.html` now embeds all 24,445 rows.
+- `promote_release.py` is now a safe derived-index regenerator
+  (INDEX/STATISTICS/README from `output/categories/`); it no longer
+  overwrites canonical tables. `ci.yml` verify step modernised to
+  canonical checks (coverage + anchor assertions) instead of the stale
+  Phase-2 rerun `git diff` gate.
+- Row repairs: Hasbrouck SSRN metadata completed from Crossref (C01);
+  SEC press-release title aligned to the official wording (H03).
+- README / CHANGELOG / FINAL_COMPLETION_AUDIT refreshed to the final state.
+
 ## [1.0.0] - 2026-12-26
 
 Ready-to-use / ready-to-release state after Phases 0-4.

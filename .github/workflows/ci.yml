@@ -24,13 +24,30 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Compile all modules
         run: python -m compileall -q . -x '.*(output|toobit).*' || python -m compileall -q *.py tests/*.py
-      - name: Verify Phase-2 corpus reproducibility
+      - name: Verify canonical corpus
         run: |
-          python3 phase2_harvest.py
-          python3 build_phase2.py
-          python3 promote_release.py
-          python3 build_site.py
-          git diff --exit-code -- output/phase2 output/categories output/INDEX.md output/STATISTICS.md docs/index.html
+          python3 promote_release.py          # regenerates INDEX/STATISTICS/README from output/categories/
+          python3 link_checker.py --urls-file output/categories --no-verify \
+            || true                            # liveness is sandbox-dependent; not a build gate
+          python3 - <<'EOF'
+          import glob, json, pathlib, sys
+          sys.path.insert(0, '.')
+          cats = sorted(glob.glob('output/categories/*.md'))
+          assert len(cats) == 50, f'expected 50 category files, found {len(cats)}'
+          index = pathlib.Path('docs/index.html').read_text(encoding='utf-8')
+          assert 'const DATA = ' in index, 'docs/index.html missing embedded data'
+          import promote_phase5 as pp
+          total, urls, _bc, _bs, _q, covered = pp.canonical_stats()
+          assert total > 20000, f'canonical row count suspiciously low: {total}'
+          assert covered >= 1000, f'exact coverage suspiciously low: {covered}'
+          idx = pathlib.Path('output/INDEX.md').read_text(encoding='utf-8')
+          assert f'**{total}**' in idx, 'INDEX.md total != canonical stats'
+          stats = pathlib.Path('output/STATISTICS.md').read_text(encoding='utf-8')
+          assert str(covered) in stats, 'STATISTICS.md coverage != canonical stats'
+          rep = json.loads(pathlib.Path('output/PHASE5_PROMOTION_REPORT.json').read_text(encoding='utf-8'))
+          assert rep['candidates_n'] == 24300 and rep['promoted_n'] == 22834
+          print(f'canonical: {total} rows, {len(urls)} unique URLs, {covered} queries covered (exact)')
+          EOF
       - name: Exact coverage audit
         run: |
           python3 audit_coverage.py --categories-dir output/categories --out /tmp/COVERAGE_AUDIT.md

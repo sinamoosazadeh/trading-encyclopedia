@@ -1,254 +1,317 @@
 #!/usr/bin/env python3
-"""Build the static encyclopedia browser UI -> docs/index.html.
+"""Build docs/index.html — the interactive browser for the encyclopedia.
 
-Self-contained single file (inline CSS/JS, no external assets, works from
-file:// and GitHub Pages). Data source: build_phase2.collect() (the same
-provenance-carrying records behind output/phase2/categories/*.md).
+Data source: the CANONICAL corpus in output/categories/*.md (Phase-2
+unified harvest + Phase-5 rescued rows). The previous build read
+build_phase2.collect() and therefore showed only the Phase-2 subset
+(1,611 rows). Now parses the canonical tables via audit_coverage.parse_rows
+(header-driven; Link is the last column in both output formats).
 
-Features: live text search (title/query/source/category), source filter,
-minimum-cited filter, category jump navigation with counts, dark-mode
-toggle (persisted), keyboard shortcuts (``/`` focus search, ``t`` theme),
-per-row copy-link button, random-entry button, live visible-result count
-with empty-section collapsing, distinctive source badges, fully keyboard
-and screen-reader accessible semantics.
+Output is deterministic (rows emitted exactly as stored: Cited-desc,
+i.e. keep citation-rank order for equal cited counts? — see below).
 """
-import html
 import json
-from collections import Counter, OrderedDict
 from pathlib import Path
 
-from build_phase2 import collect
-from config import CATEGORIES
+HERE = Path(__file__).resolve().parent
+import audit_coverage as ac  # noqa: E402
 
-OUT = Path("docs/index.html")
-REPO_URL = "https://github.com/sinamoosazadeh/trading-encyclopedia"
+CATS_DIR = HERE / "output" / "categories"
+DOCS = HERE / "docs"
 
+# Human-friendly category titles for the filter dropdown.
+CAT_LABELS = {
+    "A01_Optimization": "Optimization",
+    "A02_Simulation": "Simulation",
+    "A03_Prediction_Forecasting": "Prediction & Forecasting",
+    "A04_Econometrics": "Econometrics",
+    "A05_MachineLearning": "Machine Learning",
+    "A06_Accounting": "Accounting",
+    "B01_Derivatives": "Derivatives",
+    "B02_FixedIncome": "Fixed Income",
+    "B03_CorporateFinance": "Corporate Finance",
+    "B04_InvestmentManagement": "Investment Management",
+    "B05_PensionActuarial": "Pension & Actuarial",
+    "B06_PrivateMarkets": "Private Markets",
+    "B07_RealEstate": "Real Estate",
+    "B08_Commodities": "Commodities",
+    "B09_CryptoWeb3": "Crypto & Web3",
+    "B10_ESG": "ESG / Sustainable Finance",
+    "C01_Market_Microstructure_LOB": "Market Microstructure & LOB",
+    "C02_TradingPlatforms": "Trading Platforms",
+    "C03_HighFrequency": "High-Frequency Trading",
+    "C04_ExecutionAlgorithms": "Execution Algorithms",
+    "C05_ChartsPatterns": "Charts & Patterns",
+    "C06_TechnicalIndicators": "Technical Indicators",
+    "C07_QuantStrategies": "Quant Strategies",
+    "C08_AlgorithmicTrading": "Algorithmic Trading",
+    "C09_SystematicTrading": "Systematic Trading",
+    "C10_Backtesting": "Backtesting",
+    "C11_RiskManagement": "Risk Management",
+    "C12_Portfolio": "Portfolio",
+    "D01_Macroeconomics": "Macroeconomics",
+    "D02_MonetaryPolicy": "Monetary Policy",
+    "D03_FiscalPolicy": "Fiscal Policy",
+    "D04_Trade": "Trade",
+    "D05_Development": "Development",
+    "D06_Labor": "Labor",
+    "D07_Environment": "Environment",
+    "D08_Inequality": "Inequality",
+    "E01_Regulation": "Regulation",
+    "E02_MarketIntegrity": "Market Integrity",
+    "E03_FinancialLaw": "Financial Law",
+    "E04_Governance": "Governance",
+    "E05_Compliance": "Compliance",
+    "F01_PureMath": "Pure Mathematics",
+    "F02_Statistics": "Statistics",
+    "F03_Econometrics_Stats": "Econometrics & Statistics",
+    "F04_Computing": "Computing",
+    "F05_NLP": "NLP",
+    "F06_NetworkScience": "Network Science",
+    "F07_ControlTheory": "Control Theory",
+    "F08_Optimization_Stats": "Optimization (Stats)",
+    "F09_Innovation": "Innovation",
+}
 
-def esc(v):
-    return html.escape(str(v if v is not None else ""), quote=True)
-
-
-CSS = """
-:root{--bg:#f7f8fb;--panel:#fff;--ink:#14202e;--muted:#5b6b7d;--line:#dde4ee;
---accent:#0f6fde;--accent2:#0b4fa3;--chip:#eef3fb;--good:#137a4a;--warn:#9a6a00}
-[data-theme="dark"]{--bg:#0d131c;--panel:#131c29;--ink:#e8eef6;--muted:#9db0c4;
---line:#24344a;--accent:#5ea8ff;--accent2:#9cc9ff;--chip:#1b2940;--good:#4cc38a;--warn:#e3b341}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
-Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,
-select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
-padding:.5rem 1rem;z-index:99}.skip:focus{left:0}
-header.hero{background:linear-gradient(135deg,#0b2a52,#0f6fde 55%,#12a3b4);
-color:#fff;padding:2.2rem 1rem 1.6rem}
-.hero .wrap,.wrap{max-width:1180px;margin:0 auto;padding:0 1rem}
-.hero h1{margin:.2rem 0 .4rem;font-size:clamp(1.5rem,4vw,2.4rem);letter-spacing:-.02em}
-.hero p.sub{opacity:.92;max-width:46rem;margin:.2rem 0 1.1rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
-.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
-border-radius:14px;padding:.8rem 1rem;backdrop-filter:blur(3px)}
-.stat b{display:block;font-size:1.55rem;line-height:1.1}
-.stat span{font-size:.82rem;opacity:.9;text-transform:uppercase;letter-spacing:.06em}
-.toolbar{position:sticky;top:0;z-index:50;background:var(--panel);
-border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(16,42,82,.06)}
-.toolbar .wrap{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;padding:.65rem 1rem}
-.toolbar input[type=search]{flex:1 1 260px;padding:.55rem .8rem;border-radius:10px;
-border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
-.toolbar select,.toolbar input[type=number]{padding:.5rem;border-radius:10px;
-border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);
-border-radius:10px;padding:.5rem .8rem;cursor:pointer;font-size:.92rem}
-.btn:hover{border-color:var(--accent)}
-.count{color:var(--muted);font-size:.9rem;margin-left:auto}
-nav.cats{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 0 .2rem}
-nav.cats a{text-decoration:none;background:var(--chip);color:var(--ink);
-border:1px solid var(--line);border-radius:999px;padding:.22rem .7rem;font-size:.85rem}
-nav.cats a:hover{border-color:var(--accent);color:var(--accent)}
-section.cat{background:var(--panel);border:1px solid var(--line);border-radius:16px;
-margin:1.1rem 0;padding:1rem 1.1rem 1.2rem}
-section.cat h2{margin:.1rem 0 .2rem;font-size:1.25rem}
-section.cat .meta{color:var(--muted);font-size:.88rem;margin-bottom:.6rem}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:.4rem 0 .8rem}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#12a3b4)}
-table{width:100%;border-collapse:collapse;font-size:.94rem}
-th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;
-letter-spacing:.05em;padding:.4rem .5rem;border-bottom:2px solid var(--line)}
-td{padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-tr:hover td{background:var(--chip)}
-.badge{display:inline-block;border-radius:6px;padding:.05rem .45rem;font-size:.78rem;
-font-weight:600;background:var(--chip);border:1px solid var(--line);white-space:nowrap}
-.qchip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;
-background:var(--chip);border-radius:6px;padding:.1rem .4rem;color:var(--muted)}
-.cited{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.open{font-weight:700;text-decoration:none}
-.copy{border:none;background:none;cursor:pointer;font-size:.95rem;color:var(--muted);
-padding:.1rem .25rem}.copy:hover{color:var(--accent)}
-.hidden{display:none!important}
-footer{color:var(--muted);font-size:.9rem;padding:2rem 1rem 3rem;text-align:center}
-kbd{background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;
-border-radius:5px;padding:0 .35rem;font-family:inherit}
-@media(max-width:640px){.qcell{display:none}td,th{padding:.4rem .3rem}}
-"""
-
-
-def main():
-    records = collect()
-    stats_path = Path("output/phase2/STATS.json")
-    stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
-    by_cat = OrderedDict()
-    for cat in CATEGORIES:  # taxonomy order A..H
-        items = [r for r in records if r["cat"] == cat]
-        if items:
-            by_cat[cat] = sorted(items, key=lambda r: (-r["cited"], r["title"].lower()))
-    sources = sorted({r["src"] for r in records})
-    max_cited = max([r["cited"] for r in records], default=0)
-    total_rows = len(records)
-    covered = stats.get("queries_covered", "?")
-    unique_urls = len({r["url"] for r in records})
-
-    nav = "".join(
-        '<a href="#%s">%s <b>%d</b></a>' % (esc(cat), esc(cat), len(items))
-        for cat, items in by_cat.items())
-
-    sections = []
-    for cat, items in by_cat.items():
-        rows = []
-        for r in items:
-            url = r["url"] if str(r["url"]).startswith("http") else "#"
-            rows.append(
-                '<tr data-src="%s" data-cited="%d" data-search="%s">'
-                '<td><a class="open" href="%s" target="_blank" rel="noopener noreferrer">%s</a> '
-                '<button class="copy" type="button" data-copy="%s" aria-label="Copy link: %s" title="Copy link">⧉</button></td>'
-                '<td><span class="badge">%s</span></td>'
-                '<td class="cited">%s</td>'
-                '<td class="qcell"><span class="qchip">%s</span></td></tr>'
-                % (esc(r["src"]), int(r["cited"] or 0),
-                   esc((r["title"] + " " + r["query"] + " " + r["src"] + " " + cat).lower()),
-                   esc(url), esc(r["title"]) or "—", esc(url), esc(r["title"])[:60],
-                   esc(r["src"]), esc(r["cited"] if r["cited"] else "—"),
-                   esc(r["query"])))
-        pct = round(100 * len(items) / max(1, total_rows), 1)
-        sections.append(
-            '<section class="cat" id="%s" aria-labelledby="h-%s">'
-            '<h2 id="h-%s">%s</h2><div class="meta">%d entries · %.1f%% of corpus</div>'
-            '<div class="bar" role="img" aria-label="Share of corpus %.1f%%"><i style="width:%s%%"></i></div>'
-            '<table><caption class="hidden">Links in %s</caption>'
-            '<thead><tr><th scope="col">Title</th><th scope="col">Source</th>'
-            '<th scope="col" style="text-align:right">Cited/★</th>'
-            '<th scope="col" class="qcell">Taxonomy query (provenance)</th></tr></thead>'
-            '<tbody>%s</tbody></table></section>'
-            % (esc(cat), esc(cat), esc(cat), esc(cat), len(items), pct, pct,
-               pct, esc(cat), "".join(rows)))
-
-    src_options = "".join('<option value="%s">%s</option>' % (esc(s), esc(s))
-                          for s in sources)
-
-    page = """<!DOCTYPE html>
-<html lang="en" data-theme="light">
+HTML_SHELL = r"""<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trading &amp; Financial Markets Encyclopedia</title>
-<meta name="description" content="Browsable link encyclopedia of quantitative finance and trading: papers, specifications, standards, regulator publications and code repositories with per-query provenance.">
-<style>%s</style>
+<title>Trading &amp; Financial Markets Encyclopedia — Resource Index</title>
+<style>
+  :root {
+    --bg:#ffffff; --fg:#1a1a2e; --muted:#666; --accent:#0b5fa5; --card:#f6f8fa;
+    --border:#d0d7de; --input:#fff;
+  }
+  [data-theme="dark"] {
+    --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --card:#161b22;
+    --border:#30363d; --input:#0d1117;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--fg); line-height:1.55; }
+  header.hero { padding:2.2rem 1rem 1.2rem; text-align:center; }
+  header.hero h1 { margin:0 0 .4rem; font-size:1.9rem; }
+  header.hero p { margin:.2rem 0; color:var(--muted); }
+  header.hero .stats { font-weight:600; color:var(--accent); }
+  .controls { position:sticky; top:0; z-index:10; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:.8rem 1rem;
+    display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; }
+  .controls input[type="search"], .controls select { padding:.45rem .6rem; border:1px solid var(--border);
+    border-radius:6px; background:var(--input); color:var(--fg); font-size:.95rem; }
+  .controls input[type="search"] { min-width:min(320px,80vw); }
+  .controls label { display:flex; gap:.3rem; align-items:center; font-size:.9rem; color:var(--muted); }
+  .controls input[type="number"] { width:6em; padding:.45rem .5rem; border:1px solid var(--border);
+    border-radius:6px; background:var(--input); color:var(--fg); }
+  button { cursor:pointer; padding:.45rem .7rem; border:1px solid var(--border); border-radius:6px;
+    background:var(--card); color:var(--fg); font-size:.9rem; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline:2px solid var(--accent); outline-offset:2px; }
+  main { max-width:1100px; margin:0 auto; padding:1rem; }
+  #count { color:var(--muted); margin:.4rem 0 1rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px;
+    padding:.9rem 1.05rem; margin:.7rem 0; }
+  .card h3 { margin:0 0 .3rem; font-size:1.02rem; }
+  .card h3 a { color:var(--accent); text-decoration:none; }
+  .card h3 a:hover { text-decoration:underline; }
+  .meta { font-size:.85rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:.45rem; }
+  .meta .pill { border:1px solid var(--border); border-radius:999px; padding:.05rem .55rem; background:var(--bg); }
+  .query { font-style:italic; }
+  kbd { border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 .3rem;
+    font-size:.8em; background:var(--card); }
+  footer { border-top:1px solid var(--border); margin-top:2rem; padding:1.2rem 1rem 2.2rem;
+    color:var(--muted); font-size:.88rem; }
+  footer a { color:var(--accent); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  @media (max-width:640px) { header.hero h1 { font-size:1.45rem; } }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="hero"><div class="wrap">
-<p style="margin:0;opacity:.85;font-size:.9rem">Quantitative Finance · Market Microstructure · Trading Systems</p>
-<h1>Trading &amp; Financial Markets Encyclopedia</h1>
-<p class="sub">A provenance-carrying link corpus: scholarly papers, exchange specifications,
-FIX standards, regulator &amp; central-bank publications, clearing methodology and
-vendor documentation — every row shows the exact taxonomy query that produced it.</p>
-<div class="stats" role="list">
-<div class="stat" role="listitem"><b>%s</b><span>Link rows</span></div>
-<div class="stat" role="listitem"><b>%s</b><span>Unique URLs</span></div>
-<div class="stat" role="listitem"><b>%s / 50</b><span>Categories populated</span></div>
-<div class="stat" role="listitem"><b>%s / 1661</b><span>Queries covered (exact)</span></div>
-<div class="stat" role="listitem"><b>%s</b><span>Sources</span></div>
-<div class="stat" role="listitem"><b>%s</b><span>Max cited / ★</span></div>
+<header class="hero">
+  <h1>Trading &amp; Financial Markets Encyclopedia</h1>
+  <p>Resource Index — provenance-carrying links to papers, code and institutional sources
+     across 50 categories / 1,661 taxonomy queries.</p>
+  <p class="stats" id="hero-stats">Loading…</p>
+</header>
+
+<div class="controls" role="search" aria-label="Resource filters">
+  <label class="sr-only" for="q">Search title, authors or source</label>
+  <input id="q" type="search" placeholder="Search title, authors, source…  ( / )" autocomplete="off">
+  <label class="sr-only" for="cat">Category</label>
+  <select id="cat" aria-label="Category filter"></select>
+  <label for="mincited">Min. citations
+    <input id="mincited" type="number" min="0" step="1" value="0">
+  </label>
+  <button id="random" type="button" title="Open a random visible resource">🎲 Random</button>
+  <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
 </div>
-<nav class="cats" aria-label="Jump to category">%s</nav>
-</div></header>
-<div class="toolbar"><div class="wrap">
-<label class="hidden" for="q">Search entries</label>
-<input type="search" id="q" placeholder="Search title, query, source, category…  ( / )" autocomplete="off">
-<label class="hidden" for="src">Filter by source</label>
-<select id="src"><option value="">All sources</option>%s</select>
-<label class="hidden" for="minc">Minimum citations or stars</label>
-<input type="number" id="minc" min="0" value="0" style="width:6.5rem" title="Minimum cited/stars">
-<button class="btn" id="rand" type="button">🎲 Random entry</button>
-<button class="btn" id="theme" type="button" aria-label="Toggle dark mode">🌙 Theme</button>
-<span class="count" id="count" role="status" aria-live="polite"></span>
-</div></div>
-<main id="main"><div class="wrap">
-%s
-</div></main>
+
+<main>
+  <p id="count" aria-live="polite"></p>
+  <div id="results"></div>
+  <noscript><p>This index needs JavaScript for filtering; the same data lives in
+  <a href="../output/INDEX.md">output/INDEX.md</a> and <a href="../output/categories/">output/categories/</a>.</p></noscript>
+</main>
+
 <footer>
-Generated by <code>build_site.py</code> from the Phase-2 unified corpus ·
-<a href="%s">Repository</a> · <a href="%s">Phase reports (FA)</a> ·
-Keyboard: <kbd>/</kbd> search · <kbd>t</kbd> theme · <kbd>r</kbd> random entry
+  <p><strong>Sources &amp; method.</strong> Every row carries Title, Authors, Year, Cited, Src and Query provenance.
+  Corpus: Phase-2 unified harvest plus Phase-5 rescued rows (blind adjudication + liveness
+  gate, promoted batch 65). Exact per-query coverage:
+  <a href="../output/COVERAGE_AUDIT.md">output/COVERAGE_AUDIT.md</a> ·
+  Index: <a href="../output/INDEX.md">output/INDEX.md</a> ·
+  Statistics: <a href="../output/STATISTICS.md">output/STATISTICS.md</a> ·
+  Promotion report: <a href="../output/PHASE5_PROMOTION_REPORT.json">output/PHASE5_PROMOTION_REPORT.json</a></p>
+  <p>Keyboard: <kbd>/</kbd> focus search · <kbd>Esc</kbd> clear · <kbd>r</kbd> random resource.
+  Dark mode and the last search are remembered locally. Random opens a link from the
+  currently filtered set.</p>
 </footer>
+
 <script>
-(function(){
-"use strict";
-var root=document.documentElement;
-function setTheme(t){root.setAttribute("data-theme",t);
-try{localStorage.setItem("te-theme",t);}catch(e){}}
-try{var saved=localStorage.getItem("te-theme");
-if(saved){setTheme(saved);}else if(window.matchMedia&&
-window.matchMedia("(prefers-color-scheme: dark)").matches){setTheme("dark");}}catch(e){}
-document.getElementById("theme").addEventListener("click",function(){
-setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");});
-var q=document.getElementById("q"),src=document.getElementById("src"),
-minc=document.getElementById("minc"),count=document.getElementById("count");
-var rows=Array.prototype.slice.call(document.querySelectorAll("tbody tr"));
-function apply(){
-var needle=q.value.trim().toLowerCase(),s=src.value,min=parseFloat(minc.value||"0")||0,vis=0;
-rows.forEach(function(tr){
-var ok=(!needle||tr.getAttribute("data-search").indexOf(needle)>-1)
-&&(!s||tr.getAttribute("data-src")===s)
-&&(parseInt(tr.getAttribute("data-cited"),10)>=min);
-tr.classList.toggle("hidden",!ok);if(ok){vis++;}});
-document.querySelectorAll("section.cat").forEach(function(sec){
-var any=sec.querySelector("tbody tr:not(.hidden)");
-sec.classList.toggle("hidden",!any);});
-count.textContent=vis+" / "+rows.length+" entries shown";}
-[q,src,minc].forEach(function(el){el.addEventListener("input",apply);
-el.addEventListener("change",apply);});
-function visibleRows(){return rows.filter(function(tr){return !tr.classList.contains("hidden");});}
+const DATA = __DATA_JSON__;
+const CAT_LABELS = __CAT_LABELS_JSON__;
+const byCat = document.getElementById('cat');
+const q = document.getElementById('q');
+const mincited = document.getElementById('mincited');
+const countEl = document.getElementById('count');
+const results = document.getElementById('results');
+const hero = document.getElementById('hero-stats');
+
+const cats = [...new Set(DATA.map(r => r[0]))].sort();
+byCat.innerHTML = '<option value="">All categories</option>' +
+  cats.map(c => `<option value="${c}">${CAT_LABELS[c] || c} (${DATA.filter(r=>r[0]===c).length})</option>`).join('');
+
+const totalCited = DATA.reduce((s,r)=>s+(r[4]||0),0);
+hero.textContent = `${DATA.length.toLocaleString()} resources · ${cats.length} categories · ` +
+  `${new Set(DATA.map(r=>r[5]).filter(Boolean)).size} distinct queries · ${totalCited.toLocaleString()} total citations`;
+
+// restore persisted state
+try {
+  const saved = JSON.parse(localStorage.getItem('te-state') || '{}');
+  if (saved.q) q.value = saved.q;
+  if (saved.cat) byCat.value = saved.cat;
+  if (saved.mincited) mincited.value = saved.mincited;
+  if (saved.theme) document.documentElement.dataset.theme = saved.theme;
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem('te-state', JSON.stringify(
+    {q:q.value, cat:byCat.value, mincited:mincited.value,
+     theme:document.documentElement.dataset.theme || ''})); } catch(e) {}
+}
+
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function filtered(){
+  const needle = q.value.trim().toLowerCase();
+  const cat = byCat.value;
+  const min = parseInt(mincited.value||'0',10) || 0;
+  return DATA.filter(r =>
+    (!cat || r[0]===cat) &&
+    (r[4]||0) >= min &&
+    (!needle || (r[1]+' '+r[2]+' '+r[3]).toLowerCase().includes(needle)));
+}
+
+let visible = [];
+function render(){
+  visible = filtered();
+  countEl.textContent = `Showing ${visible.length.toLocaleString()} of ${DATA.length.toLocaleString()} resources`;
+  if (!visible.length) { results.innerHTML = '<p>No resources match the current filters.</p>'; return; }
+  results.innerHTML = visible.map((r,i) =>
+    `<article class="card">
+       <h3><a href="${esc(r[6])}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a></h3>
+       <div class="meta">
+         <span class="pill">${esc(CAT_LABELS[r[0]] || r[0])}</span>
+         ${r[2] ? `<span>by ${esc(r[2])}</span>` : ''}
+         ${r[7] ? `<span>${esc(r[7])}</span>` : ''}
+         ${r[4] ? `<span>★ ${r[4].toLocaleString()} citations</span>` : ''}
+         ${r[3] ? `<span class="pill">${esc(r[3])}</span>` : ''}
+         ${r[5] ? `<span class="query">Query: ${esc(r[5])}</span>` : ''}
+         <button type="button" data-copy="${esc(r[6])}" aria-label="Copy link">Copy link</button>
+       </div>
+     </article>`).join('');
+  results.querySelectorAll('[data-copy]').forEach(b =>
+    b.addEventListener('click', () => {
+      const url = b.dataset.copy;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      const old = b.textContent; b.textContent = 'Copied ✓';
+      setTimeout(()=>b.textContent=old, 1200);
+    }));
+}
+
 function openRandom(){
-var pool=visibleRows();if(!pool.length){return;}
-var tr=pool[Math.floor(Math.random()*pool.length)];
-var a=tr.querySelector("a.open");if(a){a.click();}}
-document.getElementById("rand").addEventListener("click",openRandom);
-document.addEventListener("keydown",function(e){
-var tag=(e.target&&e.target.tagName)||"";
-if(e.key==="/"&&tag!=="INPUT"&&tag!=="SELECT"&&tag!=="TEXTAREA"){e.preventDefault();q.focus();}
-else if(e.key==="t"&&tag!=="INPUT"&&tag!=="TEXTAREA"){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");}
-else if(e.key==="r"&&tag!=="INPUT"&&tag!=="TEXTAREA"){openRandom();}});
-document.addEventListener("click",function(e){
-var b=e.target.closest?e.target.closest("[data-copy]"):null;if(!b){return;}
-var url=b.getAttribute("data-copy");
-function done(){var old=b.textContent;b.textContent="✓ copied";setTimeout(function(){b.textContent=old;},1200);}
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(url).then(done,function(){});}
-else{var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);
-ta.select();try{document.execCommand("copy");}catch(err){}ta.remove();done();}});
-apply();
-})();
+  const list = filtered();
+  if (!list.length) return;
+  const r = list[Math.floor(Math.random()*list.length)];
+  window.open(r[6], '_blank', 'noopener');
+}
+
+let debounce;
+[q, byCat, mincited].forEach(el => el.addEventListener('input', () => {
+  clearTimeout(debounce); debounce = setTimeout(()=>{ save(); render(); }, 120);
+}));
+document.getElementById('random').addEventListener('click', openRandom);
+document.getElementById('theme').addEventListener('click', () => {
+  const el = document.documentElement;
+  el.dataset.theme = el.dataset.theme === 'dark' ? '' : 'dark';
+  save();
+});
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName||'').toLowerCase();
+  const typing = tag === 'input' || tag === 'select' || tag === 'textarea';
+  if (e.key === '/' && !typing) { e.preventDefault(); q.focus(); }
+  else if (e.key === 'Escape' && typing) { q.value=''; save(); render(); q.blur(); }
+  else if ((e.key === 'r' || e.key === 'R') && !typing) { openRandom(); }
+});
+render();
 </script>
 </body>
 </html>
-""" % (CSS, total_rows, unique_urls, len(by_cat), covered, len(sources),
-       max_cited, nav, src_options, "\n".join(sections),
-       REPO_URL, REPO_URL + "/blob/arena/efdcf490-trading-encyclopedia/PHASE2_FA.md")
+"""
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
-    print("Wrote %s (%d bytes, %d rows, %d categories)"
-          % (OUT, OUT.stat().st_size, total_rows, len(by_cat)))
+
+def load_rows():
+    """Canonical rows as compact tuples:
+    [cat, title, authors, src, cited_int, query, url, year]."""
+    out = []
+    for path in sorted(CATS_DIR.glob("*.md")):
+        for row in ac.parse_rows(path):
+            try:
+                cited = int(str(row.get("Cited", "")).replace(",", "") or 0)
+            except ValueError:
+                cited = 0
+            idx = row.get("_cat", path.stem)
+            out.append([
+                idx,
+                row.get("Title", "").strip(),
+                row.get("Authors", "").strip(),
+                row.get("Src", "").strip(),
+                cited,
+                row.get("Query", "").strip(),
+                row.get("_url", ""),
+                row.get("Year", "").strip(),
+            ])
+    # Deterministic order: category, then citation rank (cited desc),
+    # then title — matches the stored table order and is stable across runs.
+    out.sort(key=lambda r: (r[0], -r[4], r[1].lower(), r[6]))
+    return out
+
+
+def main():
+    rows = load_rows()
+    data_json = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+    # JSON inside <script>: neutralise "</" so a title can't close the tag.
+    data_json = data_json.replace("</", "<\\/")
+    html = (HTML_SHELL
+            .replace("__DATA_JSON__", data_json)
+            .replace("__CAT_LABELS_JSON__",
+                     json.dumps(CAT_LABELS, ensure_ascii=False)))
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "index.html").write_text(html, encoding="utf-8")
+    cats = {r[0] for r in rows}
+    print(f"Wrote docs/index.html: {len(rows)} resources, "
+          f"{len(cats)} categories, {len(html)} bytes")
 
 
 if __name__ == "__main__":

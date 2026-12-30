@@ -58,7 +58,8 @@ python3 link_checker.py --recheck   # Phase-3 liveness audit of every URL
 | `master.py` / `merge.py` / `md_builder.py` | Fetch → classify → build pipeline |
 | `classifier.py` / `utils.py` | Relevance gate, dedup, access levels, provenance helpers |
 | `phase1_github.py` `phase2_harvest.py` `build_phase{1,2}.py` | Phase harvesters/builders |
-| `promote_release.py` | Promotes Phase-2 corpus to canonical `output/` paths |
+| `promote_release.py` | Regenerates derived indexes (INDEX/STATISTICS/README) from canonical corpus |
+| `promote_phase5.py` | Merges liveness-gated Phase-5 candidates into canonical `output/categories/` |
 | `link_checker.py` | Phase-3 liveness checker (resumable JSONL cache) |
 | `audit_coverage.py` | Exact per-query coverage measurement |
 | `make` targets | `test compile harvest build site audit links preflight` |
@@ -91,21 +92,24 @@ flowchart LR
 
 ## Status (honest)
 
-- **Canonical corpus today:** 1,611 rows, 1,455 unique URLs, 32/50
-  categories populated, **387 / 1,661 queries covered exactly (23.3%)**.
-  Breakdown: GitHub code coverage 1,408 rows; institutional specs/standards
-  161 rows across 145 queries; Crossref classics and Wikipedia terms fill
-  named-author/practitioner gaps.
-- **Link liveness (Phase 3):** 1,356 / 1,455 unique URLs verified LIVE,
-  **0 proven dead**; 99 non-GitHub URLs were unreachable only because the
-  build sandbox blocks those hosts (spot re-verification via a second
-  channel confirmed SEC/CME pages alive). Re-run `make links` on open
-  internet (or see the weekly GitHub Action) for the authoritative pass.
-- **Remaining 1,274 zero-hit queries** are mostly academic terms (A/B/D/E
-  blocks) that journal APIs fill only on a full re-run with internet +
-  API keys — all code paths, gates and provenance are ready; run
-  `python3 master.py --api all` as in Quick start. No coverage is claimed
-  beyond what the exact audit measures.
+- **Canonical corpus today:** 24,445 rows, 24,289 unique URLs, 50/50
+  categories populated, **1,306 / 1,661 queries covered exactly (78.6%)**.
+  Composition: Phase-2 unified harvest (1,611 rows: GitHub code 1,408,
+  institutional specs/standards 161, Crossref classics + Wikipedia) plus
+  22,834 Phase-5 rescued rows promoted in batch 65 after blind adjudication
+  (false-positive rate 2.0% at the gate, 0 false negatives) and a liveness
+  gate (10,789 LIVE + 12,049 GATED; 1,462 candidates excluded, retained in
+  `output/phase5/candidate/`). See `output/PHASE5_PROMOTION_REPORT.json`
+  and `output/COVERAGE_AUDIT.md`.
+- **Link liveness:** Phase 3 verified the Phase-2 corpus (1,356/1,455
+  LIVE, 0 proven dead); Phase 5 then liveness-checked all 24,300 candidate
+  URLs on GitHub runners (bot-wall/paywalled counts as GATED-reachable per
+  Phase-3 doctrine), promoting only LIVE+GATED. Re-run `make links` on open
+  internet (or see the weekly `link-check` Action) for the authoritative pass.
+- **Remaining 355 zero-hit queries** are the tail for which no candidate
+  survived the evidence + liveness gates (see `output/COVERAGE_AUDIT.md`
+  zero-hit list). No coverage is claimed beyond what the exact audit
+  measures; the rescued corpus is fully retained under `output/phase5/`.
 - The contaminated pre-gate 2026-10-15 corpus (236,619 rows) is retained
   only in git history (base `eb8612e`) and analysed in `AUDIT_FA.md`;
   `merge_light.py` is legacy-marked for reproducibility of that corpus.
@@ -114,7 +118,8 @@ flowchart LR
 
 - API keys come from the environment only (`.env`, git-ignored); the repo
   must never contain credentials. CI runs fully offline-capable unit tests
-  plus a reproducibility diff of the generated corpus and UI.
+  plus canonical-corpus verification (derived indexes regenerated from
+  `output/categories/`, exact coverage audit, promotion-report anchors).
 - Paths/limits are environment-driven (`TRADING_ENCYCLOPEDIA_HOME`,
   `TE_RESULTS_PER_QUERY`, …); see `config.py`. Set
   `TRADING_ENCYCLOPEDIA_CONTACT_EMAIL` for SEC EDGAR fair-access.

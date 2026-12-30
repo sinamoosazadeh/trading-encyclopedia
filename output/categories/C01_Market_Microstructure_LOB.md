@@ -638,7 +638,7 @@
 | NYSE OpenBook Aggregated Client Specification | NYSE | - | 0 | NYSE (ICE) | market-by-price aggregated depth | [LINK](https://www.nyse.com/publicdocs/nyse/data/OpenBook_Aggregated_Client_Specification.pdf) |
 | Obrks/queue_reactive_model_HFT | - | - | 0 | GitHub | queue-reactive model order book | [LINK](https://github.com/Obrks/queue_reactive_model_HFT) |
 | On Bellman equation in the limit order optimization problem for high-frequency trading | M. I. Balakaeva; A. Yu. Veretennikov | 2025 | 0 | arXiv | hydrodynamic limit order book | [LINK](https://arxiv.org/pdf/2510.15988v1) |
-| On the Daily-Frequency Failure of the Hasbrouck Information Share | - | 2026 | 0 | Crossref | price discovery information share Hasbrouck | [LINK](https://doi.org/10.2139/ssrn.6968278) |
+| On the Daily-Frequency Failure of the Hasbrouck Information Share: Why the Component Share Is the More Reliable Single-Number Price-Discovery Measure | Aleksandr Belanov; Vyacheslav Mishchenko | 2026 | 0 | Crossref | price discovery information share Hasbrouck | [LINK](https://doi.org/10.2139/ssrn.6968278) |
 | Opening call auction design and cross-session spillover effects in continuous double-auction markets | Ryuichi Yamamoto | 2026 | 0 | Crossref | limit order book dynamics | [LINK](https://doi.org/10.2139/ssrn.6748904) |
 | Optimal Execution in Intraday Energy Markets under Hawkes Processes with Transie | Konstantinos Chatziandreou; Sven Karbach | 2025 | 0 | arXiv | Hawkes process order flow model | [LINK](https://arxiv.org/pdf/2504.10282v2) |
 | Optimal Execution under Liquidity Uncertainty | Etienne Chevalier; Yadh Hafsi; Vathana Ly Vath; Sergio Pulid | 2025 | 0 | arXiv | limit order book dynamics | [LINK](https://arxiv.org/pdf/2506.11813v2) |
