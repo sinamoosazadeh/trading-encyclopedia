@@ -190,28 +190,94 @@
         "abstract": 85,
         "metadata_only": 76
       }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off0.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1573,
+        "fetch_failed": 99,
+        "abstract": 328
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off10000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 852,
+        "metadata_only": 1148
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off12000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1034,
+        "metadata_only": 966
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off14000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1088,
+        "metadata_only": 912
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off16000.jsonl": {
+      "rows": 1146,
+      "levels": {
+        "metadata_only": 1072,
+        "abstract": 11,
+        "fetch_failed": 63
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off2000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 729,
+        "metadata_only": 1147,
+        "fetch_failed": 124
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off4000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 611,
+        "metadata_only": 1389
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off6000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "metadata_only": 1355,
+        "abstract": 645
+      }
+    },
+    "evidence_ACCEPT_CANDIDATE_retry_meta_off8000.jsonl": {
+      "rows": 2000,
+      "levels": {
+        "abstract": 1590,
+        "metadata_only": 410
+      }
     }
   },
-  "total_rows_all_files": 54803,
+  "total_rows_all_files": 71949,
   "unique_urls_with_evidence": 44544,
   "covered_prefix": 44544,
   "next_offset": 44544,
   "levels_union": {
-    "abstract": 23759,
+    "abstract": 30647,
     "fetch_failed": 3330,
-    "metadata_only": 17455
+    "metadata_only": 10567
   },
   "levels_prefix": {
-    "abstract": 23759,
+    "abstract": 30647,
     "fetch_failed": 3330,
-    "metadata_only": 17455
+    "metadata_only": 10567
   },
   "sources_union": {
-    "OpenAlex": 11998,
+    "OpenAlex": 16946,
     "null": 3330,
-    "Crossref": 24178,
-    "arXiv": 7,
-    "EuropePMC": 2416,
-    "CORE": 2615
+    "Crossref": 18611,
+    "arXiv": 283,
+    "EuropePMC": 2436,
+    "CORE": 2938
   }
 }
