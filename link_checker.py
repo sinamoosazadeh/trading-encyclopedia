@@ -149,10 +149,33 @@ def collect_targets(source_substr=None):
     return targets
 
 
-def load_cache():
+def read_urls_file(path):
+    """Plain-text URL list (one per line; '#' comments/blank lines skipped).
+
+    Duplicates are dropped, first-seen order preserved.
+    """
+    seen = set()
+    urls = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        u = line.strip()
+        if not u or u.startswith("#") or u in seen:
+            continue
+        seen.add(u)
+        urls.append(u)
+    return urls
+
+
+def collect_file_targets(urls):
+    """Targets dict in collect_targets() shape from an explicit URL list."""
+    return {u: {"url": u, "src": "urls-file", "title": "",
+                "cats": [], "queries": []} for u in urls}
+
+
+def load_cache(cache_path=None):
+    cache_path = Path(cache_path) if cache_path else CACHE
     done = {}
-    if CACHE.exists():
-        for line in CACHE.read_text(encoding="utf-8").splitlines():
+    if cache_path.exists():
+        for line in cache_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
                 done[row["url"]] = row
@@ -252,11 +275,19 @@ def main():
     parser.add_argument("--recheck", action="store_true",
                         help="ignore cache and re-check everything")
     parser.add_argument("--report-only", action="store_true")
+    parser.add_argument("--urls-file", default="",
+                        help="plain-text URL list instead of the Phase-2 corpus")
+    parser.add_argument("--cache", default="",
+                        help="JSONL results cache path (default: output/phase3/link_cache.jsonl)")
     args = parser.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
-    targets = collect_targets(args.source or None)
-    cache = {} if args.recheck else load_cache()
+    cache_path = Path(args.cache) if args.cache else CACHE
+    if args.urls_file:
+        targets = collect_file_targets(read_urls_file(args.urls_file))
+    else:
+        targets = collect_targets(args.source or None)
+    cache = {} if args.recheck else load_cache(cache_path)
     todo = [u for u in targets if u not in cache]
     if args.limit:
         todo = todo[:args.limit]
@@ -265,7 +296,8 @@ def main():
 
     if not args.report_only and todo:
         done_n = 0
-        with CACHE.open("a", encoding="utf-8") as fh:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with cache_path.open("a", encoding="utf-8") as fh:
             with ThreadPoolExecutor(max_workers=args.workers) as exe:
                 futs = {exe.submit(check_url, u, args.timeout): u for u in todo}
                 for fut in as_completed(futs):
@@ -277,7 +309,8 @@ def main():
                     done_n += 1
                     if done_n % 100 == 0:
                         print("  checked %d/%d" % (done_n, len(todo)))
-    write_report(cache, targets)
+    if not args.urls_file or args.report_only:
+        write_report(cache, targets)
 
 
 if __name__ == "__main__":
