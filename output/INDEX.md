@@ -1,10 +1,10 @@
 # Trading & Financial Markets Encyclopedia
 
-> Canonical corpus: Phase-2 unified harvest (provenance-carrying, exact per-query coverage) + Phase-5 rescued candidates promoted in batch 65 (blind-adjudicated, liveness-checked LIVE/GATED; see PHASE5_RESCUE_STATUS_FA.md and output/PHASE5_PROMOTION_REPORT.json). The pre-gate 2026-10-15 corpus (236,619 rows) remains in git history at base commit `eb8612e` — see `AUDIT_FA.md`.
+> Canonical corpus: Phase-2 unified harvest (provenance-carrying, exact per-query coverage) + Phase-5 rescued candidates (blind-adjudicated, liveness-checked LIVE/GATED, promoted in batch 65; see PHASE5_RESCUE_STATUS_FA.md and output/PHASE5_PROMOTION_REPORT.json). The pre-gate 2026-10-15 corpus (236,619 rows) remains in git history at base commit `eb8612e` — see `AUDIT_FA.md`.
 
 - Total assigned rows: **24445**
 - Categories with items: **50 / 50**
-- Queries covered (exact): **1304 / 1661**
+- Queries covered (exact): **1306 / 1661**
 
 ## Categories
 
