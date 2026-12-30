@@ -55,6 +55,9 @@ class TestPickRow(unittest.TestCase):
         }, "old_categories": ["A01_X", "B02_Y"]}
         self.assertEqual(bp.pick_stored_row(occ, "ZZZ")[0], "t1")
 
+    def test_md_cell_strips_carriage_returns_and_pipes(self):
+        self.assertEqual(bp.md_cell("a\rb\nc|d"), "a b c-d")
+
 
 if __name__ == "__main__":
     unittest.main()

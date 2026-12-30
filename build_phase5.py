@@ -170,7 +170,7 @@ def pick_stored_row(occ, assigned_category):
 
 
 def md_cell(v):
-    return str(v).replace("|", "-").replace("\n", " ").strip()
+    return str(v).replace("|", "-").replace("\r", " ").replace("\n", " ").strip()
 
 
 def cited_sort_key(cells):
@@ -247,7 +247,7 @@ def main():
     with gzip.open(cand_dir / "provenance.tsv.gz", "wt",
                    encoding="utf-8", compresslevel=6) as fh:
         for r in prov_rows:
-            fh.write("\t".join(r) + "\n")
+            fh.write("\t".join(str(x).replace("\t", " ").replace("\r", " ").replace("\n", " ") for x in r) + "\n")
 
     cand_queries = {r["query"] for r in accepted}
     report = {
