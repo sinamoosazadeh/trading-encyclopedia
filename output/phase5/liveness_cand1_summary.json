@@ -1,0 +1,27 @@
+{
+  "tag": "cand1",
+  "n": 24300,
+  "by_status": {
+    "GATED": 12018,
+    "LIVE": 10549,
+    "RATE_LIMITED": 643,
+    "TIMEOUT": 278,
+    "SERVER_ERROR": 271,
+    "DEAD": 246,
+    "UNREACHABLE": 121,
+    "CLIENT_ERROR": 112,
+    "UNREACHABLE_SSL": 52,
+    "REDIRECT_LOOP": 10
+  },
+  "recheck_n": 1487,
+  "recheck_classes": [
+    "CLIENT_ERROR",
+    "RATE_LIMITED",
+    "REDIRECT_LOOP",
+    "SERVER_ERROR",
+    "TIMEOUT",
+    "UNREACHABLE",
+    "UNREACHABLE_SSL"
+  ],
+  "note": "GATED(401/403)=publisher bot/paywall per Phase-3 doctrine, not dead. DEAD(404/410) proven gone. Transient classes rechecked once as cand2 (workers 12, timeout 25s)."
+}
