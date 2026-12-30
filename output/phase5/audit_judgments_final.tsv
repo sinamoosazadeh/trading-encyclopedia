@@ -1,0 +1,950 @@
+S0001	RELEVANT	cross-currency basis, capital flows, bonds
+S0002	RELEVANT	title-only: parity conditions, risk premia (JIFM)
+S0003	RELEVANT	mutual fund performance
+S0004	IRRELEVANT	facility location mechanism design
+S0005	IRRELEVANT	humanoid robotics manipulation
+S0006	RELEVANT	stock price forecasting LSTM/GRU
+S0007	RELEVANT	commodity derivatives pricing
+S0008	IRRELEVANT	tetrad gravitation theory physics
+S0009	IRRELEVANT	title-only: molecular chains (Wave Motion)
+S0010	IRRELEVANT	gut-brain kynurenine biomedicine
+S0011	BORDERLINE	crypto lottery protocols, adjacent not trading
+S0012	RELEVANT	dividend equivalent tax on swaps/repos
+S0013	RELEVANT	MiFIR transaction reporting, market abuse
+S0014	IRRELEVANT	title-only: Navajo Country magazine
+S0015	IRRELEVANT	multi-omics pathway proteomics
+S0016	BORDERLINE	blockchain tx sequencing priorities, crypto-infra adjacent
+S0017	IRRELEVANT	SARS-CoV-2 spike vaccine primates
+S0018	IRRELEVANT	Alpha Kappa Alpha sorority centennial site
+S0019	RELEVANT	implied liquidity, conic finance, options data
+S0020	RELEVANT	bank credit portfolio sector benchmark
+S0021	IRRELEVANT	CLIP visual encoder acquisition traces
+S0022	RELEVANT	portfolio insurance under model uncertainty
+S0023	IRRELEVANT	dopamine neuron loss Alzheimer mouse model
+S0024	RELEVANT	double auction market microstructure survey
+S0025	IRRELEVANT	dark matter multi-messenger astronomy lectures
+S0026	IRRELEVANT	PLGA drug delivery microspheres
+S0027	IRRELEVANT	ISARIC 4C covid mortality score clinical
+S0028	RELEVANT	funds of hedge funds analysis
+S0029	RELEVANT	stock price forecasting GRU attention
+S0030	IRRELEVANT	circular RNAs RNA-seq
+S0031	RELEVANT	genetic algorithm technical trading optimization
+S0032	IRRELEVANT	astroglial oligodendroglial cell cultures
+S0033	IRRELEVANT	dietary inflammatory index nutrition
+S0034	IRRELEVANT	PD-1 blockade cutaneous T cell lymphoma biomarker
+S0035	RELEVANT	stochastic portfolio theory signature portfolios
+S0036	BORDERLINE	1970s UK fiscal squeeze economic history
+S0037	RELEVANT	financial asset bubbles BSADF vine copula
+S0038	IRRELEVANT	melanoma differentiation ferroptosis
+S0039	RELEVANT	bid-ask spreads commissions trading costs
+S0040	IRRELEVANT	metagenomics taxonomic classifier Kaiju
+S0041	IRRELEVANT	radiation exposure data visualization workers
+S0042	IRRELEVANT	algae biofuels technology challenges
+S0043	IRRELEVANT	N-acetylcarnosine cataract eye drops clinical
+S0044	RELEVANT	financial risk measurement market risk portfolio
+S0045	RELEVANT	debt rollover risk CDS spread stock returns covid
+S0046	IRRELEVANT	transcriptome local splicing variations mouse
+S0047	BORDERLINE	monetary policy Tobin conference volume macro
+S0048	IRRELEVANT	aminoglycoside resistance genes enzymes
+S0049	RELEVANT	DeFi protocols exchanges lending derivatives governance
+S0050	IRRELEVANT	bacterial cell wall beta-lactam antibiotics
+S0051	IRRELEVANT	mouse cortical cell taxonomy transcriptomics
+S0052	IRRELEVANT	celastrol microgels osteoarthritis drug delivery
+S0053	IRRELEVANT	prostate luminal progenitor cells cancer
+S0054	IRRELEVANT	TBI transcriptomics-derived treatments validation
+S0055	BORDERLINE	cryptocurrency payment channel networks privacy
+S0056	RELEVANT	GARCH volatility forecasting Czech stock market
+S0057	IRRELEVANT	psilocybin depression clinical trial psychedelic experience
+S0058	IRRELEVANT	PROMs feedback clinical practice Cochrane review
+S0059	IRRELEVANT	industrial multivariate control chart MRCD
+S0060	RELEVANT	SVM for technical trading rules buy/sell signals
+S0061	IRRELEVANT	elliptic PDE projectors HHO numerics glacier airfoil
+S0062	BORDERLINE	UN systemic issues trade/finance policy essay
+S0063	RELEVANT	stock price prediction random forest SVM
+S0064	RELEVANT	organizational performance incl stock market performance listed firms
+S0065	RELEVANT	emerging market hedge funds performance persistence
+S0066	IRRELEVANT	SARS-CoV-2 spike D614G fitness
+S0067	IRRELEVANT	bacteria activate nociceptor neurons pain
+S0068	IRRELEVANT	umbrella sampling MCMC posterior tails generic computation
+S0069	RELEVANT	portfolio optimization generalized shrinkage covariance
+S0070	IRRELEVANT	quantum universe statistical mechanics arrow of time
+S0071	RELEVANT	Sharpe ratio prediction temporal fusion transformer stocks
+S0072	IRRELEVANT	Setd1a schizophrenia mouse phenotypes
+S0073	RELEVANT	spatial analysis global Bitcoin mining cryptoasset
+S0074	RELEVANT	leverage target dividends repurchases payout policy
+S0075	RELEVANT	audit quality earnings persistence listed Vietnamese firms
+S0076	RELEVANT	European system of financial supervision regulation history
+S0077	IRRELEVANT	agentic AI electrical power systems engineering
+S0078	RELEVANT	sovereign ESG equity bond market sensitivity
+S0079	IRRELEVANT	Pediococcus probiotic DSS colitis mice
+S0080	IRRELEVANT	optimal fence patrolling multi-agent algorithms
+S0081	IRRELEVANT	health research co-production strategy inequalities
+S0082	IRRELEVANT	Dutch mattress sanitization house dust mite study
+S0083	IRRELEVANT	LIMK2 colorectal cancer stem cells
+S0084	IRRELEVANT	graph neural network flood forecasting hydrology
+S0085	RELEVANT	margin asset pricing law of one price CDS-bond bases
+S0086	IRRELEVANT	lambrolizumab anti-PD-1 melanoma trial NEJM
+S0087	RELEVANT	options theory and trading handbook contents
+S0088	RELEVANT	systematic investing CTA momentum carry backtesting contents
+S0089	RELEVANT	geometric Asian options pricing Volterra-Heston
+S0090	IRRELEVANT	metastasis microRNA-200 PD-L1 tumour immunosuppression
+S0091	RELEVANT	trading strategies tanker market ship sale purchase timing
+S0092	IRRELEVANT	animal cooperation key individuals biology
+S0093	IRRELEVANT	tick host Borrelia Lyme vaccination thesis
+S0094	IRRELEVANT	iterated Leavitt path algebras pure mathematics
+S0095	BORDERLINE	blank fetch_failed no content to judge
+S0096	BORDERLINE	regime switches beliefs US macro Federal Reserve dynamics
+S0097	RELEVANT	portfolio choice mimicking mean-variance investors fund
+S0098	IRRELEVANT	multi-ancestry GWAS type 2 diabetes genetics
+S0099	RELEVANT	margin trading comovement crises India eligibility
+S0100	RELEVANT	hedge fund research manager selection due diligence
+S0101	IRRELEVANT	musical groove perception sophistication psychology
+S0102	IRRELEVANT	hallucinated adversarial learning visual object tracking
+S0103	BORDERLINE	title-only Reply to Reviewer insufficient evidence
+S0104	BORDERLINE	blank fetch_failed no content to judge
+S0105	IRRELEVANT	Novikov algebras primitive ideals pure math
+S0106	BORDERLINE	blank fetch_failed no content
+S0107	IRRELEVANT	Rickettsia secretome intracellular bacteria review
+S0108	IRRELEVANT	prompting strategies African NLI LLM evaluation
+S0109	RELEVANT	Monte Carlo simulation derivatives pricing quant finance textbook
+S0110	RELEVANT	IPO performance venture-backed companies empirical
+S0111	RELEVANT	title-only Yield Curves and Relative Value Trading
+S0112	IRRELEVANT	invariant rigid geometric structures Lie groups pure math
+S0113	BORDERLINE	MDP state clustering restricted observations supply chain application
+S0114	BORDERLINE	decision trace schema governance evidence risk systems logging
+S0115	IRRELEVANT	phage display antibody library screening proteomics
+S0116	RELEVANT	pricing valuation hedging credit derivatives review
+S0117	IRRELEVANT	SARS-CoV-2 natural history pathobiology review
+S0118	RELEVANT	analysts information based trading market making NASDAQ spreads
+S0119	IRRELEVANT	lansoprazole gastric ulcer healing clinical trial
+S0120	IRRELEVANT	tumour phenotype conversion T-cell therapy modeling
+S0121	RELEVANT	real traders real-time trade examples strategy management
+S0122	IRRELEVANT	AI cancer imaging clinical challenges
+S0123	RELEVANT	retail investor sentiment predicts stock returns
+S0124	BORDERLINE	blank fetch_failed no content
+S0125	IRRELEVANT	novel antimicrobial compounds antibiotic resistance review
+S0126	RELEVANT	SVM candlestick foreign exchange chart movement prediction
+S0127	IRRELEVANT	indoor microbial ecology antibiotic resistance built environment
+S0128	IRRELEVANT	epigenome-based splicing prediction recurrent network
+S0129	RELEVANT	Fama-French factors across business cycles SMB HML
+S0130	RELEVANT	earnings overstatements managers sell holdings SEC enforcement
+S0131	IRRELEVANT	mental health problems covid epidemiology review
+S0132	BORDERLINE	zakat taxation equity principles comparative analysis
+S0133	RELEVANT	world fastest matching engine algorithm order messages throughput
+S0134	RELEVANT	impact of leverage private equity LBO history
+S0135	IRRELEVANT	leech microglia extracellular vesicles proteomics
+S0136	IRRELEVANT	solar energy transition global electricity forecasting policy
+S0137	RELEVANT	WTI Brent price discovery mean reversion spot futures spreads
+S0138	BORDERLINE	title-only fractional Poisson process applications generic math
+S0139	IRRELEVANT	ELISA PCR salmonella rfbS detection assay
+S0140	BORDERLINE	blank fetch_failed no content
+S0141	IRRELEVANT	measurable residual disease AML drug approval endpoint
+S0142	RELEVANT	financial performance government trading enterprises ratios
+S0143	IRRELEVANT	title-only Highs and Lows in Tajikistan arts essay
+S0144	RELEVANT	crypto perpetual futures strategy discovery backtest costs funding
+S0145	IRRELEVANT	anti-ceramide antibodies sleep apnea serum markers
+S0146	IRRELEVANT	air pollution effects nervous system neurodevelopment
+S0147	IRRELEVANT	mass spectrometry metabolomics review
+S0148	IRRELEVANT	magnetic eternally collapsing objects black hole astrophysics
+S0149	RELEVANT	cost exposing institutional orders electronic liquidity providers execution
+S0150	BORDERLINE	blank fetch_failed no content
+S0151	IRRELEVANT	title-only probabilistic solar power forecasting energy
+S0152	RELEVANT	Thai gold price forecasting VECM determinants
+S0153	IRRELEVANT	mushroom megaphylogeny evolution fungi
+S0154	IRRELEVANT	climate change impacts food security review
+S0155	IRRELEVANT	Buruli ulcer serum protein levels Mycobacterium patients
+S0156	IRRELEVANT	liquid biopsy cancer ctDNA clinical applications review
+S0157	IRRELEVANT	VPS9D1-AS1 TGF-beta colorectal cancer immune escape
+S0158	RELEVANT	EBITDA indicator corporate finance calculation differences study
+S0159	BORDERLINE	title-only multivariate constant correlation test generic statistics
+S0160	IRRELEVANT	covid impact tuberculosis diagnosis Brazil WHO End TB
+S0161	RELEVANT	craving money Pavlovian bias gambling investing asset pricing anomaly
+S0162	RELEVANT	title-only publication bias finance-growth evidence meta-analysis
+S0163	IRRELEVANT	organ-on-a-chip AI drug evaluation pharmaceutical review
+S0164	RELEVANT	tax shield valuation constant leverage WACC Miles-Ezzell
+S0165	IRRELEVANT	safe RL autonomous driving risk-utility DQN
+S0166	RELEVANT	derivative prices decomposition stochastic volatility options
+S0167	BORDERLINE	blank fetch_failed no content
+S0168	BORDERLINE	blockchain smart contract auto-generation NER financial sector framing
+S0169	IRRELEVANT	high-dimensional signal classification reconstruction Gaussian mixture theory
+S0170	RELEVANT	European lookback options binomial Black-Scholes convergence delta
+S0171	RELEVANT	importance sampling VaR CVaR tail risk estimation black-box loss
+S0172	IRRELEVANT	thromboprophylaxis trauma patients Cochrane review
+S0173	BORDERLINE	blank fetch_failed no content
+S0174	RELEVANT	strike conventions exchange option pricing Margrabe implied volatility
+S0175	RELEVANT	Dupire local volatility calibration genetic algorithm options
+S0176	RELEVANT	stock movement prediction news indicators dilated causal convolution
+S0177	IRRELEVANT	concealed carry handgun licensing Kansas attorney general
+S0178	RELEVANT	callable debt issuance CEO overconfidence profiles corporate finance
+S0179	RELEVANT	global minimum variance portfolio sample variance distribution elliptical
+S0180	RELEVANT	filtered historical VaR validation backtesting breaches
+S0181	RELEVANT	covid portfolio allocation direct spillover effects investors
+S0182	RELEVANT	comparative relative strength technical stock sector analysis
+S0183	IRRELEVANT	title-only temporal reproduction clock mechanisms psychology
+S0184	RELEVANT	real options double exponential jump diffusion regime switching investment
+S0185	IRRELEVANT	oxime ligation peptide protein interaction inhibitors chemistry
+S0186	RELEVANT	green finance large portfolios networks financial crises green stocks
+S0187	RELEVANT	price tape identification limits public trading records prediction markets
+S0188	RELEVANT	resolution financial crises default restructuring asset price amplification
+S0189	IRRELEVANT	title-only sustainable resilient future climate adaptation disasters
+S0190	IRRELEVANT	psychedelic PTSD treatment future review psychiatry
+S0191	IRRELEVANT	3D printing phantoms CT MRI PET imaging medical physics
+S0192	RELEVANT	stock price discreteness clustering NYSE decimalization probit
+S0193	IRRELEVANT	extra-territorial equitable decree canon law legal history
+S0194	IRRELEVANT	collagen matrix aging skin melanoma metastasis ECM
+S0195	RELEVANT	information frictions real estate markets equity brokers review
+S0196	IRRELEVANT	clonal replacement tumor T cells PD-1 blockade sequencing
+S0197	BORDERLINE	climate risk internal capital markets resilience listed high-carbon firms
+S0198	RELEVANT	retail investor attention IPO valuation Google search volume
+S0199	RELEVANT	free cash flow debt equity earnings management listed Indonesia firms
+S0200	RELEVANT	high-frequency trading impact SPY liquidity measures microstructure
+S0201	RELEVANT	October 2014 Treasury flash crash equity mini flash crashes
+S0202	IRRELEVANT	LOFAR radio transients sky monitor astronomy
+S0203	BORDERLINE	correlation networks interdisciplinary methods review finance among domains
+S0204	RELEVANT	statistical arbitrage intraday ELM SVR Kalman cointegrated pairs
+S0205	IRRELEVANT	infinite Peano derivatives pure real analysis mathematics
+S0206	IRRELEVANT	dihydropyrimidine dehydrogenase tumor cells protein expression
+S0207	RELEVANT	long-horizon uncovered interest rate parity exchange rates G7 bonds
+S0208	IRRELEVANT	IoT device authentication smart cities security review
+S0209	RELEVANT	variance swap pricing realized versus implied volatility
+S0210	RELEVANT	quality minus junk factor Pakistan equity Fama French CAPM pricing
+S0211	IRRELEVANT	polycystic ovary syndrome pathogenesis management drug repurposing review
+S0212	IRRELEVANT	title-only health assets social capital cohesive communities
+S0213	BORDERLINE	title-only specification hypothesis testing financial firm theory book venue
+S0214	IRRELEVANT	Bluesky misinformation polarization toxicity after public launch
+S0215	IRRELEVANT	black pepper reference genome piperine biosynthesis
+S0216	RELEVANT	ESG index direction forecasting entropy sustainable finance Türkiye
+S0217	RELEVANT	Journal of Finance leverage moral hazard liquidity rollover debt
+S0218	IRRELEVANT	initial severity antidepressant benefits FDA meta-analysis
+S0219	IRRELEVANT	ligand affinity prediction oligopeptide transporter drug binding
+S0220	BORDERLINE	title-only purchasing life insurance bequest goal personal insurance economics
+S0221	RELEVANT	LLM optimizers calibrate agent-based limit order book simulator backtests
+S0222	IRRELEVANT	distributed acoustic sensing roadway traffic heatmap vehicles
+S0223	IRRELEVANT	HMGB1 health disease molecular review protein
+S0224	IRRELEVANT	bootstrap resampling Cox regression clinical trials model building
+S0225	RELEVANT	latent liquidity corporate bond yield spreads CDS basis
+S0226	RELEVANT	crypto variable moving average trading rules Ethereum futures heatmap
+S0227	IRRELEVANT	synthetic biology natural product biosynthesis review
+S0228	IRRELEVANT	co-delivery nanoparticles anticancer chemotherapy drug delivery
+S0229	IRRELEVANT	brain-over-mind traumatic brain injury psychiatry editorial
+S0230	RELEVANT	multilateral trade clearinghouses international reserves central bank portfolio
+S0231	RELEVANT	nominal interest rates monetary policy news term structure
+S0232	IRRELEVANT	nAChR dysfunction schizophrenia nicotine addiction review
+S0233	IRRELEVANT	inventory centralisation square root law logistics warehouses
+S0234	RELEVANT	TRADES diffusion models limit order book market simulation
+S0235	IRRELEVANT	natural antioxidants foods medicinal plants extraction assessment
+S0236	BORDERLINE	security electronic payment systems EMV 3D Secure survey
+S0237	IRRELEVANT	probiotic safety human use gut microbes assessment
+S0238	IRRELEVANT	COSMIC catalogue somatic mutations cancer database
+S0239	IRRELEVANT	Native peoples race reconciliation evangelical Promise Keepers
+S0240	IRRELEVANT	CD19 CAR T cells decade leukaemia remissions persistence
+S0241	IRRELEVANT	Finnish vegans nutrient intake nutritional status biomarkers
+S0242	IRRELEVANT	title-only aero-engine remaining useful life prediction neural network
+S0243	IRRELEVANT	MSFragger peptide identification mass spec proteomics
+S0244	BORDERLINE	combinatorial diffusion auction design mechanism theory
+S0245	BORDERLINE	title-only Monte Carlo simulation regression estimators nonlinear time series
+S0246	IRRELEVANT	Bayesian inference MCMC systems biology models book chapter
+S0247	IRRELEVANT	early childhood education life-cycle health DALYs forecasts
+S0248	IRRELEVANT	omics technologies allergy asthma EAACI position paper
+S0249	IRRELEVANT	parallel representations position identity olfactory Drosophila
+S0250	IRRELEVANT	content-aware speculative decoding image generation acceleration
+S0251	RELEVANT	calendar spreads VIX futures volatility trading chapter
+S0252	IRRELEVANT	PTSD prevalence covid pandemic meta-analysis risk factors
+S0253	IRRELEVANT	sphingolipid Dscam sorting axon segregation Drosophila neurons
+S0254	IRRELEVANT	gapped BLAST PSI-BLAST protein DNA database search
+S0255	IRRELEVANT	AI observability pipelines predictive fault detection IT logs metrics
+S0256	IRRELEVANT	glutamine synthetase macrophages M1 phenotype tumor metastasis
+S0257	IRRELEVANT	Fokker-Planck equation speckle X-ray microscopy dark-field imaging
+S0258	RELEVANT	event-driven architectures ultra-low-latency HFT trading systems microseconds
+S0259	IRRELEVANT	title-only Constipation algorithmic approach clinical guideline
+S0260	RELEVANT	arbitrage-free implied volatility SABR local volatility approximations
+S0261	RELEVANT	volatility risk Karhunen-Loeve filtered historical simulation VaR swaptions
+S0262	BORDERLINE	generic convolutional neural networks explainer grid topology time series mention
+S0263	IRRELEVANT	rhizosphere microbiome Sclerotium plant pathogen multi-omics review
+S0264	IRRELEVANT	shrinkage priors Gibbs sampling convergence sparse logistic regression theory
+S0265	BORDERLINE	smart contract incentive self-organizing networks Ethereum escrow distributed systems
+S0266	IRRELEVANT	survivorship bias dental research literature study design flaws
+S0267	IRRELEVANT	chromophobe renal cell carcinoma early detection imaging ML Bayesian optimization
+S0268	BORDERLINE	rural banks mobile money services rural poor financial inclusion
+S0269	RELEVANT	HFT strategies market fragility price spikes agent-based model Chi-X
+S0270	IRRELEVANT	adult human breast single-cell genomic atlas cell types
+S0271	RELEVANT	simulation methodology evaluating hedge fund investments managed futures
+S0272	RELEVANT	title-only tokenomics adoption valuation Finance Research Letters
+S0273	IRRELEVANT	Psychology Department reviewers report stub no finance content
+S0274	IRRELEVANT	extracellular fluid viscosity cell migration cancer dissemination
+S0275	RELEVANT	CVA liquidity firm-level positions collateralized trades CDS spreads
+S0276	BORDERLINE	pooled finance Brazil subnational sustainable infrastructure briefing policy
+S0277	IRRELEVANT	RNA-sequencing transcriptome splicing glia neurons cerebral cortex
+S0278	IRRELEVANT	title-only healthcare processes supply chain industrial engineering
+S0279	IRRELEVANT	Mycobacterium tuberculosis dormancy granuloma macrophage reprogramming
+S0280	RELEVANT	share restrictions investor flows hedge fund flow-performance relation
+S0281	IRRELEVANT	DNA breaks chromosome pulverization mitosis micronuclei cancer
+S0282	RELEVANT	efficient markets hypothesis Black-Scholes credit derivatives structured credit contents
+S0283	IRRELEVANT	transients information flow complex adaptive systems organisms colonies
+S0284	RELEVANT	new copula tail dependence financial assets hedge fund returns crisis
+S0285	IRRELEVANT	MSWasm memory-safe WebAssembly unsafe code formal semantics
+S0286	IRRELEVANT	immunology of stroke mechanisms translation review
+S0287	RELEVANT	pairs trading China A-share subsample Sharpe mean reversion T+1 costs
+S0288	RELEVANT	Buffett Soros stock picks financial TV trader investor book text
+S0289	IRRELEVANT	multiresponsive nanomaterial cancer theranostics immunomodulating review
+S0290	RELEVANT	out-of-sample dynamic portfolio strategies time-varying mean volatility utility
+S0291	RELEVANT	deep reinforcement learning stock trading decision ensemble agents A2C DDPG SAC
+S0292	BORDERLINE	ADMM graphical lasso precision matrix algorithm covariance decomposition generic
+S0293	IRRELEVANT	charmonium J/psi weak decay BESIII particle physics search
+S0294	BORDERLINE	generalized empirical likelihood model selection moment conditions econometric theory
+S0295	IRRELEVANT	pneumococcal PHiD-CV vaccine efficacy RCT Latin American children
+S0296	BORDERLINE	electricity market clearing locational marginal price uncertainty reserve FTR
+S0297	IRRELEVANT	title-only supplemental RAS signature clinic prognosis cancer
+S0298	BORDERLINE	metadata_only blank title Elsevier venue only nothing to judge
+S0299	IRRELEVANT	neuro-oncology malignant glioma advances cure review
+S0300	IRRELEVANT	melatonin sleep promotion ICU adults Cochrane review
+S0301	IRRELEVANT	regulatory code neuron-specific odor receptor expression Drosophila
+S0302	RELEVANT	forecasting stock market volatility regime-switching GARCH risk management
+S0303	IRRELEVANT	machine learning clinical trials covid era challenges biopharmaceutical
+S0304	RELEVANT	management disclosure strategies investor reaction earnings surprise abnormal returns
+S0305	RELEVANT	residential real estate brokerage industry competition securities commission history
+S0306	RELEVANT	limit order cancellation fleeting orders Taiwan stock liquidity spreads
+S0307	IRRELEVANT	title-only facebookorganicR CRAN package Windsor.ai marketing API data
+S0308	IRRELEVANT	CDK9 inhibition mitophagy hepatocellular carcinoma SIRT1 FOXO3
+S0309	BORDERLINE	title-only figure caption trend growth GDP per capita macro fragment
+S0310	RELEVANT	stock markets reacted covid policies stimulus lockdown travel ban 25 countries
+S0311	IRRELEVANT	Escherichia coli dapA gene chromosomal location nucleotide sequence
+S0312	IRRELEVANT	exosomes diagnostic biomarkers targeted drug delivery clinical review
+S0313	RELEVANT	large-scale robust portfolio optimization S&P 500 distributionally robust trading
+S0314	IRRELEVANT	Monte Carlo simulation hot white dwarfs luminosity function astrophysics
+S0315	IRRELEVANT	md4r markdown parser R wrapper MD4C library
+S0316	IRRELEVANT	chronic hepatitis B management consensus guidelines 2008
+S0317	IRRELEVANT	chronic disease polygenic risk scores clinical implementation diverse populations
+S0318	BORDERLINE	Girsanov theorem Birkhoff integral vector measure pure stochastic calculus
+S0319	IRRELEVANT	protein kinase A activity fibrolamellar hepatocellular carcinoma DNAJB1
+S0320	RELEVANT	trading costs return volatility exchange listings Nasdaq NYSE spreads
+S0321	RELEVANT	title-only optimal fees geometric mean market makers AMM
+S0322	RELEVANT	financial time series spiking neural P stock exchange rate oil prediction
+S0323	BORDERLINE	title-only two-stage threshold model choice partial knowledge restrictions J Math Econ
+S0324	IRRELEVANT	PTPN2 PTPN1 inhibitor ABBV-CLS-484 anti-tumour immunity
+S0325	IRRELEVANT	autolytic defective Streptococcus faecalis mutant antibiotics cell wall
+S0326	IRRELEVANT	multi-agent collaborative decision upstream petroleum asset management automation
+S0327	RELEVANT	legal aspects hedge funds regulation US EU framework overview
+S0328	IRRELEVANT	discretized fermion actions lattice QCD mixed action effects physics
+S0329	IRRELEVANT	adenosine 2A receptor blockade renal cell cancer immunotherapy phase I
+S0330	IRRELEVANT	recurrent neural network approximation capability citation stub theory
+S0331	IRRELEVANT	NAD+ precursors therapeutic targets age-related degenerative diseases review
+S0332	IRRELEVANT	arginine catabolism polyamine disparities Francisella tularensis subspecies pathogen
+S0333	IRRELEVANT	gaze-in-wild eye head coordination dataset everyday activities
+S0334	IRRELEVANT	peptidoglycan muropeptides bacteria signaling molecules antibiotics review
+S0335	IRRELEVANT	REST API testing DevOps healthcare IoT evolving application Oslo
+S0336	RELEVANT	option pricing mixtures distributions Eurex index interest rate futures options
+S0337	IRRELEVANT	integrated multimodal cell atlas Alzheimer's disease multiomics spatial genomics
+S0338	IRRELEVANT	semirational bioengineering AAV vectors gene therapy muscle disorders
+S0339	IRRELEVANT	personal clinical history predicts antibiotic resistance urinary infections ML
+S0340	IRRELEVANT	multiplexed immunofluorescence t-CyCIF human tissues tumors imaging
+S0341	RELEVANT	safe haven assets 2008 crisis covid gold Bitcoin Tether Islamic index stocks
+S0342	IRRELEVANT	molecular diagnosis novel coronavirus PCR assays pneumonia outbreak
+S0343	IRRELEVANT	single image super resolution deep attention network thesis image quality
+S0344	IRRELEVANT	timestamp integrity proofs linked data Merkle tree RDF hashes
+S0345	IRRELEVANT	convergence insufficiency treatment trial children randomized vision therapy
+S0346	RELEVANT	title-only portfolio common causal conditional risk-neutral PDE
+S0347	RELEVANT	Western European firms issue convertibles vs straight debt equity choice
+S0348	IRRELEVANT	opt-out antenatal HIV syphilis testing uptake Philippines hospitals
+S0349	IRRELEVANT	sarilumab simvastatin disease-drug interaction rheumatoid arthritis pharmacokinetics
+S0350	RELEVANT	price volatility trading volume market depth futures unexpected volume shocks
+S0351	IRRELEVANT	glutamate receptor ion channels structure regulation function neuroscience review
+S0352	RELEVANT	equity commodity markets reaction covid spillovers co-movements oil countries
+S0353	IRRELEVANT	AutoDock4 automated molecular docking ligand protein complexes HIV protease
+S0354	IRRELEVANT	Savannah River Tank 10 waste sample characterization radiological corrosion
+S0355	RELEVANT	stablecoin anti-stablecoin asymmetry capital requirements crypto product design
+S0356	BORDERLINE	crowding out crowding in public expenditure transitional countries fiscal policy
+S0357	IRRELEVANT	subclonal metastatic expansion prostate cancer origins drivers sequencing
+S0358	BORDERLINE	blank fetch_failed no content
+S0359	IRRELEVANT	male infertility gene mutations molecular defects assisted reproduction review
+S0360	RELEVANT	modified Sharpe ratio ranking funds negative excess returns R-Sharpe
+S0361	IRRELEVANT	rethinking class imbalance machine learning taxonomy fairness
+S0362	IRRELEVANT	robust reflection removal flash-only cues photography computer vision
+S0363	IRRELEVANT	dengue real-time PCR assay Indonesian patients haematology table
+S0364	RELEVANT	dual-curve market model Levy inflation Heston analytical option pricing thesis essays
+S0365	IRRELEVANT	optimal context-sensitive dynamic partial order reduction model checking concurrency
+S0366	IRRELEVANT	DevOps-aware ML evaluation early stroke prediction clinical models latency
+S0367	RELEVANT	new decomposition modeling financial returns sign magnitude volatility forecasting stocks
+S0368	BORDERLINE	insurance reinsurance dividend payment controlled jump process HJB viscosity solution
+S0369	IRRELEVANT	vineyard reconstitution lime soils American rootstocks viticulture districts
+S0370	BORDERLINE	blank fetch_failed no content
+S0371	RELEVANT	optimal commodity cross-currency hedging ASEAN-5 grain soft traders MVHR futures
+S0372	IRRELEVANT	exosome tumor markers detection methods cancer biomarkers review
+S0373	IRRELEVANT	title-only multivariable optimization quantum annealing computation
+S0374	IRRELEVANT	ML intrinsic genomic signatures classification novel pathogens covid genomes
+S0375	IRRELEVANT	histone H2B mutation new oncogenic driver cancer genomics
+S0376	IRRELEVANT	title-only foreword Murder at the Margin book
+S0377	IRRELEVANT	spikeopathy covid spike protein pathogenicity vaccine harms narrative review
+S0378	RELEVANT	network models robot advisory portfolios Markowitz random matrix ETF allocation
+S0379	RELEVANT	crypto sentiment extremity Fear Greed Bitcoin high-low spread estimates liquidity
+S0380	BORDERLINE	title-only Figure 3 algorithm with bootstrapping caption fragment
+S0381	IRRELEVANT	quadratic extended unscented Kalman filter updates estimator theory
+S0382	BORDERLINE	conservation laws financial entropy eurozone crisis dataset econophysics
+S0383	IRRELEVANT	methods assess iron iodine status nutrition biomarkers thyroid
+S0384	BORDERLINE	monetary policy housing prices public perception survey experiment beliefs
+S0385	IRRELEVANT	skew-monoidal reflection lifting theorems category theory pure math
+S0386	BORDERLINE	blank fetch_failed no content
+S0387	IRRELEVANT	Polish watercolor artwork listing akwarela stub
+S0388	IRRELEVANT	multitracer Milky Way spiral arm width density wave astronomy
+S0389	RELEVANT	investor attention internet search volume underreaction earnings announcements Korea drift
+S0390	RELEVANT	portfolio optimization performance attribution CVaR constraints Dow Jones Sharpe Sortino
+S0391	RELEVANT	title-clear CAPM Fama-French three-factor Indonesia abstract stub period
+S0392	IRRELEVANT	L1CAM isoform angiogenic NOVA2 splicing endothelial ovarian cancer
+S0393	IRRELEVANT	activated Ras autophagy oxidative metabolism tumorigenesis starvation
+S0394	IRRELEVANT	systematic review emoji research computer-mediated communication psychology
+S0395	RELEVANT	optimal futures hedging crude oil kernel density lower partial moments hedge ratio
+S0396	IRRELEVANT	big data analytics bioinformatics machine learning protein DNA networks
+S0397	IRRELEVANT	title-only IEEE ASYNC asynchronous circuits systems symposium 2020
+S0398	IRRELEVANT	title-only graduated flasks laboratory glassware bulb scale listing
+S0399	BORDERLINE	reflexive expectations innovation financing venture capital valuation STS sociology
+S0400	IRRELEVANT	methotrexate inhibits hepatitis E viral replication helicase screening
+S0401	IRRELEVANT	oral pathobiont Porphyromonas periodontitis gut microbiota mice inflammation
+S0402	IRRELEVANT	comprehensive control HPV infections diseases vaccination cancers review
+S0403	IRRELEVANT	COVID-19 breaking down global health crisis clinical review
+S0404	IRRELEVANT	joint optimization resource allocation federated edge learning wireless devices
+S0405	IRRELEVANT	radiomics tumour phenotype prognostic features CT lung head-neck cancer
+S0406	RELEVANT	NFOS DeFi multi-venue arbitrage discovery AMM lending execution-aware architecture
+S0407	BORDERLINE	blank fetch_failed no content
+S0408	IRRELEVANT	abaca bunchy top virus babuvirus banana plant pathogen genome
+S0409	RELEVANT	risk-return blockchain crypto-market thesis returns determinants volatility attacks
+S0410	RELEVANT	pricing hedging discretely monitored Asian options Volterra-Heston variance-optimal
+S0411	IRRELEVANT	BONCAT newly synthesized proteins environmental microbes click chemistry visualization
+S0412	BORDERLINE	blank fetch_failed no content
+S0413	IRRELEVANT	epidemiology primary brain tumors review glioma risk factors
+S0414	IRRELEVANT	Meta-SAC entropy temperature metagradient Mujoco humanoid RL benchmarks generic
+S0415	IRRELEVANT	title-only Global Epidemiology Near Middle East medical volume
+S0416	IRRELEVANT	ML performance misestimation neuroimaging depression small sample studies
+S0417	RELEVANT	connectedness stock markets gold oil covid DCC-GARCH dynamic spillovers shocks
+S0418	RELEVANT	deterrent effect insider trading enforcement SEC abnormal profits exposure
+S0419	IRRELEVANT	elastin-like polypeptides therapeutic nanomedicines drug delivery review
+S0420	IRRELEVANT	Fusarium genus phylogeny Nectriaceae taxonomy orthologous genes nodes
+S0421	IRRELEVANT	SARS-CoV-2 mutations threat antibody therapies RBD deep learning variants
+S0422	RELEVANT	mutual fund performance governance portfolio managers boards track records benchmarks
+S0423	BORDERLINE	blank fetch_failed no content
+S0424	RELEVANT	investor rights algorithmic AI robo-advisors portfolios price discovery regulation
+S0425	IRRELEVANT	compact hashing bucketing hash tables key-value data structures
+S0426	RELEVANT	stock portfolio construction particle swarm optimization Taiwan index returns
+S0427	BORDERLINE	title-only Development of Executive Function psychology generic
+S0428	IRRELEVANT	sim-to-real agile locomotion quadruped robots deep RL gaits
+S0429	IRRELEVANT	equity-efficiency trade-off fallacy health system literature rethinking
+S0430	IRRELEVANT	title-only Table S2 AIC multivariate analysis species functional group ecology supplement
+S0431	BORDERLINE	perspective on sentiment analysis generic overview corporate stakes mention
+S0432	IRRELEVANT	embodied AI foundation models mobile service robots systematic review
+S0433	RELEVANT	forex trading technical analysis thesis candlesticks indicators trends Hungarian foreign exchange market
+S0434	IRRELEVANT	ACVIM forum veterinary research abstracts dogs lymphoma respiratory burst
+S0435	RELEVANT	day trading impact intraday market quality Taiwan effective spread depth
+S0436	IRRELEVANT	visual code annotations cyberphysical programming source editors
+S0437	IRRELEVANT	covid face mask waste marine environment polymer pollution threat
+S0438	IRRELEVANT	Service Broker activation SQL Server message queue chapter database software
+S0439	RELEVANT	cardinality constrained mean-variance portfolios penalty decomposition transaction costs
+S0440	RELEVANT	title-only Exness broker partner code join trading global broker referral
+S0441	IRRELEVANT	targeted capture massively parallel sequencing 12 human exomes Freeman-Sheldon
+S0442	RELEVANT	ESG scores scandal probability event stock returns firm optimization Financial Innovation
+S0443	IRRELEVANT	Mpl mutants megakaryocyte lineage cells thrombopoietin receptor transgenic mice
+S0444	BORDERLINE	evolutionary rotation switching incentive zero-sum games laboratory replicator dynamics
+S0445	IRRELEVANT	cancer cell lines tumour models genomic profiles ovarian Cancer Cell Line Encyclopedia
+S0446	IRRELEVANT	title-only MR analysis BMI leukocyte telomere length forest plot Mendelian randomization
+S0447	IRRELEVANT	TDP-43 misfolding pathology amyotrophic lateral sclerosis molecular mechanisms review
+S0448	IRRELEVANT	methotrexate pH-sensitive chitosan nanoparticles antitumor HeLa MCF-7 in vitro
+S0449	BORDERLINE	tail risk extreme temperature low-carbon electricity system VaR vine copula regional markets
+S0450	IRRELEVANT	Chloridium consolidation fungal sections species phylogeny classification hyphomycetes
+S0451	IRRELEVANT	low-carbon ammonia production agriculture fertilizer supply chain resilient sustainability
+S0452	BORDERLINE	blank fetch_failed no content
+S0453	IRRELEVANT	hepatocellular carcinoma clinical frontiers cirrhosis surveillance transplantation
+S0454	IRRELEVANT	learning by mistake middle grades students mistake literacy education framework
+S0455	RELEVANT	monetary policy leverage portfolio preferences household equity ownership stock market chapter
+S0456	IRRELEVANT	AutoML tools computational pathology CNN histology classification hyperparameters
+S0457	RELEVANT	OBOS overbought oversold extremes trading signals commodities positioning price framework
+S0458	BORDERLINE	title-only Figure 8 error box plot algorithms caption fragment
+S0459	IRRELEVANT	Stenotrophomonas maltophilia genome drug resistance determinants nosocomial pathogen
+S0460	IRRELEVANT	low-radioactivity moving sources detection adaptive filter MACD estimator nuclear security
+S0461	IRRELEVANT	mucus clearance innate defense mammalian airways surface liquid microanatomy
+S0462	IRRELEVANT	PAX3-FOXO1 myogenic super enhancers BET bromodomain rhabdomyosarcoma vulnerability
+S0463	RELEVANT	CAViaR conditional value at risk quantile regression market risk financial institutions
+S0464	IRRELEVANT	multifaceted regulation mitophagy endogenous metabolites mitochondria autophagy review
+S0465	BORDERLINE	blank fetch_failed no content
+S0466	RELEVANT	discount premium private M&A LBO financial strategic buyers valuation liquidity
+S0467	IRRELEVANT	title-only extreme value theory fibre bundles materials statistics book
+S0468	BORDERLINE	survey blockchain applications domains cryptocurrency healthcare advertising insurance energy broad
+S0469	RELEVANT	bi-directional knowledge transfer continual deep RL financial trading agents markets
+S0470	RELEVANT	collusion indicators GameStop short squeeze decision noise traders volume losses
+S0471	BORDERLINE	title-only Brownian meanders importance sampling diffusion extremes simulation theory
+S0472	RELEVANT	corporate risk prediction LightGBM XGBoost CatBoost hyperparameter tuning financial analytics
+S0473	BORDERLINE	conditional optimal stopping time-inconsistent Snell envelope bounded rationality theory abstract
+S0474	RELEVANT	foundations wash sales security sale-repurchase tax loss portfolio birthday problem
+S0475	IRRELEVANT	pneumococcal PsaA Annexin A2 airway epithelial colonization host receptor biology
+S0476	BORDERLINE	blank fetch_failed no content
+S0477	RELEVANT	title-clear Stocks Bonds and the Market financial management sentence abstract
+S0478	IRRELEVANT	title-only drone navigation urban visual odometry Monte Carlo planning AIAA
+S0479	IRRELEVANT	Legionella effector lipidation prenyltransferase membrane localization pathogen proteins
+S0480	IRRELEVANT	Suppressyn human retroviral envelope protein antiviral embryos placenta evolution
+S0481	IRRELEVANT	exhausted CD8 T cell subsets tumor control checkpoint blockade progenitor terminally
+S0482	IRRELEVANT	frailty prevalence community-dwelling elderly Spain associated factors geriatrics
+S0483	IRRELEVANT	title-only new technologies old universities higher education book oversold underused
+S0484	IRRELEVANT	stock exchange trading optimization SETO metaheuristic global optimization engineering benchmarks metaphor
+S0485	RELEVANT	optimal investment control jump fractional Brownian Wick-Ito HJB portfolio market memory
+S0486	IRRELEVANT	patient-derived xenograft models translational cancer research drug evaluation platform
+S0487	RELEVANT	Islamic capital market Indonesian halal industry sukuk SWOT market deepening
+S0488	RELEVANT	transaction cost-adjusted put-call parity currency options market efficiency model
+S0489	RELEVANT	ROC ROIC ROE measurement implications corporate finance valuation excess returns forecasts
+S0490	IRRELEVANT	title-only parking lot front Sparks Center campus photo caption
+S0491	IRRELEVANT	glypican-1 cancer exosomes early pancreatic cancer detection circulating vesicles
+S0492	BORDERLINE	title-only decision letter exact rapid linear clustering networks dynamic programming fragment
+S0493	IRRELEVANT	naturally occurring anti-cancer compounds Chinese herbal medicine review multidrug resistance
+S0494	BORDERLINE	quantum double-or-nothing game Kelly criterion spins bettor wagering quantum finance framing
+S0495	IRRELEVANT	geographic age variations mutational processes colorectal cancer genomes countries incidence
+S0496	BORDERLINE	blank fetch_failed no content
+S0497	RELEVANT	investors trading return patterns earnings announcements Thailand individual institutional foreign drift
+S0498	IRRELEVANT	TLR7/8 agonist nanoparticles tumour-associated macrophages polarization immunotherapy mice
+S0499	BORDERLINE	blank fetch_failed no content
+S0500	IRRELEVANT	survey deep reinforcement learning audio applications speech music signals
+S0501	RELEVANT	learnheuristic constrained multi-objective portfolio optimisation transaction holding costs NSGA
+S0502	IRRELEVANT	blood biomarkers non-invasive diagnosis endometriosis Cochrane diagnostic accuracy
+S0503	RELEVANT	statistical arbitrage options markets graph learning synthetic long positions Black-Scholes neutral
+S0504	RELEVANT	asset liquidity stock liquidity international valuation uncertainty IFRS accounting environment
+S0505	IRRELEVANT	lean burn engine dynamometer mapping emissions intake manifold SAE paper
+S0506	RELEVANT	parameter estimation binned Hawkes processes financial stock markets EM point process
+S0507	RELEVANT	high-conviction active management information ratio concentrated funds fundamental analysis
+S0508	RELEVANT	multi-factor stock trading DQN BiGRU ProbSparse attention sentiment valuation factors
+S0509	IRRELEVANT	large-scale battlefield simulation combat electronic warfare target identification report
+S0510	IRRELEVANT	letter John Eger Jackie Agan 1998 seminar invitation archival correspondence
+S0511	RELEVANT	transaction costs portfolio optimization online gradient descent momentum adversarial wealth regret
+S0512	RELEVANT	title-clear quantitative easing Euro area exposition journal stub abstract absent
+S0513	RELEVANT	fat tails private equity fund returns smooth double Pareto venture capital valuation multiples
+S0514	RELEVANT	cryptocurrency to cryptofinance FTX disintermediation US state platform exchanges fees
+S0515	IRRELEVANT	quantum blockchain metaverse multiparty space sharing authentication login access control MSSA
+S0516	IRRELEVANT	FCTC article 5.3 tobacco industry interference India qualitative public health study
+S0517	IRRELEVANT	HERC ubiquitin ligases emerging roles cancer mechanisms review substrates
+S0518	BORDERLINE	accessible crypto wallet blind users MetaMask usability iterative redesign HCI study
+S0519	RELEVANT	investor case study Rathbone Greenbank ethical sustainable discretionary portfolios AUM
+S0520	IRRELEVANT	covid impact health behavior stress financial food security Canadian families survey
+S0521	IRRELEVANT	ensemble deep learning self-attention predicting immunotherapeutic responses cancers ELISE
+S0522	RELEVANT	corporate hedging speculation derivatives nonfinancial firms risk exposure governance financial crisis
+S0523	IRRELEVANT	heart period variability network visualization autonomic drive Holter transplant recipients
+S0524	RELEVANT	pooling liquidity pools AMMs Global Market Maker arbitrage slippage sandwich impermanent loss
+S0525	BORDERLINE	specification mining smart contracts trace slicing predicate abstraction SMCON tool
+S0526	RELEVANT	HFT market fragmentation liquidity MiFID European equities LSE MTFs millisecond quotes dataset
+S0527	IRRELEVANT	title-only trust region globalization nonconvex multiobjective optimization generic mathematics
+S0528	IRRELEVANT	DHODH-mediated ferroptosis defence cancer vulnerability GPX4 lipid peroxidation
+S0529	RELEVANT	title-clear Bitcoin traditional assets portfolio diversifier comparative analysis AI declaration stub
+S0530	IRRELEVANT	circulating tumor cells prognostic significance metastatic colorectal cancer patients
+S0531	RELEVANT	Budapest stock exchange Brexit investors wavelet coherence UK German Hungarian markets contagion
+S0532	IRRELEVANT	past present future non-viral CAR T cells manufacturing gene transfer immunotherapy
+S0533	IRRELEVANT	Alzheimer's Association guideline diagnostic evaluation DETeCD-ADRD primary care recommendations
+S0534	RELEVANT	martingale inequalities optimal martingale transport robust superhedging financial mathematics
+S0535	IRRELEVANT	title-only Informer multivariate forecasting water quality River Ganges
+S0536	IRRELEVANT	chromosome 9p21 variant predicts mortality coronary bypass graft surgery CABG EuroSCORE
+S0537	RELEVANT	cold wallet security native multi-signature centralized cryptocurrency exchanges private keys protocol
+S0538	IRRELEVANT	Rapid Ebola diagnosis RT-PCR outbreak Uganda viral load patient outcome predictor
+S0539	IRRELEVANT	Khintchine theorem moving target Szusz inhomogeneous Diophantine approximation number theory
+S0540	RELEVANT	Basel controversy banks credit risk transfer economic capital ISDA capital adequacy proposals
+S0541	IRRELEVANT	SONAR spatial transcriptomics cell-type deconvolution Poisson-Gamma spatially weighted
+S0542	IRRELEVANT	Mycobacterium tuberculosis shikimate pathway enzymes anti-tuberculosis drug design targets
+S0543	IRRELEVANT	structured total least squares consistency multivariate errors-in-variables estimator Toeplitz Hankel
+S0544	RELEVANT	portfolio optimization forecasting covariances risk model stock returns tracking error volatility
+S0545	RELEVANT	convergence optimal expected utility binomial models Black-Scholes-Merton utility maximization Mathematical Finance
+S0546	RELEVANT	retirement withdrawal rules pre-registered stocks bonds bills bootstrap safe rate guardrails spending
+S0547	IRRELEVANT	title-only post-modeling analysis top-down model data-driven reservoir modeling petroleum
+S0548	RELEVANT	convertible financing variants bonds equity debt dilution issuer chapter
+S0549	IRRELEVANT	single-cell RNA-seq Bioconductor workflow normalization clustering marker genes step-by-step
+S0550	IRRELEVANT	experimental scotomata visual evoked potentials pattern onset reversal offset checkerboard subjects
+S0551	RELEVANT	double power law Japanese financial market Nikkei persistence Ising spins traders FTSE
+S0552	IRRELEVANT	title-only whole-brain multi-pool CEST imaging 3T MRI framework rapid repeatable
+S0553	BORDERLINE	AutoML next-gen AI architectures chapter healthcare finance applications mentioned generic survey
+S0554	IRRELEVANT	PSMA-targeting TGFbeta-insensitive armored CAR T prostate cancer phase 1 trial cytokine
+S0555	RELEVANT	liquidity premium investment horizons Kyle price impact lambda order flow CRSP returns Fama-MacBeth
+S0556	IRRELEVANT	biocultural origins dispersal domestic chickens archaeological sites osteometric countries
+S0557	IRRELEVANT	anomalous magnetic moment equation of state magnetized dense fermion Landau levels physics
+S0558	IRRELEVANT	title-only data deduplication approaches computing storage generic
+S0559	IRRELEVANT	SITC consensus definitions resistance checkpoint inhibitors targeted combinations cancer therapies
+S0560	IRRELEVANT	innovative health financing refugees humanitarian funding displaced persons UNHCR health systems
+S0561	IRRELEVANT	demystifying instruction mixing fine-tuning LLMs datasets types performance applications
+S0562	IRRELEVANT	fear anxiety covid negative dispositions risk uncertainty vulnerability survey psychology GRA IU
+S0563	BORDERLINE	perceived seller reservation prices buyers bargaining flexible-price market field experiment
+S0564	IRRELEVANT	phytoremediation arsenic contaminated mined soils fern species mycorrhizal fungi uptake
+S0565	RELEVANT	role taxes rise ETFs in-kind redemption heartbeat trades capital gains authorized participants efficiency
+S0566	RELEVANT	blockchain books digital asset transaction reconciliation financial reporting accounting ledger audit trail framework
+S0567	RELEVANT	liquidity needs vulnerability financial underdevelopment volatility sectors industries crises Raddatz
+S0568	IRRELEVANT	specifying reward functions RL without environment sampling EARS LLM preferences pandemic insulin driving
+S0569	IRRELEVANT	data-driven coordination distributed energy resources active power distribution grid controller injections
+S0570	RELEVANT	cross-efficiency portfolio selection DEA mean-variance-skewness-kurtosis investor wealth thesis French
+S0571	RELEVANT	dual size market fragmentation quality tick-size reduction two-exchange NSE liquidity stocks
+S0572	IRRELEVANT	title-only crystal structure adenine-sulfotransferase Bos taurus Protein Data Bank entry
+S0573	BORDERLINE	blank fetch_failed no content
+S0574	IRRELEVANT	hardware defenses speculative execution attacks processors SoK computer architecture security
+S0575	BORDERLINE	economics battery swapping electric vehicles simulation stations economies scale marginal utility
+S0576	IRRELEVANT	metformin macrophage microparticles boost anti-PD-1 therapy TAM repolarization tumor
+S0577	RELEVANT	high-frequency causality VIX index derivatives February 2018 intraday futures implied volatility feedback
+S0578	RELEVANT	optimal liquidation closing auctions limit order book DQN TD3 SAC shortfall Avellaneda-Stoikov TWAP
+S0579	RELEVANT	buzzwords Twitter sentiment global financial aggregate stock market momentum strategies expert users
+S0580	RELEVANT	mean-variance efficient portfolios US Japan Markowitz Ziemba backtesting multi-factor 2000-2022
+S0581	IRRELEVANT	submitting jobs on grid Globus Toolkit GARUDA distributed computing user introduction
+S0582	IRRELEVANT	SQUID-like behavior fiber laser epsilon-near-zero intra-cavity photonics nanolayers
+S0583	IRRELEVANT	norovirus gastroenteritis long-term care facilities Japan incidence treatments resource use survey
+S0584	RELEVANT	statistical trading strategies back-testing informed noise traders EMH statistical arbitrage anomalies
+S0585	IRRELEVANT	supervised risk predictor breast cancer intrinsic subtypes prognosis chemotherapy benefit genes
+S0586	RELEVANT	symmetric downside-risk Sharpe ratio evaluation great investors speculators Buffett skewed returns
+S0587	RELEVANT	choice callable noncallable bonds offer spreads industry agency shelf prospectus issue
+S0588	IRRELEVANT	fecal microbiota early-stage colorectal cancer detection metagenomic screening FOBT sensitivity
+S0589	IRRELEVANT	neoantigen vaccine emerging tumor immunotherapy MHC affinity exome trials
+S0590	RELEVANT	DEA benchmark mutual fund performance India efficiency frontier risk cost return information ratio
+S0591	IRRELEVANT	PRMT5 methylome splicing regulation acute myeloid leukemia survival inhibitors proteomics
+S0592	IRRELEVANT	Proto-Quipper quantum programming reversing control circuits semantics dagger category
+S0593	IRRELEVANT	information diffusion social networks two phases seed selection budget splitting scheduling cascade
+S0594	RELEVANT	flash crash impact high-frequency trading stability financial market liquidity price discovery volatility regulation
+S0595	BORDERLINE	blockchain smart contracts survey applications challenges trends taxonomy crypto-economy technical usage
+S0596	IRRELEVANT	contract-based specification embedded control systems assume-guarantee timed hybrid automata thesis
+S0597	IRRELEVANT	PARROT benchmark LLMs cross-system SQL translation dialects MySQL ClickHouse query pairs
+S0598	BORDERLINE	diffeomorphic temporal alignment nets time-series joint alignment averaging unsupervised generic method
+S0599	IRRELEVANT	beam search heuristics single machine scheduling earliness tardiness costs manufacturing dispatching rules
+S0600	IRRELEVANT	binding free energies ligand extraction steered MD umbrella sampling dissipation molecular simulation
+S0601	IRRELEVANT	systematic review ML predicting stroke outcomes structured clinical data mortality functional
+S0602	RELEVANT	transmission market orders communication line relativistic delay trading servers hubs queue theory signal velocity
+S0603	IRRELEVANT	hybrid cell assignment sizing SRAM arrays power area delay product 32nm VLSI memory
+S0604	RELEVANT	title-only futures valuation hedging Intermediate Futures and Options textbook chapter
+S0605	IRRELEVANT	empirical first-passage times uncertainty small-sample Markov process kinetic inference bounds
+S0606	IRRELEVANT	eribulin mesilate suppresses breast cancer metastasis EMT MET phenotype triple negative cells
+S0607	RELEVANT	hybrid ARIMA LSTM XGBoost financial time series Microsoft stock price forecasting MSE R2
+S0608	RELEVANT	bullish reversal candlestick patterns profitability Nifty IT Hammer Harami Engulfing Morning Star success rates
+S0609	RELEVANT	returns-based characteristics-based investment style analysis combined mutual funds performance BFI CBS
+S0610	RELEVANT	stock price behaviour ex-dividend date Malaysia tax imputation clientele arbitrage marginal bracket
+S0611	RELEVANT	canary swaptions HJM one-factor semi-explicit Bermudan options valuation sensitivity European formula
+S0612	RELEVANT	ensemble neural networks forecast Apple share price direction intraday timeframes technical indicators trading signals
+S0613	IRRELEVANT	longitudinal variable selection cross-validation many covariates medical mixed models MCMC Statistics in Medicine
+S0614	BORDERLINE	blank fetch_failed no content
+S0615	IRRELEVANT	soil microbial communities nitrogen gradients metagenomic phylogenetic fertilization experiments ecosystems
+S0616	RELEVANT	option-based portfolio insurance rolling window reinforcement learning downside protection derived optimal strategy
+S0617	RELEVANT	Hidformer transformer predictive stock trading reinforcement learning Sharpe Calmar automated systems
+S0618	IRRELEVANT	broad sarbecovirus neutralization human monoclonal antibody S2X259 ACE2 spike variants
+S0619	IRRELEVANT	predictive simulation regression neural networks negate latency networked virtual reality games extrapolation
+S0620	RELEVANT	Indonesian legal protection investors losses breach default forex trading broker agreement investment
+S0621	IRRELEVANT	DeepRaccess RNA accessibility prediction deep learning prokaryotes translation efficiency speed-up
+S0622	IRRELEVANT	NADPH oxidases overview structure innate immunity pathologies reactive oxygen species NOX diseases
+S0623	IRRELEVANT	consensus guidelines optimal polymyxins antibiotics colistin dosing gram-negative salvage therapy
+S0624	IRRELEVANT	Turing morphogenesis patterns commentary reaction diffusion zebra stripes sand ripples biology geology
+S0625	IRRELEVANT	nomograms predicting cervical central lymph node metastases papillary thyroid carcinoma surgical patients
+S0626	IRRELEVANT	title-only environmental impacts virgin aggregates life cycle assessments construction literature review
+S0627	RELEVANT	title-only Learning by Lending Securities securities lending finance topic clear
+S0628	IRRELEVANT	semi-random construction small covering arrays combinatorics symbols bounds probabilistic linear algebraic
+S0629	IRRELEVANT	transit payment system transaction data opening Clipper smart-card fare privacy anonymizing MTC California
+S0630	IRRELEVANT	SARS-CoV-2 lineage B.1.1.7 invasion dynamics mobility genomes PCR interventions growth rates
+S0631	IRRELEVANT	diffusion-weighted MRI cancer biomarker consensus DW-MRI ADC clinical trials phantoms NCI
+S0632	IRRELEVANT	Bifidobacterium carbohydrate metabolism intestinal barrier maturation preterm infants breastmilk metagenomics
+S0633	BORDERLINE	blank fetch_failed no content
+S0634	IRRELEVANT	personalized cancer vaccine design AI technologies epitope mRNA neoantigens immunotherapy review
+S0635	IRRELEVANT	p75NTR ligand normalizes signalling Huntington disease phenotypes R6/2 BACHD mice LM11A-31
+S0636	BORDERLINE	Portuguese doctoral thesis public-private partnerships accountability contractual collaborative models governance
+S0637	BORDERLINE	optimal insurance adverse selection monopolist insurer principal-agent Stiglitz premium menus theory
+S0638	RELEVANT	stock market prediction PCA random forest Twitter sentiment OHLC GameStop retail investors volatility short-term
+S0639	IRRELEVANT	low-energy kaons ProtoDUNE-SP DUNE detector proton decay liquid argon test beam selection
+S0640	IRRELEVANT	model-informed COVID-19 exit strategy Korea variant projections infections vaccination distancing scenarios
+S0641	IRRELEVANT	UALCAN update integrated cancer data analysis platform TCGA transcriptome proteomics survival portal
+S0642	IRRELEVANT	host control persistent Epstein-Barr virus infection HLA genome-wide associations viral load UK Biobank
+S0643	RELEVANT	temporal graph neural networks LLM explainability stock prediction S&P100 NASDAQ-100 accuracies financial reports
+S0644	IRRELEVANT	SnapperGPS wildlife location tracking snapshot GNSS open hardware receiver animal research cost
+S0645	IRRELEVANT	long-lived plasma cells timestamping isotype tissue-specific longevity antibody memory niches
+S0646	IRRELEVANT	condensatopathies mechanistic framework disease liquid-liquid phase separation theranostic TDP-43 leukemia
+S0647	IRRELEVANT	book review Book Itch Harlem bookstore children's bibliographic entry ISBN
+S0648	IRRELEVANT	performance data mining techniques multiple regression vs factor analysis generic SPSS datasets MSE comparison
+S0649	BORDERLINE	blank fetch_failed no content
+S0650	BORDERLINE	farmland assetization imaginaries data digital technologies financialized capitalism brokers investors sociology agriculture
+S0651	IRRELEVANT	survAH survival data analysis average hazard R package two-sample comparisons censoring
+S0652	RELEVANT	cross-dynamics volatility term structures FX options euro yen pound implied volatilities common factors trading volume
+S0653	RELEVANT	financial response COVID-19 pandemic Federal Reserve Treasury Congress CARES Paycheck Protection lending facilities
+S0654	IRRELEVANT	GRAS gene family rye genome-wide identification phylogeny expression transcription factors
+S0655	RELEVANT	stock returns illiquidity feedback trading European markets crises panel regression lagged illiquidity priced risk
+S0656	IRRELEVANT	carbon monoxide meat fish packaging shelf-life modified atmosphere food safety review
+S0657	BORDERLINE	blank fetch_failed no content
+S0658	RELEVANT	AlphaForge mine dynamically combine formulaic alpha factors generative predictive neural network quantitative investment reinforcement learning
+S0659	IRRELEVANT	multi-objective Bayesian optimization hyperparameter tuning wavefront-sensorless adaptive optics laser astronomical imaging
+S0660	IRRELEVANT	low-dose metformin targets lysosomal AMPK pathway PEN2 v-ATPase antidiabetic molecular target
+S0661	RELEVANT	mutual fund performance flows COVID crisis active equity underperform passive sustainability star ratings outflows
+S0662	RELEVANT	interest rate swap volatility GARCH forward swap swaption SRVIX regime-switching log-likelihood backtesting
+S0663	RELEVANT	COVID fear pandemic short-term IPO performance initial returns 2020 sensitivity new firms
+S0664	RELEVANT	COVID public opinion systemic risks China financial industries event study banking securities insurance returns
+S0665	IRRELEVANT	mid-market big data governance strategies data scientists case study interviews business centricity
+S0666	RELEVANT	information-driven volatility asset pricing stochastic volatility expected returns FOMC jump days evidence
+S0667	BORDERLINE	egalitarian just digital currency networks cryptocurrency 1:1 exchange distributive justice mathematical conditions
+S0668	IRRELEVANT	removal noise remote sensing image filters MSE PSNR salt pepper speckle Saturn image
+S0669	RELEVANT	title fragment bank credit default swap rates backed up figure CDS finance clear
+S0670	IRRELEVANT	osteosarcoma current treatment collaborative chemotherapy MAP survival children adolescents bone tumor
+S0671	IRRELEVANT	proximal point dual Newton group graphical lasso graphical models conditional independence algorithm
+S0672	IRRELEVANT	CUL4B promotes hepatocellular carcinoma progression oxaliplatin resistance FUS degradation KRAS
+S0673	RELEVANT	title-only correction dynamic frequency connectedness sustainable markets quantile TVP-VAR wavelet finance
+S0674	IRRELEVANT	adaptive tracking control manipulators position measurements robot dynamics boundedness controller
+S0675	BORDERLINE	blank fetch_failed no content
+S0676	RELEVANT	causes seasonality momentum profits quarter-ending months institutional trading window dressing tax-loss selling December losers winners
+S0677	RELEVANT	cost equity network operators regulators CAPM size factor energy deregulation systematic risk empirical practice
+S0678	RELEVANT	critical analysis arbitrage pricing theory Ross classic financial arbitrage carry trade definition assumptions Polish
+S0679	IRRELEVANT	title-only directed dynamic symbolic execution programs confirm errors software testing venue Programming
+S0680	IRRELEVANT	workshop abstracts ataxia-telangiectasia post-mortem cerebellum Purkinje cells neurodegeneration APC antibody
+S0681	IRRELEVANT	ferroptosis mechanisms biology disease iron-dependent lipid peroxidation cancer organ injuries review
+S0682	IRRELEVANT	Kongo near-death experiences cross-cultural patterns shamanism spiritual beings afterlife realms
+S0683	IRRELEVANT	cardiac autonomic neuropathy diabetes mellitus hyperglycaemia heart rate variability Toronto consensus
+S0684	RELEVANT	dynamic portfolio rebalancing transaction costs market impact turnover multi-period optimization expected returns risk
+S0685	RELEVANT	preferences revealed normative passive choice complexity savings investment outcomes revealed preference identification
+S0686	IRRELEVANT	shared-bus shared-memory switch router architectures packet forwarding line cards networking hardware chapter
+S0687	RELEVANT	title-only profitability investment good proxies risk factors Fama French five-factor model analysis
+S0688	IRRELEVANT	molecular biomarkers salivary diagnostic materials point-of-care saliva oral cancer proteomic testing
+S0689	RELEVANT	arbitrage discounting formulae equilibrium asset cash flow matrix no arbitrage portfolios payoffs lecture
+S0690	RELEVANT	ratio analysis measure company financial performance liquidity profitability ROI ROE solvency activity ratios Makassar
+S0691	RELEVANT	Measuring forecasting accuracy exchange rate hedge payables receivables decisions Beecham Laker failures monitoring forecasts
+S0692	RELEVANT	market returns fair value q ratio mean reverting corporate net worth equity valuation stationarity returns cheap overpriced
+S0693	RELEVANT	Nepal Stock Exchange volatility dynamics forecasting GARCH EGARCH NEPSE daily returns half-life news impact curve
+S0694	RELEVANT	deep reinforcement learning portfolio allocation Markowitz Sharpe variance quadratic optimization thesis French thesis
+S0695	RELEVANT	Japanese stock market COVID ownership Bank Japan ETF foreign business groups ESG abnormal returns China US exposure
+S0696	RELEVANT	deep learning predict cryptocurrency fluctuation prices LSTM Ethereum XRP MSE RMSE investment awareness
+S0697	RELEVANT	revisiting Markowitz stochastic dominance international markets S&P500 FTSE DAX Nikkei MSD efficiency optimal portfolios Sharpe
+S0698	BORDERLINE	Petrobras-China relations trade investments infrastructure loans pre-sal oil exports financing international relations framing
+S0699	RELEVANT	optimal investment transaction costs without semimartingales incomplete information no-arbitrage utility hedging contingent claims
+S0700	IRRELEVANT	PCA-based lung motion model respiration radiotherapy tumor center entire lung modeling clinical data
+S0701	RELEVANT	multi-agent market simulation deep reinforcement learning high-frequency historical order streams nanosecond limit order book agents latency
+S0702	IRRELEVANT	channel estimation intelligent reflecting surface backscatter communication CSI beamforming MSE optimization
+S0703	IRRELEVANT	title-only Ensembles of Surrogate Models Springer Tracts Mechanical Engineering generic modeling
+S0704	RELEVANT	volatility style rotation value growth international stock returns country premium CAPM GARCH trading strategy
+S0705	BORDERLINE	finance-based scheduling multiple projects multimode construction cash flow financing costs NSGA-II
+S0706	IRRELEVANT	title-only sponsorship cultural continuity Japan company training program Brill anthropology
+S0707	RELEVANT	title-only investor-led action climate business sustainability Climate Change Litigation venue
+S0708	IRRELEVANT	COVID hospitalized Italian cohort fatality predictors mortality age cancer obesity smoking PaO2
+S0709	RELEVANT	identification higher-order moments restrictions monetary policy shocks sovereign bond spreads euro area flight quality
+S0710	IRRELEVANT	anisotropic graphene framework polymer composites thermal conductivity junction resistance energy management
+S0711	IRRELEVANT	Shiga toxin hemolytic uremic syndrome narrative review E coli endothelial cell death Germany outbreak
+S0712	IRRELEVANT	strong Pedersen rigidity coactions compact groups dual actions outer conjugacy category equivalence algebra
+S0713	IRRELEVANT	nasal carriage Staphylococcus aureus epidemiology MRSA persistent intermittent carriers infection risk
+S0714	IRRELEVANT	microbial pathogens movies viruses bacteria entertainment films public perception review zombie AIDS TB
+S0715	IRRELEVANT	plant growth-promoting rhizobacteria sustainable agriculture phytohormones nitrogen fixation stress tolerance
+S0716	BORDERLINE	impulse buying algorithms systematic review psychological triggers buyer remorse e-commerce marketing scarcity urgency
+S0717	RELEVANT	dollar-weighted return aggregate corporate sector distribution 43 countries currency parity capital flows MPK equalized
+S0718	BORDERLINE	Taylor series recursive neural networks time series prediction finance mentioned generic ResNet datasets accuracy
+S0719	BORDERLINE	quantum double-or-nothing game Kelly criterion spins bettor wagering quantum finance portfolio growth duplicate S0494
+S0720	BORDERLINE	betting forex trading fantasy gaming sponsorships gamblification English football Premier League public health marketing
+S0721	RELEVANT	sector rotation factor model fundamental analysis momentum short-term reversion PE PB EV-EBITDA dividend yield predictive framework
+S0722	IRRELEVANT	competitiveness divergence euro area Kaldorian cumulative causation exports productivity wages macro trade mechanism
+S0723	IRRELEVANT	tendon regeneration musculoskeletal repair mesenchymal stem cells differentiation tissue microenvironment therapy review
+S0724	RELEVANT	hyperparameters optimization neural networks bond trading classification genetic random manual search generalization unseen data
+S0725	RELEVANT	BCBS Basel regulations compliance banks Sri Lanka supervision standards Bretton Woods collapse banking markets history
+S0726	IRRELEVANT	phylogenetic models natural selection molecular data thesis influenza avian human adaptation amino acid frequencies
+S0727	IRRELEVANT	dynamic risk profiling serial tumor biomarkers CIRI personalized outcome prediction lymphoma leukemia clinical
+S0728	RELEVANT	post-rejection follow-up sampling rejected decisions algorithmic DEX trading tokens price liquidity oracle tracker methodology
+S0729	IRRELEVANT	microbiota triggers STING type I IFN monocyte reprogramming tumor microenvironment checkpoint blockade melanoma
+S0730	IRRELEVANT	absolute quantification proteins phosphoproteins cell lysates tandem MS AQUA internal standard peptides yeast cell cycle
+S0731	RELEVANT	Islamic hedging concept implementation financial system shariah contracts price currency risk fatwa DSN-MUI provisions
+S0732	RELEVANT	blockchain disruptive power insurance market innovative opportunities premiums intermediaries maritime risk pooling use case
+S0733	RELEVANT	low-fee paradox fee-tier competition winner-take-most Uniswap v3 WETH USDC volume liquidity LVR price discovery Ethereum Binance
+S0734	IRRELEVANT	simultaneous EMG functional MRI hyperkinetic movements brain activity myoclonic tremor patients cerebellar activation
+S0735	RELEVANT	law invariant risk measures Fatou property convex coherent Kusuoka Delbaen dual characterization note
+S0736	RELEVANT	higher moments matter cross-sectional volatility skewness kurtosis predictability equity premium size value returns PCA
+S0737	RELEVANT	cryptocurrency as money trading strategy medium exchange unit account store value speculative cointegration pairs no shorting liquidity volatility
+S0738	IRRELEVANT	SNR enhancement weak signals VMD NLMS denoising ultrasonic Doppler mechanical vibration non-stationary signals
+S0739	RELEVANT	option-implied risk measures cross-sectional variation stock returns Greek doctoral thesis implied volatility risk-neutral skewness predictors
+S0740	RELEVANT	valuation endowment-insurance equity-linked contracts stocks exotic dynamics fair martingale price insurer demise maturity support level
+S0741	IRRELEVANT	ovarian cancer detection spectral fingerprinting quantum-defect carbon nanotubes serum machine learning CA125 screening
+S0742	IRRELEVANT	depth profiling surface characterization AES XPS ISS SIMS outermost atomic layers sputtering surface science
+S0743	IRRELEVANT	dopamine D2 receptors dopaminergic neurons reversal learning mice cocaine locomotor impulse control striatal
+S0744	IRRELEVANT	macrophage membrane nanocarriers RVG29 TPP brain neuronal mitochondria Alzheimer mice drug delivery BBB antioxidants
+S0745	IRRELEVANT	Monte Carlo simulation photon transport sampling techniques Boltzmann equation variance reduction chapter
+S0746	RELEVANT	what drives trend-following profits equity indexes stocks buy sell signals trading costs price declines benchmark evaluation period
+S0747	RELEVANT	liquidity shortages capital ratios banks react thesis contagion bank runs lender last resort 2008 crisis stability
+S0748	IRRELEVANT	large-scale continuous EDA random matrix theory estimation distribution algorithms evolutionary optimization high dimensions
+S0749	IRRELEVANT	title-only survey deep representation learning speech emotion recognition IEEE Affective Computing
+S0750	BORDERLINE	blank fetch_failed no content
+S0751	RELEVANT	tax-aware portfolio construction convex optimization Markowitz tax liability lots wash sales trade list mixed-integer relaxation
+S0752	IRRELEVANT	COVID-19 molecular mechanisms therapeutic strategies evidence review SARS-CoV-2 brain heart intestine vaccine phototherapy
+S0753	BORDERLINE	Russia invasion Ukraine humanitarian economic financial impact sanctions exports refugees wiiw assessment geopolitics
+S0754	BORDERLINE	why countries adopt gold standard Japan 1897 political economy interest rates exports transactions costs history
+S0755	IRRELEVANT	cell-programmed nutrient partitioning tumour microenvironment glucose glutamine PET myeloid T cells mTORC1 Warburg
+S0756	RELEVANT	overconfidence implications intraday trading US data return autocorrelation volume volatility Granger news signals self-attribution
+S0757	IRRELEVANT	divergent clonal evolution castration-resistant neuroendocrine prostate cancer exome methylation AR-directed therapy resistance
+S0758	IRRELEVANT	tumor microenvironment hierarchy cell-cell interactions fibroblasts CAF TAM circuits breast cancer scRNA-seq RARRES2
+S0759	IRRELEVANT	reversible methylation m6Am 5 prime cap mRNA stability FTO demethylation DCP2 decapping transcripts
+S0760	IRRELEVANT	nonfinancial performance measures absorptive capacity organizational learning innovation performance manufacturing survey SEM-PLS
+S0761	IRRELEVANT	GGADN guided generative adversarial dehazing network image restoration haze generator guided module
+S0762	BORDERLINE	blank fetch_failed no content
+S0763	BORDERLINE	unified frequency domain cross-validatory HAC standard error estimation Parzen kernel Newey-West Andrews-Monahan spectral estimators econometrics method
+S0764	IRRELEVANT	baseline LDH performance status age algorithm solid tumor response anti-PD-1 PD-L1 checkpoint antibodies biomarkers
+S0765	RELEVANT	interest rate swap compounding formulae geometric arithmetic ISDA floating spread short paper
+S0766	IRRELEVANT	pan-KRAS inhibitor disables oncogenic signalling tumour growth G12C covalent mutants nucleotide exchange
+S0767	IRRELEVANT	title-only ATM ATR dependent checkpoint inactivates spindle assembly CEP63 cell biology
+S0768	RELEVANT	emerging growth companies JOBS Act Title I IPO equity securities EGC scaled disclosure SEC guidance
+S0769	IRRELEVANT	mitochondrial trifunctional protein deficiency family HADHA mutations fatty acid oxidation Chinese patients pedigree
+S0770	RELEVANT	economic role jumps EUR/USD USD/JPY exchange rates SVCJ stochastic volatility correlated jumps MCMC political events currency
+S0771	IRRELEVANT	title-only managing event-driven customer relationships telecommunications database marketing CRM
+S0772	IRRELEVANT	convergence AI ML precision oncology multiomic pathology radiomics digital twins clinical trials challenges
+S0773	RELEVANT	spreads depths quote clustering NYSE Nasdaq 1997 SEC order-handling tick size even-eighth sixteenth liquidity execution costs
+S0774	RELEVANT	lead-lag relationship Indian stock market COVID Sensex Nifty Granger causality lockdown unlock EMH inefficient
+S0775	IRRELEVANT	waterfall plots cancer treatment response incomplete follow-up Kaplan-Meier survival adjustment oncology trials
+S0776	BORDERLINE	nucleus accumbens activity variability age-related suboptimal financial risk taking aging investors neuroimaging dynamic investment task
+S0777	IRRELEVANT	taxonomic novelty genomic features hot spring cyanobacteria metagenomes high temperature evolution GC content
+S0778	IRRELEVANT	CoSTAR block stacking dataset robot grasping workspace constraints neural networks order fulfillment frames
+S0779	RELEVANT	illiquidity premium international evidence 45 countries stock markets Fama-MacBeth illiquid-minus-liquid global commonality integrated
+S0780	IRRELEVANT	self-supervised Laplace approximation Bayesian uncertainty posterior predictive semi-supervised self-training method
+S0781	RELEVANT	tractable framework option pricing dynamic market maker inventory wealth capital variance risk premium stochastic volatility crisis estimate
+S0782	IRRELEVANT	surface proteins gram-positive bacteria targeting cell wall envelope LPXTG sorting peptidoglycan MMBR review
+S0783	IRRELEVANT	robust partial correlation screening ultrahigh dimensional sure independence heteroscedasticity outliers heavy-tailed confounding
+S0784	RELEVANT	title-only crypto based P2P lending batch liquidation DeFi protocol topic clear
+S0785	IRRELEVANT	genomic phenotypic Clostridioides difficile RT027 China isolates toxin sporulation resistance transcriptomics virulence
+S0786	RELEVANT	alternative data credit scoring thin no-file consumers payment histories risk evaluation workshop Federal Reserve Philadelphia CFSI
+S0787	IRRELEVANT	landscape cancer genes mutational processes breast cancer driver passenger mutations signatures genomes tumours
+S0788	IRRELEVANT	inherited de novo genetic risk autism shared networks whole-genome families structural variants zebrafish sleep social
+S0789	RELEVANT	speculative activity returns volatility Chinese major agricultural commodity futures GARCH hedging ratio speculation destabilizes
+S0790	IRRELEVANT	clonal evolution chemotherapy-resistant urothelial carcinoma exome sequencing branching APOBEC L1CAM heterogeneity
+S0791	IRRELEVANT	causal model ion interference ratio compression multiplex proteomics isobaric labeling MS2 reporter ions regression correction
+S0792	IRRELEVANT	genome analyses 200000 individuals 58 loci chronic inflammation CRP GWAS Mendelian randomization pathways disorders
+S0793	RELEVANT	title stub Sharpe ratio encyclopedia entry title-clear finance concept
+S0794	IRRELEVANT	passenger volume long-term memory urban-rural integration bivariate ARFIMA highway prediction Wuhan statistics
+S0795	RELEVANT	practical applications fact fiction momentum investing Journal Portfolio Management misconceptions short side small-cap costs premium persists
+S0796	RELEVANT	existence theorems optimal fractional trading Ralph Vince position sizing unique solution leverage space drawdown constraint
+S0797	IRRELEVANT	relativistic space-time positioning principles strategies null Gaussian coordinates pulsars satellites ESA ESTEC
+S0798	IRRELEVANT	doubly fair parity games two-player fairness constraints omega-regular winning conditions graph algorithms theory
+S0799	IRRELEVANT	host-based ribavirin resistance hepatitis C replication treatment response ENT1 uptake Huh7.5 hepatoma cells
+S0800	BORDERLINE	title-only Accounting in Public Megaphone Bureaucracy venue accounting topic ambiguous public sector
+S0801	RELEVANT	technological innovation information environment moderating market response disclosure reforms China STIB listed firms U-shaped transparency
+S0802	RELEVANT	intrinsic bounds risk premium Markovian pricing kernels mathematical finance options market prices excess return differential equation bounds
+S0803	RELEVANT	pricing hedging liquidity provision constant function market making Uniswap Balancer bonding curve impermanent loss delta Carr-Madan
+S0804	IRRELEVANT	COVID pandemic road freight transportation Colombian case study tonnage predicted time series economic growth planners
+S0805	IRRELEVANT	sporangiospore size dimorphism virulence Mucor circinelloides fungus macrophages mating types wax moth hosts
+S0806	RELEVANT	G10 vs EM currency pairs illiquidity interest rates options hedge FX long-dated straddles forwards cost comparison
+S0807	RELEVANT	investor flows fund restrictions hedge fund industry flow-performance inflow outflow restrictions concave smart money predict performance
+S0808	IRRELEVANT	AMPK-dependent phosphorylation transcriptional activation TFEB TFE3 autophagy lysosomal MTORC1 starvation tumor FLCN
+S0809	IRRELEVANT	SARS-CoV-2 Omicron BA.1 BA.2 clinical outcomes Southern California hospitalizations ICU ventilation death hazard ratios Delta
+S0810	RELEVANT	real effects tick-size adjustments 2016 pilot SEC stock liquidity M&A intensity diversifying deals completion value gains goodwill
+S0811	RELEVANT	neuroevolution NAS evolving RNNs stock return prediction portfolio trading EXAMM Dow Jones long-short daily strategy S&P500 bear bull
+S0812	IRRELEVANT	title-only hyperparameter tuning machine learning model performance theoretical exploration generic Pharma Innovation
+S0813	IRRELEVANT	MERIT efficient in-place deletion dynamic graph approximate nearest neighbor indexes RAG vector databases MST repair
+S0814	IRRELEVANT	802.11 DCF near-optimal O-DCF CSMA backoff wireless network throughput fairness testbed protocol
+S0815	IRRELEVANT	East Robinson Ave Orlando early view postcard historical photograph archive Digital Commons USF
+S0816	RELEVANT	portfolio allocation power enhancement method big alpha equities detect Markowitz equally weighted S&P500 Sharpe risk compound return
+S0817	RELEVANT	approximate no-arbitrage pricing coskewness quadratic market model Fama French three-factor APT good deals momentum premium
+S0818	RELEVANT	deep hedging derivatives generic market frictions reinforcement learning trading costs liquidity constraints OTC portfolio risk-adjusted
+S0819	IRRELEVANT	determinants response resistance CD19 CAR T chronic lymphocytic leukemia memory genes IL-6 STAT3 exhaustion glycolysis remission
+S0820	BORDERLINE	blank fetch_failed no content
+S0821	RELEVANT	price clustering bank stocks global financial crisis US European attraction negotiation hypotheses EMH panic trading sovereign debt
+S0822	IRRELEVANT	endometrial cancer survivorship issues umbrella review healthcare professional survey fatigue anxiety care services
+S0823	IRRELEVANT	DG-STMTL graph convolutional multi-task spatio-temporal traffic forecasting adjacency dynamic gating transportation
+S0824	RELEVANT	what is a hedge fund chapter definition industry birth development geography big names maturity theory investment products
+S0825	IRRELEVANT	evolutionary footprints cold relic warming world Cochlearia Pleistocene polyploid glaciation metabolomics adaptation plants
+S0826	RELEVANT	mechanism accounting treatment interest rate swap derivative financial sector Serbia banks hedge interest fluctuations companies
+S0827	RELEVANT	portfolio optimization improved particle swarm simulated annealing fusion Sharpe Sortino ratios high-dimensional non-convex asset allocation
+S0828	IRRELEVANT	mixed scale joint graphical lasso brain networks fMRI coarse regions subregions penalized undirected models subjects
+S0829	BORDERLINE	blank fetch_failed no content
+S0830	RELEVANT	inflation stock market Fed model dividend earnings yield nominal Treasury yields expected inflation habit risk aversion growth uncertainty asset pricing
+S0831	RELEVANT	advanced calibration analysis tools influential observations stochastic interest rate model G2++ ESG Euro ATM caps leverage influence delta method
+S0832	RELEVANT	managing forward volatility skew risk forward start dual volatility swap risk-neutral replicating strategy implied volatilities options practitioners hedge
+S0833	IRRELEVANT	defeasible rules particularist challenge Sellars philosophy ethics material inference exceptions Lance Little Horty
+S0834	BORDERLINE	time series as language universal tokenizer general-purpose foundation models UniTok forecasting generation classification generic domains
+S0835	RELEVANT	ICO investors successful initial coin offerings contributors presale discount flipping tokens Ethereum returns nine months protections
+S0836	RELEVANT	refined model covariance correlation matrix securities constrained PCA Fundamental Maximum Variance Portfolios eigenvalues stylized patterns stocks
+S0837	IRRELEVANT	new technologies human cancer imaging contrast agents radiotracers ultrasound MRI PET colonoscopy screening review JCO
+S0838	RELEVANT	multilayer perceptron genetic particle swarm stock price index prediction Borsa Istanbul BIST100 technical indicators RMSE MAPE traders
+S0839	IRRELEVANT	defective fatty acid oxidation renal tubular epithelial cells kidney fibrosis FAO enzymes transcriptome lipid deposition mouse models
+S0840	RELEVANT	out-of-sample evidence returns currency trading 1920s 1930s carry momentum value strategies Keynes discretionary transaction costs limits arbitrage FX speculation
+S0841	BORDERLINE	shrinkage estimators covariance matrices small samples ML REML sandwich longitudinal regression coefficients generic statistics framing
+S0842	IRRELEVANT	Gromov-Wasserstein-like distances Gaussian mixture models space mixture Wasserstein isometry-invariant optimal transport ML theory
+S0843	RELEVANT	portfolio optimization conditional Value-at-Risk CEV model investor risk profit equilibrium numerical optimal portfolio shareholders Kanazawa
+S0844	RELEVANT	conditional volatility hybrid ARIMA FIGARCH financial time series forecasting long memory volatility clustering structural breaks
+S0845	IRRELEVANT	LevelStore large scale key-value store deduplication storage compression throughput scalability distributed systems
+S0846	RELEVANT	parameter optimization trading algorithms technical agents RSI Bollinger genetic Bayesian optimization Dow Jones 15-minute backtest buy hold
+S0847	RELEVANT	fractal ARIMA fractal IGARCH RMB exchange rate normal distribution fault ARFIMA FIGARCH currency analysis useful favorable
+S0848	RELEVANT	IPSO-FW-WSVM stock trading signal forecasting piecewise linear turning points three-class classification profitability 25 stocks strategies
+S0849	IRRELEVANT	size premium nations socioeconomic indicators 200 countries panel richer governments fiscal prudence public goods costs FDI trade vulnerability shocks
+S0850	IRRELEVANT	pembrolizumab cabozantinib recurrent metastatic head neck squamous carcinoma phase 2 PD-1 VEGF trial response survival
+S0851	IRRELEVANT	proteogenomic characterization therapeutic vulnerabilities lung adenocarcinoma multi-omics KRAS EGFR ALK STK11 immune subgroups tumors
+S0852	RELEVANT	execution costs money futures markets dissertation block trades price impact liquidity premium permanent information stock index futures institutional investors regulators
+S0853	IRRELEVANT	title-only combining filter design model-based filtering application business-cycle estimation International Journal Forecasting
+S0854	IRRELEVANT	handling multiplicity neuroimaging Bayesian multilevel modeling type S M errors brain regions NHST multiple testing correction
+S0855	IRRELEVANT	title-only iterative temporal learning prediction sparse online echo state gaussian process IJCNN reservoir computing
+S0856	IRRELEVANT	oral abstract sessions proteomics respiratory asthma COPD bronchial biopsies iTRAQ biomarkers budesonide placebo
+S0857	RELEVANT	hedging pressure oil volatility insurance versus liquidity demands Journal Futures Markets speculators hedgers weekly volatility inverted normal markets
+S0858	RELEVANT	portfolio effect pension reforms Italy household social security wealth real estate Survey Household Income Wealth expectations consumable wealth
+S0859	RELEVANT	distinguishing manipulated stocks trading network analysis investor relations seller buyer links power-law tails degree strength detection emerging markets
+S0860	IRRELEVANT	quantum stochastic calculus maximal operator domains Fock space quantum Ito formulas Attal-Meyer equations operator theory Annals Probability
+S0861	BORDERLINE	efficient frontier integrated portfolio management E&P industry exploration development projects stochastic simulation competing goals constraints corporate
+S0862	BORDERLINE	title-only multi-objective optimization crude oil-supply portfolio interval prediction data commodity supply chain optimization
+S0863	RELEVANT	negative option prices possible callable US Treasury-bond puzzle implicit call values tax timing short selling costs arbitrage liquidity
+S0864	IRRELEVANT	tumour heterogeneity clinic interpatient intratumour genotype sequencing targeted treatments clonal dynamics resistance trials Nature review
+S0865	RELEVANT	pairs trading high frequency data KOSPI 100 equities market neutral spread Kalman filter transaction costs arbitrage profitability liquid stocks
+S0866	IRRELEVANT	applications single-cell sequencing cancer research progress perspectives genomics transcriptomics tumor heterogeneity circulating cells review
+S0867	IRRELEVANT	NRF2 NF-kB interplay cerebrovascular neurodegenerative disorders ROS electrophiles ALS stroke Alzheimer Parkinson therapeutic approaches review
+S0868	IRRELEVANT	concurrent inhibition oncogenic wild-type RAS-GTP cancer therapy RMC-7977 tri-complex KRAS NRAS HRAS inhibitor Nature
+S0869	RELEVANT	Main Street pain Wall Street gain initial jobless claims higher expected stock prices fiscal policy stimulus bills COVID cash flow channel industries returns
+S0870	RELEVANT	financial market prediction contrastive learning news representation multi-resolution market data AoE embeddings short-term slices reversible instance normalization trading insights
+S0871	IRRELEVANT	comprehensive molecular portraits breast tumours copy number methylation exome mRNA miRNA protein arrays subtypes TP53 PIK3CA GATA3
+S0872	IRRELEVANT	translational initiation E. coli correct sites absence mRNA-rRNA pairing Shine-Dalgarno ribosome profiling retapamulin start codons
+S0873	BORDERLINE	refugees trade FDI Oxford review economic policy diaspora links resettlement origins development policies humanitarian migrants
+S0874	RELEVANT	too big fail too small win counter-hegemony WallStreetBets retail investors community GFC generation YOLO inequality Wall Street corruption
+S0875	RELEVANT	title-only computational investigations multiple objectives portfolio optimization goal programming venue finance clear
+S0876	IRRELEVANT	cellular humoral immune responses SARS-CoV-2 mRNA vaccination multiple sclerosis anti-CD20 patients BNT162b2 antibody T cell responses
+S0877	RELEVANT	tax classification day stock traders investors or traders analytical model courts IRS trader status tax consequences guidelines streamlining
+S0878	IRRELEVANT	customization automation data acquisition evaluation DigitalMicrograph script Microscopy Microanalysis 2013 extended abstract microscopy software
+S0879	RELEVANT	implied volatility forecasting future realized volatility jumps FX stock bond markets Barndor-Nielsen Shephard HAR VecHAR option prices incremental information
+S0880	RELEVANT	Going Public chapter IPO decision advantages disadvantages public company disclosure insider trading governance stock exchanges OTC markets securities
+S0881	RELEVANT	high-frequency trading evolutionary perspective adaptive systems artificial stock markets genetic programming millisecond Apple Exxon Google adaptive market hypothesis
+S0882	BORDERLINE	decentralisation governance IoT Bitcoin Wikipedia decision-making democracy consensus power online case studies policies contradictions
+S0883	RELEVANT	trade generation reputation sell-side analysts optimistic forecasts commissions brokerage truth reputation conflict short sales constraints information game policy
+S0884	RELEVANT	AI-enhanced portfolio management China's A-share market dynamic factor integration GBDT RL GNN Sharpe 1.34 backtesting CSI300 alpha event study announcements
+S0885	IRRELEVANT	scope scientific hypotheses preregistration specificity relationship variables pipeline metascience framework Royal Society open science
+S0886	RELEVANT	stumbling value investing Brandes Institute behavioral finance psychological pitfalls long-term investors tips Gilbert Stumbling on Happiness excerpts
+S0887	BORDERLINE	detecting sparse cointegration adaptive lasso high-dimensional single-equation integrated covariates residual stationarity test Monte Carlo econometric method
+S0888	RELEVANT	commodity financial market linkages Granger causality rare earths crude oil equities VAR impulse responses variance decomposition interdependencies returns
+S0889	IRRELEVANT	exploration versus exploitation space mind society search cognition spatial foraging memory innovation Trends Cognitive Sciences review
+S0890	RELEVANT	Brexit EU investment banker rethinking equivalence EU capital market passporting financial services Article 50 third country regulation legal analysis
+S0891	IRRELEVANT	Finnish thesis upstream merger vastavirtafuusio company tax accounting law parent subsidiary merger systematization Helsinki university legal dogmatics
+S0892	IRRELEVANT	comprehensive integration single-cell data Seurat anchors scRNA-seq scATAC-seq protein bone marrow atlas spatial imputation Cell methods
+S0893	RELEVANT	pricing derivatives financial securities credit risk underlying issuer default Jarrow Turnbull foreign currency analogy swaps caps corporate debt hedging methodology
+S0894	IRRELEVANT	N4-acetylcytidine GLMP mRNA NAT10 head neck squamous carcinoma metastasis MAPK ERK tumor microenvironment lymph node remodelin
+S0895	RELEVANT	FinEntity entity-level sentiment classification financial texts dataset spans positive neutral negative FinBERT ChatGPT crypto market monitoring case study
+S0896	RELEVANT	dynamic correlation US financial crisis contagion four OECD countries DCC-MGARCH herding VIX TED spread conditional correlations stock returns 2006-2010
+S0897	RELEVANT	order routing arbitrage opportunities multi-market trading simulation identical security two platforms traders monitor information integration volume trade-through
+S0898	RELEVANT	optimal portfolios anticipating integrals insider information Russo-Vallois forward Ayed-Kuo Hitsuda-Skorokhod portfolio optimization financial market non-adapted stochastic calculus
+S0899	BORDERLINE	scenario-oriented energy-reserve joint procurement pricing power systems renewable penetration outages marginal pricing locational uniform cost recovery generators
+S0900	RELEVANT	KRW/USD JPY/USD exchange rate relationship before after foreign exchange crisis asymmetric reactions variance decomposition GARCH volatility intervention liberalization
+S0901	RELEVANT	attention economy crowdfunding investor attention decisions retail investors information acquisition costs disintermediation entrepreneurs analytical model news press measure performance
+S0902	IRRELEVANT	Hastings-Metropolis Markov chains small-probability estimation neutron transport shielding Monte Carlo interacting particle convergence study
+S0903	RELEVANT	mixed-frequency predictive regressions stock returns Bayesian investor parameter learning belief revisions volatility timing temporally aggregate models predictability
+S0904	RELEVANT	Why Not Just Backtest statistical principles backtesting success JP Morgan Equity Income JEPI AI advertised strategy train test separation bias overestimated generalization difficulties datasets
+S0905	RELEVANT	Bitcoin Ether Tether gold reduce losses profits US stock market COVID hedging S&P500 VaR dynamic benefit optimal weights downside shelter volatility
+S0906	IRRELEVANT	nested partitions large-scale optimization framework ordinal optimization product design supply chain logistics healthcare deterministic stochastic chapter
+S0907	RELEVANT	macroeconomic factors influence Romanian equity prices APT model Bucharest Stock Exchange 30 shares OLS macroeconomic variables excess returns Bera-Jarque 2002-2010
+S0908	RELEVANT	geopolitical risk connectedness dynamics sovereign bonds E7 G7 quantile VAR total connectedness index yields daily 2012-2024 war episodes T-bills FX volatility determinant
+S0909	IRRELEVANT	combating COVID-19 tissue engineering review scaffolds biomaterials drug delivery organ damage cytokine effects epidemiology
+S0910	IRRELEVANT	deep learning survival prediction multiple cancer types histopathology images TCGA weakly supervised Cox hazard ratio risk stratification slides cases
+S0911	BORDERLINE	bets to taxes cross-border indirect taxes betting gambling online gaming regulation country approaches addiction funding compliance consumer protection International Tax Studies
+S0912	BORDERLINE	value price land market research transaction price negotiated inefficiencies Wyman Seldin Worzala institutional judicial boundaries Dutch rural urban land hedonic analysis framework
+S0913	IRRELEVANT	DNA methylation solid tumors functions detection methods CpG bisulfite restriction enzymes biosensors carcinogenesis review
+S0914	IRRELEVANT	myocardial T2* mapping noise influence accuracy precision iron content pixel-wise SNR phantoms Monte Carlo cardiovascular MRI
+S0915	BORDERLINE	blank fetch_failed no content
+S0916	RELEVANT	quintic Ornstein-Uhlenbeck volatility model jointly calibrates SPX VIX smiles stochastic volatility fast mean reversion vol-of-vol six parameters VIX derivatives Monte Carlo pricing
+S0917	RELEVANT	roughness implied volatility short term options VIX index realized volatility high frequency biased estimate instant volatility proxy measures
+S0918	IRRELEVANT	single-cell RNA-seq glioblastoma recapitulates neurodevelopmental hierarchy cancer stem cells progenitor tri-lineage fetal brain RNA velocity therapeutic targets
+S0919	IRRELEVANT	integrative clinical genomics advanced prostate cancer mCRPC exome transcriptome 150 individuals AR TP53 PTEN BRCA actionable aberrations precision medicine
+S0920	IRRELEVANT	multifractal structure small-scale artificial ionospheric turbulence SURA heating facility radio sounding plasma electron density spectra Open Astronomy
+S0921	BORDERLINE	RFID based campus wide payment system cashless cafeteria tuition library fines Raspberry Pi centralized database balances web interface engineering design
+S0922	IRRELEVANT	factors controlling pharmacokinetics biodistribution intratumoral penetration nanoparticles renal clearance stroma extravasation PEGylation tumor delivery review
+S0923	IRRELEVANT	diagonal-preserving graded isomorphisms Steinberg algebras groupoids Leavitt path algebras graph C*-algebras reconstruction theorem pure mathematics
+S0924	RELEVANT	weekly options equities exchange-traded products chapter evolution unique products descriptions options markets available stocks
+S0925	RELEVANT	MiFID II MiFIR regime third-country firms chapter investment services eligible counterparties professional retail initiative test friction regimes regulation EU financial markets
+S0926	IRRELEVANT	TCP UDP over IPv6 jumbograms 65535 bytes MSS urgent field 16-bit length standards track networking protocol document
+S0927	RELEVANT	integration Conditional Value-at-Risk CVaR multi-objective optimization risk assessment objective function financial portfolio optimization flexibility limitations future directions
+S0928	RELEVANT	dealers clients European corporate bond market multi-dealer-to-client platforms electronification RFQ Bloomberg database competition behavior modeling quote-driven voice trading
+S0929	IRRELEVANT	antigenic burden serum IgG rituximab pharmacokinetics rheumatoid arthritis CD19 CD20 population PK two-compartment model clearance half-lives
+S0930	RELEVANT	Sell in May and Go Away effect prevalent mythical 1970-2010 50 worldwide markets developed emerging Europe non-stationary seasonal anomaly Journal Finance Issues
+S0931	RELEVANT	common effects imbalances returns style-based comovement flight-to-quality NYSE 1988-2004 order imbalances size book-to-market Fama French three-factor business cycle buying pressure value growth
+S0932	RELEVANT	agency problems dividend policies around world outcome substitute models minority shareholders rights 4000 companies 33 countries payouts reputation equity issuance
+S0933	IRRELEVANT	phagocytes macular degeneration AMD subretinal mononuclear accumulation inflammatory mediators photoreceptors retinal pigment epithelium chronic inflammation review
+S0934	RELEVANT	evolution investment strategies Kelly rule Darwinian approach evolutionary finance selection reproduction genetic programming long-term performance complete incomplete Markov i.i.d. market portfolio losses volatile
+S0935	RELEVANT	two square root laws market impact sophisticated participants volume participation rate metaorder execution cumulated traded volume price response order flow no-arbitrage Quant Finance Math Finance methodology
+S0936	RELEVANT	Ichimoku Cloud forecasting returns US Canada Germany UK entry signal price crossing 9 26 52 periods crossover regression risk premium t-statistics R2 technical indicators equities Global Business Finance Review
+S0937	IRRELEVANT	ATS CDC IDSA clinical practice guidelines treatment drug-susceptible tuberculosis children adults GRADE recommendations cultures susceptibility radiographic Clinical Infectious Diseases
+S0938	BORDERLINE	gambling-like risk-taking behaviors LLMs behavioral economics prospect theory overconfidence loss-chasing probability misjudgment RARG framework Iowa Gambling Task AI safety evaluation biases
+S0939	IRRELEVANT	America opioid crisis integrated public health approach overdose deaths life expectancy neuroscience pharmacology epidemiology prevention treatment systems Translational Psychiatry review
+S0940	IRRELEVANT	human cytochrome P450 enzymes metabolism anticancer agents drug interactions CYP3A ifosfamide tamoxifen taxol cyclosporin doxorubicin etoposide pharmacokinetics chemotherapy
+S0941	IRRELEVANT	next generation sequencing food safety translation practice WGS SNP MLST metabarcoding metagenomics food microbiology public health food industry guidance review
+S0942	IRRELEVANT	control mucin-type O-glycosylation classification polypeptide GalNAc-transferase gene family glycans serine threonine differential regulation cells tissues Glycobiology
+S0943	IRRELEVANT	extrachromosomal elements possible agents adaptation development plasmids viruses phylogeny speciation growth evolutionary biology review terminology ecology
+S0944	RELEVANT	global crises central bank responses inversion yield curve dot-com GFC COVID East European crisis monetary tightening inflation recession commodity prices financial markets blog IsDBI
+S0945	RELEVANT	natural gas utility sector nexus US quantile connectedness portfolio implications tails time-varying net receiver macro variables wealth effect tail risk allocation COVID recession futures
+S0946	RELEVANT	MACD indicator based on net demands quantity difference buyers sellers demand supply stock price Shanghai Shenzhen 3s frequency 19 active stocks trading yield stability stressed market outperform traditional MACD
+S0947	IRRELEVANT	evolving landscape biomarkers checkpoint inhibitor immunotherapy CTLA4 PD1 response resistance determinants tumour genomics germline PDL1 microenvironment microbiome precision review Nature Reviews Cancer
+S0948	RELEVANT	price clustering comprehensive limit-order data investor types integer even prices individual investors nonmarketable aggressive information execution ratios front-running barriers underestimated trade data
+S0949	IRRELEVANT	cancer-germline antigen expression discriminates clinical outcome CTLA-4 blockade MAGE-A Xq28 resistance melanoma autophagy LC3B TRIM28 ubiquitin ligase PD-1 cohorts Cell
+S0950	RELEVANT	buy hold or sell investors dilemma non-financial investor equity portfolio Tata Motors demerger passenger commercial vehicles EV technical candlestick target price entitlement financial advisor case study
