@@ -1,17 +1,21 @@
-# Statistics (Phase-2 canonical corpus)
+# Statistics (canonical corpus: Phase-2 + Phase-5 promotion)
 
-- Generated: 2026-12-26 (Phase 2/3/4 release promotion)
-- Total rows (cat,url,query): **1611**
-- Unique URLs (approx. by (cat,url) dedup in audit): see COVERAGE_AUDIT.md
-- Queries covered: **387 / 1661 (23.3%)**
+- Generated: 2026-12-30 (Phase 5 batch 65 promotion)
+- Total rows (cat,url,query): **24445**
+- Unique URLs: see COVERAGE_AUDIT.md
+- Queries covered: **1304 / 1661 (78.5%)**
 
 ## By source
 
 | Source | Rows |
 |---|---:|
+| Crossref | 10626 |
+| OpenAlex | 5083 |
+| arXiv | 3197 |
+| CORE | 2044 |
+| EuropePMC | 1904 |
 | GitHub | 1408 |
 | Wikipedia | 23 |
-| Crossref | 19 |
 | Nasdaq Trader | 14 |
 | CME Group | 13 |
 | Interactive Brokers | 10 |
@@ -41,7 +45,6 @@
 | European Union (EUR-Lex) | 2 |
 | FCA (UK) | 2 |
 | Coinbase (GitHub) | 2 |
-| arXiv | 1 |
 | Euroclear UK & International | 1 |
 | Swift | 1 |
 | Bank of England | 1 |
@@ -60,57 +63,59 @@
 
 | Category | Rows |
 |---|---:|
-| A01_Optimization | 0 |
-| A02_Simulation | 0 |
-| A03_Prediction_Forecasting | 0 |
-| A04_Backtesting_Validation | 294 |
-| A05_Probability_Statistics_Econometrics | 0 |
-| B01_Machine_Learning_Finance | 0 |
-| B02_Deep_Learning_Neural_Networks | 0 |
-| B03_Reinforcement_Learning_Control | 187 |
-| B04_NLP_Sentiment_Alternative_Data | 0 |
-| C01_Market_Microstructure_LOB | 152 |
-| C02_Liquidity_OrderFlow_Informed | 2 |
-| C03_Market_Impact_Execution | 3 |
-| C04_HFT_MarketMaking | 113 |
-| C05_Algorithmic_Systematic_Trading | 5 |
-| C06_Trade_Lifecycle_Clearing | 18 |
-| C07_Market_Participation_Modes | 1 |
-| D01_Portfolio_Construction_Optimization | 0 |
-| D02_Covariance_Factor_Models | 1 |
-| D03_Risk_Management_Tail_Stress | 8 |
-| D04_Position_Sizing_Kelly_Capital | 1 |
-| D05_Factor_Investing_Alpha_Anomalies | 3 |
-| D06_Performance_Measurement_Attribution | 3 |
-| D07_Trading_Journal_Development | 0 |
-| E01_Derivatives_Options_Volatility | 0 |
-| E02_Fixed_Income_Rates_Credit | 2 |
-| E03_Forex_Commodities_CrossAsset | 0 |
-| E04_Stochastic_Calculus_MathFinance | 0 |
-| E05_Statistical_Arbitrage_RelativeValue | 0 |
-| F01_MarketProfile_AuctionTheory | 5 |
-| F02_OrderFlow_Footprint_Tape | 2 |
-| F03_Wyckoff_VSA | 2 |
-| F04_SmartMoney_ICT | 0 |
-| F05_Technical_Analysis_ChartPatterns | 0 |
-| F06_Harmonic_ElliottWave | 2 |
-| F07_Specialized_Trading_Schools | 2 |
-| F08_EventDriven_News_Trading | 0 |
-| F09_Trading_Styles_Timeframes | 3 |
-| F10_Chart_Types_Visualization | 3 |
-| F11_Market_Scanning_Screening | 0 |
-| G01_Fundamental_Analysis_Valuation | 1 |
-| G02_Macro_Intermarket_CentralBanking | 16 |
-| G03_Behavioral_Finance_Decision | 0 |
-| H01_Crypto_DeFi_OnChain | 156 |
-| H02_TradingSystems_Engineering | 224 |
-| H03_Regulation_Compliance_Integrity | 19 |
-| H04_PropFirm_Retail_Grid | 4 |
-| H05_MarketData_Feeds_Architecture | 31 |
-| H06_Exchange_Connectivity_API_OMS | 216 |
-| H07_Network_Infrastructure_DataCenters | 8 |
-| H08_Trading_Platforms_Tools | 124 |
+| A01_Optimization | 1106 |
+| A02_Simulation | 2023 |
+| A03_Prediction_Forecasting | 3143 |
+| A04_Backtesting_Validation | 1526 |
+| A05_Probability_Statistics_Econometrics | 1976 |
+| B01_Machine_Learning_Finance | 538 |
+| B02_Deep_Learning_Neural_Networks | 568 |
+| B03_Reinforcement_Learning_Control | 1658 |
+| B04_NLP_Sentiment_Alternative_Data | 582 |
+| C01_Market_Microstructure_LOB | 805 |
+| C02_Liquidity_OrderFlow_Informed | 504 |
+| C03_Market_Impact_Execution | 369 |
+| C04_HFT_MarketMaking | 382 |
+| C05_Algorithmic_Systematic_Trading | 199 |
+| C06_Trade_Lifecycle_Clearing | 281 |
+| C07_Market_Participation_Modes | 230 |
+| D01_Portfolio_Construction_Optimization | 673 |
+| D02_Covariance_Factor_Models | 666 |
+| D03_Risk_Management_Tail_Stress | 413 |
+| D04_Position_Sizing_Kelly_Capital | 89 |
+| D05_Factor_Investing_Alpha_Anomalies | 426 |
+| D06_Performance_Measurement_Attribution | 147 |
+| D07_Trading_Journal_Development | 61 |
+| E01_Derivatives_Options_Volatility | 449 |
+| E02_Fixed_Income_Rates_Credit | 647 |
+| E03_Forex_Commodities_CrossAsset | 506 |
+| E04_Stochastic_Calculus_MathFinance | 214 |
+| E05_Statistical_Arbitrage_RelativeValue | 200 |
+| F01_MarketProfile_AuctionTheory | 90 |
+| F02_OrderFlow_Footprint_Tape | 256 |
+| F03_Wyckoff_VSA | 23 |
+| F04_SmartMoney_ICT | 25 |
+| F05_Technical_Analysis_ChartPatterns | 567 |
+| F06_Harmonic_ElliottWave | 30 |
+| F07_Specialized_Trading_Schools | 10 |
+| F08_EventDriven_News_Trading | 464 |
+| F09_Trading_Styles_Timeframes | 189 |
+| F10_Chart_Types_Visualization | 42 |
+| F11_Market_Scanning_Screening | 66 |
+| G01_Fundamental_Analysis_Valuation | 305 |
+| G02_Macro_Intermarket_CentralBanking | 398 |
+| G03_Behavioral_Finance_Decision | 226 |
+| H01_Crypto_DeFi_OnChain | 366 |
+| H02_TradingSystems_Engineering | 260 |
+| H03_Regulation_Compliance_Integrity | 192 |
+| H04_PropFirm_Retail_Grid | 29 |
+| H05_MarketData_Feeds_Architecture | 151 |
+| H06_Exchange_Connectivity_API_OMS | 230 |
+| H07_Network_Infrastructure_DataCenters | 18 |
+| H08_Trading_Platforms_Tools | 127 |
 
 ## History
 
 The 2026-10-15 run (236,619 assignments / 176,813 unique URLs, generated by the legacy `merge_light.py`) is preserved in git history (base `eb8612e`) and analysed in `AUDIT_FA.md`. It is no longer the canonical table set because its relevance gate was pre-fix and its per-query coverage was unmeasurable.
+
+Phase 5 (batches 52-65) rescued blind-adjudicated, liveness-checked rows from that pre-gate corpus into output/categories/; see output/PHASE5_PROMOTION_REPORT.json.
