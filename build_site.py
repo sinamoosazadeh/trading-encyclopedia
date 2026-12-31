@@ -216,9 +216,10 @@ function filtered(){
 let visible = [];
 function render(){
   visible = filtered();
-  countEl.textContent = `Showing ${visible.length.toLocaleString()} of ${DATA.length.toLocaleString()} resources`;
+  countEl.textContent = `Showing ${Math.min(visible.length,400).toLocaleString()} of ${DATA.length.toLocaleString()} resources` +
+    (visible.length > 400 ? ' (first 400 rendered — refine search or filters)' : '');
   if (!visible.length) { results.innerHTML = '<p>No resources match the current filters.</p>'; return; }
-  results.innerHTML = visible.map((r,i) =>
+  results.innerHTML = visible.slice(0,400).map((r,i) =>
     `<article class="card">
        <h3><a href="${esc(r[6])}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a></h3>
        <div class="meta">

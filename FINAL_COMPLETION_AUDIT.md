@@ -118,3 +118,27 @@ GitHub state).
 **Verdict:** the project is fully implemented, audited and published —
 CI green on master, Pages live, release v2.0.0 cut. No engineering or
 publication items remain open.
+
+
+## Addendum — Batch 69 (owner-directed full-corpus import, 2026-12-30)
+
+At the project owner's direction, every remaining non-rejected pre-gate
+URL was imported into the canonical corpus: **+150,756 rows** (matcher
+witness >= 0.5 -> taxonomy category; else `OTHER_Unclassified`, 52,310
+rows), including the 1,462 liveness-excluded rescued candidates with
+their assigned candidate categories. Canonical corpus is now
+**175,201 rows / 175,045 unique URLs / 51 files**; corpus-wide exact
+coverage 1,584 / 1,661 (77 zero-hit). Columns were filled only from
+stored records — Title/Cited/Src 100%, Year 94.3% (142,217), Authors
+90.5% (136,358); the remainders (`-`) are rows where no held record
+carries the value (evidence records have no authors field). A metadata
+backfill wave for the 14,398 author-less and 8,539 year-less rows is
+queued. Per-row dispositions, evidence levels, column sources and
+liveness verdicts: `output/phase5/HELD_IMPORT_PROVENANCE.tsv.gz`;
+counts: `output/phase5/HELD_IMPORT_REPORT.json`. The blind-confirmed
+subset is unchanged and separately accounted above (22,834 promoted
+rows; 24,445 rows / 1,306 exact queries). The only excluded URLs remain
+the 3,217 positively proven off-topic ones
+(`output/phase5/REJECT_FINAL_LIST.md`). The site was regenerated from
+the full canonical corpus (175,201 resources; rendering capped at 400
+cards with filters advising refinement).

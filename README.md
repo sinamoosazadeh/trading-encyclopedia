@@ -92,24 +92,34 @@ flowchart LR
 
 ## Status (honest)
 
-- **Canonical corpus today:** 24,445 rows, 24,289 unique URLs, 50/50
-  categories populated, **1,306 / 1,661 queries covered exactly (78.6%)**.
-  Composition: Phase-2 unified harvest (1,611 rows: GitHub code 1,408,
-  institutional specs/standards 161, Crossref classics + Wikipedia) plus
-  22,834 Phase-5 rescued rows promoted in batch 65 after blind adjudication
-  (false-positive rate 2.0% at the gate, 0 false negatives) and a liveness
-  gate (10,789 LIVE + 12,049 GATED; 1,462 candidates excluded, retained in
-  `output/phase5/candidate/`). See `output/PHASE5_PROMOTION_REPORT.json`
-  and `output/COVERAGE_AUDIT.md`.
+- **Canonical corpus today:** 175,201 rows / 175,045 unique URLs across
+  the 50 taxonomy categories **plus** `OTHER_Unclassified` (52,310 rows
+  with no taxonomy witness). Corpus-wide exact coverage:
+  **1,584 / 1,661 queries (95.4%)**, 77 zero-hit.
+  **Confirmed-relevant subset (unchanged):** 24,445 rows — Phase-2
+  unified harvest (1,611) + 22,834 Phase-5 rescued rows promoted in
+  batch 65 after blind adjudication (FP 2.0%, FN 0%) and a liveness gate
+  (10,789 LIVE + 12,049 GATED) — covering **1,306 / 1,661 queries
+  (78.6%)**, 355 zero-hit. **Batch 69 (owner-directed, 2026-12-30):** all
+  remaining non-rejected pre-gate URLs (150,756) were imported into
+  matcher-assigned categories or `OTHER_Unclassified`, columns filled
+  only from stored records (Title/Cited/Src 100%; Year 94.3%; Authors
+  90.5% — remainders are `-` where no record carries them; backfill
+  wave queued). Per-row dispositions:
+  `output/phase5/HELD_IMPORT_PROVENANCE.tsv.gz`. The only excluded URLs
+  are the 3,217 positively proven off-topic ones
+  (`output/phase5/REJECT_FINAL_LIST.md`). See
+  `output/PHASE5_PROMOTION_REPORT.json`, `output/phase5/HELD_IMPORT_REPORT.json`
+  (imports) and `output/COVERAGE_AUDIT.md`.
 - **Link liveness:** Phase 3 verified the Phase-2 corpus (1,356/1,455
   LIVE, 0 proven dead); Phase 5 then liveness-checked all 24,300 candidate
   URLs on GitHub runners (bot-wall/paywalled counts as GATED-reachable per
   Phase-3 doctrine), promoting only LIVE+GATED. Re-run `make links` on open
   internet (or see the weekly `link-check` Action) for the authoritative pass.
-- **Remaining 355 zero-hit queries** are the tail for which no candidate
-  survived the evidence + liveness gates (see `output/COVERAGE_AUDIT.md`
-  zero-hit list). No coverage is claimed beyond what the exact audit
-  measures; the rescued corpus is fully retained under `output/phase5/`.
+- **Zero-hit queries:** 355 in the confirmed-relevant subset; 77
+  corpus-wide after the batch-69 import (see `output/COVERAGE_AUDIT.md`).
+  No coverage is claimed beyond what the exact audit measures, and the
+  confirmed/imported split above is stated wherever coverage is quoted.
 - The contaminated pre-gate 2026-10-15 corpus (236,619 rows) is retained
   only in git history (base `eb8612e`) and analysed in `AUDIT_FA.md`;
   `merge_light.py` is legacy-marked for reproducibility of that corpus.
