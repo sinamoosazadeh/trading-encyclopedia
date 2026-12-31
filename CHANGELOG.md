@@ -3,6 +3,20 @@
 All notable changes to the Trading Encyclopedia are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Batch 69 — owner-directed full-corpus import (2026-12-30)
+- All remaining non-rejected pre-gate URLs (150,756) imported into the
+  canonical categories (taxonomy matcher, witness >= 0.5) or the new
+  `OTHER_Unclassified` category (52,310 rows); canonical corpus now
+  175,201 rows / 175,045 unique URLs; corpus-wide exact coverage
+  1,584 / 1,661. Columns filled only from stored records (Title/Cited/
+  Src 100%, Year 94.3%, Authors 90.5%); per-row provenance in
+  `output/phase5/HELD_IMPORT_PROVENANCE.tsv.gz`. Confirmed-relevant
+  subset unchanged (24,445 rows; 1,306 exact queries). Site regenerated
+  (175,201 resources, render cap 400). Only the 3,217 positively proven
+  off-topic URLs remain excluded (`REJECT_FINAL_LIST.md`).
+
 ## [2.0.0] - 2026-12-30
 
 Phase-5 rescue + promotion. Canonical corpus completed and audited;

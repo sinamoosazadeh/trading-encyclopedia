@@ -33,7 +33,7 @@ jobs:
           import glob, json, pathlib, sys
           sys.path.insert(0, '.')
           cats = sorted(glob.glob('output/categories/*.md'))
-          assert len(cats) == 50, f'expected 50 category files, found {len(cats)}'
+          assert len(cats) >= 50, f'expected >=50 category files (50 taxonomy + OTHER), found {len(cats)}'
           index = pathlib.Path('docs/index.html').read_text(encoding='utf-8')
           assert 'const DATA = ' in index, 'docs/index.html missing embedded data'
           import promote_phase5 as pp
