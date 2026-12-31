@@ -24,7 +24,7 @@ git clone https://github.com/sinamoosazadeh/trading-encyclopedia.git
 cd trading-encyclopedia
 pip install -r requirements.txt
 cp .env.example .env        # optional API keys; never commit real keys
-make test                   # 38 offline unit tests
+make test                   # 91 offline unit tests
 make build site audit       # rebuild corpus tables, UI and coverage audit
 ```
 
